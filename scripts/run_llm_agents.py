@@ -104,6 +104,11 @@ def main():
     econ.dataframe().to_csv(os.path.join(a.out, "timeseries.csv"), index=False)
     log = pd.concat([summarize_log(c.log) for c in ctrls], ignore_index=True) if ctrls else pd.DataFrame()
     log.to_csv(os.path.join(a.out, "decisions.csv"), index=False)
+    # full audit trail: observation, raw decision (before clamping) and what was applied
+    with open(os.path.join(a.out, "decisions_full.jsonl"), "w") as fh:
+        for c in ctrls:
+            for e in c.log:
+                fh.write(json.dumps(e, default=float) + "\n")
 
     firm_ctrl = next((c for c in ctrls if isinstance(c, LLMFirmController)), None)
     if firm_ctrl:
@@ -121,10 +126,15 @@ def main():
         print("\nLLM-run firms vs algorithmic firms in the same sectors (end of run):")
         print(cmp.round(3).to_string())
         cmp.to_csv(os.path.join(a.out, "firm_comparison.csv"))
+    meta = {"backend": a.backend, "args": vars(a), "calls": be.calls}
     if a.backend == "claude":
         print(f"\nClaude calls: {be.calls}, fallbacks: {be.fallbacks_used}, est. cost ${be.cost_usd:.2f}")
         if be.errors:
             print("first errors:", be.errors[:3])
+        meta.update(fallbacks=be.fallbacks_used, input_tokens=be.input_tokens, output_tokens=be.output_tokens,
+                    cache_read_tokens=be.cache_read_tokens, cost_usd=be.cost_usd, errors=be.errors)
+    with open(os.path.join(a.out, "run_meta.json"), "w") as fh:
+        json.dump(meta, fh, indent=1, default=str)
     print(f"wrote {a.out}/")
 
 
