@@ -1,0 +1,529 @@
+"""LLM-driven agents that live alongside the algorithmic ones.
+
+A *controller* takes over selected decisions for a few agents at given phases of the
+monthly step. Everyone else stays algorithmic, so you can drop a handful of LLM firms,
+households or a policymaker into a 20,000-household economy and compare how they behave.
+
+Three controllers:
+
+* ``LLMFirmController``       - pricing (markup), AI adoption target, production stance,
+                                dividend payout for a few firms.
+* ``LLMHouseholdController``  - spending, retraining (choice among offered occupations),
+                                AI-tool adoption for a panel of household "personas".
+* ``LLMPolicyController``     - an annual policymaker that adjusts tax/transfer levers within
+                                bounds toward a stated objective.
+
+Backends (all share ``decide(list[DecisionRequest]) -> list[dict]``):
+
+* ``MockBackend``      - offline heuristic stand-in with persona noise; no network, no cost.
+                         Use it to test plumbing and as a "scripted agent" control group.
+* ``AnthropicBackend`` - Claude via the official ``anthropic`` SDK, with JSON-schema
+                         structured output, concurrent requests, a call budget, token and
+                         cost accounting, and safe fallback to the algorithmic decision on
+                         errors or refusals.
+* ``CallableBackend``  - wrap any ``fn(system, prompt, schema) -> dict`` (other providers,
+                         local models).
+
+Every decision is logged (``controller.log``) with the observation and the model's stated
+rationale, so runs can be audited afterwards.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field, replace
+from typing import Any, Callable
+
+import numpy as np
+
+from .model import EMP, TRAIN, UNEMP, JG
+
+
+@dataclass
+class DecisionRequest:
+    role: str  # "firm" | "household" | "policymaker"
+    agent_id: int
+    system: str
+    obs: dict
+    schema: dict
+    fallback: dict  # what the algorithmic agent would do / safe default
+
+    def prompt(self) -> str:
+        return ("Current situation (JSON):\n" + json.dumps(self.obs, indent=1, sort_keys=True) +
+                "\n\nReply with your decision as JSON matching the required schema.")
+
+
+# ======================================================================================
+# Backends
+# ======================================================================================
+class MockBackend:
+    """Deterministic heuristic decisions shaped like LLM output (for offline runs/tests)."""
+
+    def __init__(self, seed: int = 0, noise: float = 0.1):
+        self.rng = np.random.default_rng(seed)
+        self.noise = noise
+        self.calls = 0
+
+    def decide(self, reqs: list[DecisionRequest]) -> list[dict]:
+        self.calls += len(reqs)
+        return [getattr(self, f"_{r.role}")(r) for r in reqs]
+
+    def _firm(self, r):
+        o = r.obs
+        mk = o["markup"]
+        if o["inventory_months"] < 0.1:
+            mk += 0.03
+        elif o["inventory_months"] > 0.6:
+            mk -= 0.03
+        if o["price_vs_sector"] > 1.1:
+            mk -= 0.02
+        cheaper = sum(1 for t in o["tasks"] if t["ai_cost"] is not None and t["ai_cost"] < t["human_cost"])
+        ai = min(1.0, o["ai_readiness"] + 0.15) if cheaper >= max(1, len(o["tasks"]) // 3) else o["ai_readiness"]
+        bias = 1.0 + 0.1 * np.tanh(o["demand_trend"] * 5)
+        return {"markup": float(mk + self.noise * 0.02 * self.rng.standard_normal()),
+                "ai_adoption_target": float(ai), "production_bias": float(bias),
+                "payout_ratio": 0.5, "rationale": "heuristic mock"}
+
+    def _household(self, r):
+        o = r.obs
+        months = o["money_months_of_spending"]
+        spend = 1.0 + 0.15 * np.tanh((months - 4) / 4) + self.noise * 0.05 * self.rng.standard_normal()
+        cur = next((x for x in o["options"] if x["current"]), o["options"][0])
+        best = max(o["options"], key=lambda x: x["monthly_pay_if_employed"] * x["job_chance"])
+        retrain = None
+        if (o["status"] != "training" and not best["current"] and
+                best["monthly_pay_if_employed"] * best["job_chance"] > 1.3 * cur["monthly_pay_if_employed"] * cur["job_chance"]
+                and o["money"] > best["training_cost_total"]):
+            retrain = best["occupation"]
+        adopt = o["ai_tool_gain_per_month"] > o["ai_tool_cost_per_month"]
+        return {"spending_multiplier": float(spend), "retrain_into": retrain, "adopt_ai_tools": bool(adopt),
+                "rationale": "heuristic mock"}
+
+    def _policymaker(self, r):
+        o, lv = r.obs, r.obs["levers"]
+        d = dict(lv)
+        if o["unemployment"] > 0.10 or o["deprivation"] > 0.02:
+            d["ubi"] = lv["ubi"] + 0.03
+            d["compute_tax"] = lv["compute_tax"] + 0.05
+            d["ubi_from_compute_tax"] = min(1.0, lv["ubi_from_compute_tax"] + 0.25)
+        if o["debt_to_gdp"] > o["debt_ceiling"]:
+            d["ubi"] = lv["ubi"] - 0.02
+            d["income_tax"] = lv["income_tax"] + 0.01
+        d["rationale"] = "heuristic mock"
+        return d
+
+
+class CallableBackend:
+    """Adapter for any provider: ``fn(system: str, prompt: str, schema: dict) -> dict``."""
+
+    def __init__(self, fn: Callable[[str, str, dict], dict], max_workers: int = 8):
+        self.fn, self.max_workers, self.calls = fn, max_workers, 0
+
+    def decide(self, reqs):
+        self.calls += len(reqs)
+
+        def one(r):
+            try:
+                return self.fn(r.system, r.prompt(), r.schema)
+            except Exception as e:  # noqa: BLE001 - any provider error falls back
+                return {**r.fallback, "rationale": f"fallback: {type(e).__name__}"}
+        with ThreadPoolExecutor(self.max_workers) as ex:
+            return list(ex.map(one, reqs))
+
+
+class AnthropicBackend:
+    """Claude decisions with structured JSON output.
+
+    * One request per agent, sent concurrently (``max_workers``); the SDK retries transient
+      errors itself.
+    * ``output_config.format`` constrains the reply to the decision schema.
+    * Server-side refusal fallbacks are enabled (``fallbacks="default"``); if a request is
+      still refused or errors, the agent falls back to its algorithmic decision.
+    * ``max_calls`` caps spend; beyond it every decision falls back.
+    * The per-role system prompt is stable, with prompt caching requested (it only takes
+      effect once a prompt exceeds the model's minimum cacheable length).
+
+    Credentials come from the environment (``ant auth login`` or ``ANTHROPIC_API_KEY``).
+    The Message Batches API (50% cheaper) is not used: it is asynchronous (minutes to hours)
+    and decisions are needed inside the simulation step.
+    """
+
+    PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+
+    def __init__(self, model: str = "claude-opus-5-5", effort: str = "low", max_workers: int = 8,
+                 max_calls: int = 2000, max_tokens: int = 4000, client=None):
+        import anthropic
+        self.anthropic = anthropic
+        self.client = client or anthropic.Anthropic()
+        self.model, self.effort, self.max_workers = model, effort, max_workers
+        self.max_calls, self.max_tokens = max_calls, max_tokens
+        self.calls = self.fallbacks_used = 0
+        self.input_tokens = self.output_tokens = self.cache_read_tokens = 0
+        self.errors: list[str] = []
+
+    @property
+    def cost_usd(self) -> float:
+        pin, pout = self.PRICES.get(self.model, (4.0, 20.0))
+        return (self.input_tokens * pin + self.cache_read_tokens * pin * 0.1 + self.output_tokens * pout) / 1e6
+
+    def _one(self, r: DecisionRequest) -> dict:
+        a = self.anthropic
+        try:
+            resp = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+                system=r.system,
+                cache_control={"type": "ephemeral"},
+                output_config={"effort": self.effort,
+                               "format": {"type": "json_schema", "schema": r.schema}},
+                messages=[{"role": "user", "content": r.prompt()}],
+            )
+        except a.APIConnectionError as e:
+            return self._fallback(r, f"connection: {e}")
+        except a.RateLimitError as e:
+            return self._fallback(r, f"rate limited: {e}")
+        except a.APIStatusError as e:
+            return self._fallback(r, f"HTTP {e.status_code}: {e.message}")
+        u = resp.usage
+        self.input_tokens += getattr(u, "input_tokens", 0) or 0
+        self.output_tokens += getattr(u, "output_tokens", 0) or 0
+        self.cache_read_tokens += getattr(u, "cache_read_input_tokens", 0) or 0
+        if resp.stop_reason == "refusal":
+            return self._fallback(r, "refusal")
+        if resp.stop_reason == "max_tokens":
+            return self._fallback(r, "max_tokens")
+        text = next((b.text for b in resp.content if b.type == "text"), "")
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError:
+            return self._fallback(r, "invalid JSON")
+
+    def _fallback(self, r, why):
+        self.fallbacks_used += 1
+        if len(self.errors) < 50:
+            self.errors.append(why)
+        return {**r.fallback, "rationale": f"fallback ({why})"}
+
+    def decide(self, reqs):
+        out = [None] * len(reqs)
+        live = []
+        for i, r in enumerate(reqs):
+            if self.calls >= self.max_calls:
+                out[i] = self._fallback(r, "call budget exhausted")
+            else:
+                self.calls += 1
+                live.append(i)
+        with ThreadPoolExecutor(self.max_workers) as ex:
+            for i, res in zip(live, ex.map(self._one, [reqs[i] for i in live])):
+                out[i] = res
+        return out
+
+
+def make_backend(kind: str = "mock", **kw):
+    if kind == "mock":
+        return MockBackend(**kw)
+    if kind in ("anthropic", "claude"):
+        return AnthropicBackend(**kw)
+    raise ValueError(f"unknown backend {kind!r}")
+
+
+# ======================================================================================
+# Controllers
+# ======================================================================================
+def _num(x, nd=3):
+    return None if x is None or not math.isfinite(x) else round(float(x), nd)
+
+
+def _macro(econ) -> dict:
+    r = econ.records[-1] if econ.records else {}
+    return {"year": round(econ.t / 12, 2), "unemployment": _num(r.get("unemployment", 0)),
+            "inflation_annual": _num(r.get("inflation", 0)), "ai_capability_index": _num(econ.prog),
+            "ai_share_of_all_task_work": _num(r.get("ai_task_share", 0))}
+
+
+class Controller:
+    phase = "month_start"
+
+    def __init__(self, backend, interval: int = 3, start_month: int = 0):
+        self.backend, self.interval, self.start_month = backend, interval, start_month
+        self.log: list[dict] = []
+
+    def on_phase(self, econ, phase):
+        if phase != self.phase or econ.t < self.start_month or (econ.t - self.start_month) % self.interval:
+            return
+        reqs = self.requests(econ)
+        if not reqs:
+            return
+        decisions = self.backend.decide(reqs)
+        for r, d in zip(reqs, decisions):
+            applied = self.apply(econ, r, d or r.fallback)
+            self.log.append({"t": econ.t, "role": r.role, "agent": r.agent_id, "decision": d, "applied": applied,
+                             "obs": r.obs})
+
+    def requests(self, econ) -> list[DecisionRequest]:
+        raise NotImplementedError
+
+    def apply(self, econ, req, d) -> dict:
+        raise NotImplementedError
+
+
+# ---------------------------------- firms ---------------------------------------------
+FIRM_SYSTEM = """You are the chief executive of a firm in a simulated market economy in which AI \
+systems are becoming able to do more and more of the tasks your workers do. Each quarter you \
+receive your firm's figures and set four levers:
+- markup: price over marginal cost (0.02-1.0). Higher margins earn more per unit but lose \
+customers to cheaper rivals; selling out signals room to raise it, unsold stock the opposite.
+- ai_adoption_target: how far the organisation should be ready to hand tasks to AI (0-1). \
+AI is only used for a task where it is cheaper than people; readiness takes time to build.
+- production_bias: scale production relative to the demand forecast (0.7-1.3).
+- payout_ratio: share of surplus cash paid out to owners each month (0-1).
+Aim for long-run profit and survival (firms that run out of cash close). Keep the rationale \
+to one or two sentences."""
+
+FIRM_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "markup": {"type": "number"},
+        "ai_adoption_target": {"type": "number"},
+        "production_bias": {"type": "number"},
+        "payout_ratio": {"type": "number"},
+        "rationale": {"type": "string"},
+    },
+    "required": ["markup", "ai_adoption_target", "production_bias", "payout_ratio", "rationale"],
+    "additionalProperties": False,
+}
+
+
+class LLMFirmController(Controller):
+    """Hands pricing, AI adoption, production stance and payout of ``n_firms`` firms to a backend."""
+
+    def __init__(self, backend, n_firms: int = 6, interval: int = 3, start_month: int = 0, seed: int = 0):
+        super().__init__(backend, interval, start_month)
+        self.n_firms = n_firms
+        self.rng = np.random.default_rng(seed)
+        self.firms: list[int] = []
+
+    def _pick(self, econ):
+        self.firms = [f for f in self.firms if econ.f_alive[f]]
+        econ.f_llm[:] = False
+        while len(self.firms) < self.n_firms:
+            cand = np.flatnonzero(econ.f_alive & ~np.isin(np.arange(econ.F), self.firms))
+            if len(cand) == 0:
+                break
+            used = {econ.f_sector[f] for f in self.firms}
+            fresh = [f for f in cand if econ.f_sector[f] not in used] or list(cand)
+            w = econ.f_exp_d[fresh] + 1e-9
+            self.firms.append(int(self.rng.choice(fresh, p=w / w.sum())))
+        econ.f_llm[self.firms] = True
+
+    def requests(self, econ):
+        self._pick(econ)
+        h, a = econ._h_cost, econ._a_cost
+        reqs = []
+        for f in self.firms:
+            s = econ.f_sector[f]
+            m = econ.f_alive & (econ.f_sector == s)
+            sec_price = float(np.average(econ.f_price[m], weights=econ.f_exp_d[m] + 1e-9))
+            alpha = econ.alpha[s]
+            top = np.argsort(-alpha)[:6]
+            heads = int(((econ.h_firm == f) & (econ.h_status == EMP)).sum())
+            HA = econ.f_H[f].sum() + econ.f_A[f].sum()
+            obs = {
+                "sector": econ.sec_names[s], "macro": _macro(econ),
+                "markup": _num(econ.f_markup[f]), "price_vs_sector": _num(econ.f_price[f] / max(sec_price, 1e-9)),
+                "market_share": _num(econ.f_exp_d[f] / max(econ.f_exp_d[m].sum(), 1e-9)),
+                "demand_trend": _num(econ.f_demand[f] / max(econ.f_exp_d[f], 1e-9) - 1),
+                "inventory_months": _num(econ.f_inv[f] / max(econ.f_exp_d[f], 1e-9)),
+                "cash_months_of_costs": _num(econ.f_money[f] / max(econ.f_cost_ema[f], 1e-9)),
+                "profit_margin": _num(econ.f_profit_ema[f] / max(econ.f_rev_ema[f], 1e-9)),
+                "employees": heads, "ai_share_of_work": _num(econ.f_A[f].sum() / max(HA, 1e-9)),
+                "ai_readiness": _num(econ.f_ready[f]), "payout_ratio": _num(econ.f_payout[f]),
+                "tasks": [{"task": econ.occ_names[j], "weight": _num(alpha[j]), "human_cost": _num(h[j]),
+                           "ai_cost": _num(a[j]) if np.isfinite(a[j]) else None} for j in top],
+            }
+            fb = {"markup": float(econ.f_markup[f]), "ai_adoption_target": float(econ.f_ready[f]),
+                  "production_bias": 1.0, "payout_ratio": float(econ.cfg.payout)}
+            reqs.append(DecisionRequest("firm", f, FIRM_SYSTEM, obs, FIRM_SCHEMA, fb))
+        return reqs
+
+    def apply(self, econ, req, d):
+        f = req.agent_id
+        mk = float(np.clip(d.get("markup", econ.f_markup[f]), 0.02, 1.0))
+        econ.f_markup[f] = mk
+        econ.f_price[f] = (1 + mk) * econ.f_mc[f]
+        if econ.cfg.ai.enabled and econ.t >= econ.ai_start:
+            econ.f_ready_target[f] = float(np.clip(d.get("ai_adoption_target", econ.f_ready[f]), 0, 1))
+        econ.f_prod_bias[f] = float(np.clip(d.get("production_bias", 1.0), 0.7, 1.3))
+        econ.f_payout[f] = float(np.clip(d.get("payout_ratio", econ.cfg.payout), 0, 1))
+        return {"markup": mk, "ai_target": float(np.nan_to_num(econ.f_ready_target[f])),
+                "production_bias": float(econ.f_prod_bias[f]), "payout": float(econ.f_payout[f])}
+
+
+# ---------------------------------- households ----------------------------------------
+HOUSEHOLD_SYSTEM = """You are the head of a household in a simulated economy in which AI is \
+changing which jobs exist and what they pay. Every few months you review your situation and decide:
+- spending_multiplier: how much to spend relative to your usual habit (0.5-1.5).
+- retrain_into: the exact name of one offered occupation to train for, or null to stay. \
+Training means months without wages and a cost; weigh pay, job chance and how much of the \
+work AI can already do (ai_can_do_share near 1 means the job is likely to be automated).
+- adopt_ai_tools: whether to pay the monthly fee for AI tools that make you more productive.
+Act in your household's long-run interest given your persona. One or two sentence rationale."""
+
+HOUSEHOLD_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "spending_multiplier": {"type": "number"},
+        "retrain_into": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "adopt_ai_tools": {"type": "boolean"},
+        "rationale": {"type": "string"},
+    },
+    "required": ["spending_multiplier", "retrain_into", "adopt_ai_tools", "rationale"],
+    "additionalProperties": False,
+}
+
+PERSONAS = [
+    "cautious saver who fears losing income",
+    "ambitious and willing to take risks to move up",
+    "values stability and dislikes change",
+    "tech enthusiast eager to use new tools",
+    "supports a family and prioritises steady income",
+    "near retirement, short planning horizon",
+]
+
+STATUS = {UNEMP: "unemployed", EMP: "employed", TRAIN: "training", JG: "public job-guarantee work"}
+
+
+class LLMHouseholdController(Controller):
+    """A panel of ``n`` households (stratified by wealth) whose choices come from a backend."""
+
+    def __init__(self, backend, n: int = 24, interval: int = 3, start_month: int = 0, seed: int = 0):
+        super().__init__(backend, interval, start_month)
+        self.n, self.seed = n, seed
+        self.panel: list[int] = []
+        self.persona: dict[int, str] = {}
+
+    def _init_panel(self, econ):
+        rng = np.random.default_rng(self.seed)
+        w = econ.h_money + econ.h_units * econ.unit_price
+        order = np.argsort(w)
+        strata = np.array_split(order, self.n)
+        self.panel = [int(rng.choice(s)) for s in strata]
+        self.persona = {i: PERSONAS[k % len(PERSONAS)] for k, i in enumerate(self.panel)}
+
+    def requests(self, econ):
+        if not self.panel:
+            self._init_panel(econ)
+        reqs = []
+        fee = econ.cfg.ai.adoption_cost * econ.W0 * econ.P
+        for i in self.panel:
+            opts = econ.occupation_options(i, k=4)
+            occ = econ.h_occ[i]
+            match = float((econ.h_abil[i] * econ.occ_req[occ]).sum())
+            gain = float(econ.occ_wage[occ] * econ.h_prod_noaug[i] *
+                         ((1 + econ.gamma * econ.occ_comp[occ] * match ** econ.cfg.ai.augmentation_skill_bias) ** 0.5 - 1))
+            spend = float(max(getattr(econ, "h_cons_nom", np.ones(econ.N))[i], 1e-6))
+            obs = {"persona": self.persona[i], "macro": _macro(econ), "status": STATUS[int(econ.h_status[i])],
+                   "occupation": econ.occ_names[occ], "monthly_wage": _num(econ.h_wage[i]),
+                   "monthly_income_after_tax": _num(econ.h_inc_last[i] if hasattr(econ, "h_inc_last") else 0),
+                   "money": _num(econ.h_money[i]), "money_months_of_spending": _num(econ.h_money[i] / spend),
+                   "months_unemployed": int(econ.h_unemp_dur[i]),
+                   "uses_ai_tools": bool(econ.h_adopt[i] > 0.5),
+                   "ai_tool_gain_per_month": _num(0.0 if econ.h_adopt[i] > 0.5 else gain),
+                   "ai_tool_cost_per_month": _num(fee), "options": opts}
+            fb = {"spending_multiplier": 1.0, "retrain_into": None, "adopt_ai_tools": bool(econ.h_adopt[i] > 0.5)}
+            reqs.append(DecisionRequest("household", i, HOUSEHOLD_SYSTEM, obs, HOUSEHOLD_SCHEMA, fb))
+        return reqs
+
+    def apply(self, econ, req, d):
+        i = req.agent_id
+        econ.h_spend_adj[i] = float(np.clip(d.get("spending_multiplier", 1.0), 0.5, 1.5))
+        out = {"spend": float(econ.h_spend_adj[i]), "retrain": None, "adopt": False}
+        tgt = d.get("retrain_into")
+        if tgt and econ.h_status[i] != TRAIN:
+            opt = next((o for o in req.obs["options"] if o["occupation"] == tgt and not o["current"]), None)
+            if opt is not None:
+                econ.start_training(i, opt["occ_id"], opt["training_months"])
+                out["retrain"] = tgt
+        if d.get("adopt_ai_tools") and econ.cfg.ai.enabled and econ.t >= econ.ai_start and econ.h_adopt[i] < 1:
+            econ.h_adopting[i] = True
+            out["adopt"] = True
+        return out
+
+
+# ---------------------------------- policymaker ---------------------------------------
+POLICY_SYSTEM = """You are the finance minister of a simulated economy going through rapid AI \
+adoption. Once a year you see the main statistics and the current policy levers, and set the \
+levers for next year. Objective: {objective}
+Rules: tax rates are fractions (0.25 = 25%); ubi is a monthly payment per household as a \
+fraction of the original average wage; ubi_from_compute_tax is the share of AI/compute-tax \
+revenue paid out as extra UBI. Change each rate by at most 0.05 per year. Explain briefly."""
+
+POLICY_LEVERS = {  # name: (min, max, max change per year)
+    "income_tax": (0.0, 0.6, 0.05), "corporate_tax": (0.0, 0.6, 0.05), "compute_tax": (0.0, 0.8, 0.05),
+    "ubi": (0.0, 0.8, 0.05), "ubi_from_compute_tax": (0.0, 1.0, 0.25), "ui_replacement": (0.0, 0.9, 0.1),
+    "retrain_subsidy": (0.0, 1.0, 0.25),
+}
+
+POLICY_SCHEMA = {
+    "type": "object",
+    "properties": {**{k: {"type": "number"} for k in POLICY_LEVERS}, "rationale": {"type": "string"}},
+    "required": [*POLICY_LEVERS, "rationale"],
+    "additionalProperties": False,
+}
+
+
+class LLMPolicyController(Controller):
+    phase = "year_end"
+
+    def __init__(self, backend, objective: str = ("maximise the wellbeing of the typical household and keep "
+                                                  "everyone above subsistence, while keeping public debt below "
+                                                  "100% of annual GDP"), debt_ceiling: float = 1.0,
+                 start_month: int | None = None):
+        super().__init__(backend, interval=12, start_month=0)
+        self.objective, self.debt_ceiling = objective, debt_ceiling
+        self._start = start_month
+
+    def on_phase(self, econ, phase):
+        if phase == self.phase and econ.t >= (econ.policy_start if self._start is None else self._start):
+            reqs = self.requests(econ)
+            for r, d in zip(reqs, self.backend.decide(reqs)):
+                self.log.append({"t": econ.t, "role": "policymaker", "agent": 0, "decision": d,
+                                 "applied": self.apply(econ, r, d), "obs": r.obs})
+
+    def requests(self, econ):
+        recs = econ.records[-12:]
+        avg = lambda k: _num(float(np.mean([r[k] for r in recs])))  # noqa: E731
+        obs = {"year": round(econ.t / 12, 1), "unemployment": avg("unemployment"), "inflation": avg("inflation"),
+               "labor_share": avg("labor_share"), "ai_share_of_work": avg("ai_task_share"),
+               "median_real_consumption": avg("median_cons_real"), "p10_real_consumption": avg("p10_cons_real"),
+               "deprivation": avg("deprivation"), "income_gini": avg("gini_income"),
+               "debt_to_gdp": avg("gov_debt_gdp"), "debt_ceiling": self.debt_ceiling,
+               "tax_revenue_to_gdp": avg("tax_revenue_gdp"), "transfers_to_gdp": avg("transfers_gdp"),
+               "levers": {k: _num(getattr(econ.pol, k)) for k in POLICY_LEVERS}}
+        fb = dict(obs["levers"])
+        return [DecisionRequest("policymaker", 0, POLICY_SYSTEM.format(objective=self.objective), obs,
+                                POLICY_SCHEMA, fb)]
+
+    def apply(self, econ, req, d):
+        new = {}
+        for k, (lo, hi, step) in POLICY_LEVERS.items():
+            cur = float(getattr(econ.pol, k))
+            v = float(d.get(k, cur))
+            new[k] = float(np.clip(np.clip(v, cur - step, cur + step), lo, hi))
+        econ.pol = replace(econ.pol, **new)
+        return new
+
+
+def summarize_log(log: list[dict]) -> "pd.DataFrame":  # noqa: F821
+    import pandas as pd
+    rows = []
+    for e in log:
+        row = {"t": e["t"], "role": e["role"], "agent": e["agent"]}
+        row.update({f"applied_{k}": v for k, v in (e["applied"] or {}).items()})
+        row["rationale"] = (e["decision"] or {}).get("rationale", "")
+        rows.append(row)
+    return pd.DataFrame(rows)

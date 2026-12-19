@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw monthly time series are large and regenerable (scripts/run_experiments.py)
+results/**/timeseries.csv.gz
+results/llm_run/
+.env

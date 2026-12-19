@@ -1,0 +1,9 @@
+{
+  "suite": "policies",
+  "runs": 81,
+  "seeds": 3,
+  "households": 20000,
+  "firms": 160,
+  "years": 30.0,
+  "seconds": 401
+}
