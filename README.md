@@ -123,13 +123,18 @@ requests, a call budget, token/cost tracking, fallback to the algorithmic decisi
 refusals), and `CallableBackend` to plug in any other provider.
 
 ```bash
-python scripts/run_llm_agents.py --backend mock --policymaker            # offline
+python scripts/run_llm_agents.py --backend mock --policymaker            # offline, free
 ant auth login   # or set ANTHROPIC_API_KEY
-python scripts/run_llm_agents.py --backend claude --firms 6 --households 24 --policymaker --max-calls 2000
+python scripts/run_llm_agents.py --backend claude --firms 4 --households 12 --years 10 --policymaker        # prints estimate
+python scripts/run_llm_agents.py --backend claude --firms 4 --households 12 --years 10 --policymaker --yes  # runs it
 ```
 
-Cost scales with agents × decisions: 6 firms + 24 households deciding quarterly over 20 years is about
-2,400 calls. `--max-calls` caps it; decisions beyond the cap fall back to the algorithmic rule. The script
+Run Claude-backed agents on your own machine: Claude API keys can't be stored as network secrets in
+cloud sessions. A Claude run first prints the expected number of calls and a rough cost and sends nothing
+until you add `--yes`. As a guide, on Opus 5.5 at low effort: 4 firms + 12 households + policymaker over 10
+years ≈ 640 calls ≈ $7; 6 firms + 24 households + policymaker over 20 years ≈ 2,400 calls ≈ $27.
+`--max-calls` caps spend; decisions beyond the cap fall back to the algorithmic rule. `--model` switches
+models (e.g. `claude-sonnet-5-5` at about half the price). The script
 writes every decision with the model's stated rationale, and compares LLM-run firms with algorithmic
 firms in the same sectors.
 

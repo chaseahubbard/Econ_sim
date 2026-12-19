@@ -6,7 +6,8 @@
     python scripts/run_llm_agents.py --backend claude --model claude-sonnet-5-5 --max-calls 500
 
 The Claude backend needs credentials (`ant auth login`, or ANTHROPIC_API_KEY) and network
-access to api.anthropic.com. Cost scales with agents x decisions: e.g. 6 firms + 24 households
+access to api.anthropic.com; run it on your own machine. A Claude run first prints the expected
+number of calls and a rough cost, and sends nothing until you add --yes. Cost scales with agents x decisions: e.g. 6 firms + 24 households
 deciding quarterly for 20 years is ~2,400 calls; with --max-calls the rest fall back to the
 algorithmic rule. Outputs: decision log CSV, macro time series, and a comparison of LLM-run
 firms against algorithmic firms in the same sectors.
@@ -14,6 +15,7 @@ firms against algorithmic firms in the same sectors.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 
@@ -25,6 +27,40 @@ import pandas as pd  # noqa: E402
 from econsim import Economy, make_config  # noqa: E402
 from econsim.llm_agents import (LLMFirmController, LLMHouseholdController, LLMPolicyController,  # noqa: E402
                                 make_backend, summarize_log)
+
+
+def _controllers(be, a):
+    ctrls = []
+    if a.firms:
+        ctrls.append(LLMFirmController(be, n_firms=a.firms, interval=a.interval, seed=a.seed))
+    if a.households:
+        ctrls.append(LLMHouseholdController(be, n=a.households, interval=a.interval, seed=a.seed))
+    if a.policymaker:
+        ctrls.append(LLMPolicyController(be))
+    return ctrls
+
+
+def estimate(a, out_tokens_per_call: int = 400):
+    """Count the decisions a run will request and price them, using a short offline mock run
+    to measure prompt sizes. Nothing is sent to the API."""
+    import econsim.llm_agents as la
+    from econsim.llm_agents import AnthropicBackend, MockBackend
+    be = MockBackend(seed=a.seed)
+    ctrls = _controllers(be, a)
+    yrs = min(a.years, 5.0)
+    cfg = make_config(a.ai, a.innovation, a.policy, seed=a.seed, n_households=min(a.population, 3000),
+                      n_firms=24, years=yrs)
+    Economy(cfg, controllers=ctrls).run()
+    chars, n = 0, 0
+    for c in ctrls:
+        for e in c.log:
+            system = {"firm": "FIRM", "household": "HOUSEHOLD", "policymaker": "POLICY"}[e["role"]]
+            chars += len(getattr(la, f"{system}_SYSTEM")) + len(json.dumps(e["obs"], indent=1)) + 600  # + schema
+            n += 1
+    calls = min(int(round(n * a.years / yrs)), a.max_calls)
+    in_tok = chars / max(n, 1) / 3.5
+    pin, pout = AnthropicBackend.PRICES.get(a.model, (4.0, 20.0))
+    return calls, calls * (in_tok * pin + out_tokens_per_call * pout) / 1e6
 
 
 def main():
@@ -44,17 +80,20 @@ def main():
     ap.add_argument("--interval", type=int, default=3, help="months between firm/household decisions")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="results/llm_run")
+    ap.add_argument("--yes", action="store_true", help="confirm spending on a real Claude run")
     a = ap.parse_args()
+
+    if a.backend == "claude":
+        calls, cost = estimate(a)
+        print(f"Estimated Claude usage: ~{calls:,} calls (capped at --max-calls {a.max_calls:,}), "
+              f"roughly ${cost:,.2f} with {a.model} at effort '{a.effort}' (rough: actual output length varies).")
+        if not a.yes:
+            print("Nothing was sent. Re-run with --yes to start the run.")
+            return
 
     kw = {"model": a.model, "effort": a.effort, "max_calls": a.max_calls} if a.backend == "claude" else {"seed": a.seed}
     be = make_backend(a.backend, **kw)
-    ctrls = []
-    if a.firms:
-        ctrls.append(LLMFirmController(be, n_firms=a.firms, interval=a.interval, seed=a.seed))
-    if a.households:
-        ctrls.append(LLMHouseholdController(be, n=a.households, interval=a.interval, seed=a.seed))
-    if a.policymaker:
-        ctrls.append(LLMPolicyController(be))
+    ctrls = _controllers(be, a)
     cfg = make_config(a.ai, a.innovation, a.policy, seed=a.seed, n_households=a.population,
                       n_firms=max(20, a.population // 125), years=a.years)
     econ = Economy(cfg, controllers=ctrls)
