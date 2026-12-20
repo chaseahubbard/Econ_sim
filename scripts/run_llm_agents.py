@@ -4,6 +4,11 @@
     python scripts/run_llm_agents.py --backend mock                       # offline, free
     python scripts/run_llm_agents.py --backend claude --firms 6 --households 24 --policymaker
     python scripts/run_llm_agents.py --backend claude --model claude-sonnet-5-5 --max-calls 500
+    python scripts/run_llm_agents.py --backend claude-code --firms 4 --households 12 --policymaker
+
+The claude-code backend sends each decision through the Claude Code CLI (`claude -p`) signed in
+with a Claude subscription (`claude auth login --claudeai`), so it uses the plan's usage limits
+instead of API credits; it refuses to start if the CLI is not on a subscription login.
 
 The Claude backend needs credentials (`ant auth login`, or ANTHROPIC_API_KEY) and network
 access to api.anthropic.com; run it on your own machine. A Claude run first prints the expected
@@ -65,7 +70,7 @@ def estimate(a, out_tokens_per_call: int = 400):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="mock", choices=["mock", "claude"])
+    ap.add_argument("--backend", default="mock", choices=["mock", "claude", "claude-code"])
     ap.add_argument("--model", default="claude-opus-5-5")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--max-calls", type=int, default=3000)
@@ -83,15 +88,21 @@ def main():
     ap.add_argument("--yes", action="store_true", help="confirm spending on a real Claude run")
     a = ap.parse_args()
 
-    if a.backend == "claude":
+    use_llm = a.backend in ("claude", "claude-code")
+    if use_llm:
         calls, cost = estimate(a)
-        print(f"Estimated Claude usage: ~{calls:,} calls (capped at --max-calls {a.max_calls:,}), "
-              f"roughly ${cost:,.2f} with {a.model} at effort '{a.effort}' (rough: actual output length varies).")
+        if a.backend == "claude":
+            print(f"Estimated Claude usage: ~{calls:,} calls (capped at --max-calls {a.max_calls:,}), "
+                  f"roughly ${cost:,.2f} with {a.model} at effort '{a.effort}' (rough: actual output length varies).")
+        else:
+            print(f"Estimated Claude Code CLI usage: ~{calls:,} calls (capped at --max-calls {a.max_calls:,}) with "
+                  f"{a.model} at effort '{a.effort}', counted against your Claude subscription's usage limits "
+                  f"(API-equivalent roughly ${cost:,.2f}; not billed as API credits).")
         if not a.yes:
             print("Nothing was sent. Re-run with --yes to start the run.")
             return
 
-    kw = {"model": a.model, "effort": a.effort, "max_calls": a.max_calls} if a.backend == "claude" else {"seed": a.seed}
+    kw = {"model": a.model, "effort": a.effort, "max_calls": a.max_calls} if use_llm else {"seed": a.seed}
     be = make_backend(a.backend, **kw)
     ctrls = _controllers(be, a)
     cfg = make_config(a.ai, a.innovation, a.policy, seed=a.seed, n_households=a.population,
@@ -127,12 +138,17 @@ def main():
         print(cmp.round(3).to_string())
         cmp.to_csv(os.path.join(a.out, "firm_comparison.csv"))
     meta = {"backend": a.backend, "args": vars(a), "calls": be.calls}
-    if a.backend == "claude":
-        print(f"\nClaude calls: {be.calls}, fallbacks: {be.fallbacks_used}, est. cost ${be.cost_usd:.2f}")
+    if use_llm:
+        label = "est. cost" if a.backend == "claude" else "API-equivalent cost (subscription, not billed)"
+        print(f"\nClaude calls: {be.calls}, fallbacks: {be.fallbacks_used}, {label} ${be.cost_usd:.2f}")
         if be.errors:
             print("first errors:", be.errors[:3])
         meta.update(fallbacks=be.fallbacks_used, input_tokens=be.input_tokens, output_tokens=be.output_tokens,
                     cache_read_tokens=be.cache_read_tokens, cost_usd=be.cost_usd, errors=be.errors)
+        if a.backend == "claude-code":
+            meta.update(billing="Claude subscription via Claude Code CLI; cost_usd is API-equivalent",
+                        models_used=sorted(be.models_used), cache_write_tokens=be.cache_write_tokens,
+                        cli_auth=be.auth)
     with open(os.path.join(a.out, "run_meta.json"), "w") as fh:
         json.dump(meta, fh, indent=1, default=str)
     print(f"wrote {a.out}/")

@@ -120,7 +120,9 @@ Every run starts from the same welfare-state economy; the chosen regime switches
 Backends: `MockBackend` (offline heuristic, free, for tests and as a scripted control group),
 `AnthropicBackend` (Claude via the official SDK: JSON-schema structured output, concurrent
 requests, a call budget, token/cost tracking, fallback to the algorithmic decision on errors or
-refusals), and `CallableBackend` to plug in any other provider.
+refusals), `ClaudeCodeBackend` (the same prompts and schemas through the Claude Code CLI,
+`claude -p`, on a Claude subscription login instead of API credits; `--backend claude-code`), and
+`CallableBackend` to plug in any other provider.
 
 ```bash
 python scripts/run_llm_agents.py --backend mock --policymaker            # offline, free

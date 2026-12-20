@@ -1,0 +1,22 @@
+{
+ "backend": "mock",
+ "args": {
+  "backend": "mock",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "max_calls": 3000,
+  "ai": "fast",
+  "innovation": "medium",
+  "policy": "welfare_state",
+  "population": 10000,
+  "years": 10.0,
+  "firms": 0,
+  "households": 0,
+  "policymaker": false,
+  "interval": 3,
+  "seed": 0,
+  "out": "results/llm_none",
+  "yes": false
+ },
+ "calls": 0
+}

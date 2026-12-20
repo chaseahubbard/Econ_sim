@@ -109,3 +109,52 @@ def test_anthropic_backend_parsing_and_fallbacks():
     be = AnthropicBackend(client=_fake_client(payload=good), max_calls=1)
     out = be.decide([req, req])
     assert out[0] == good and "budget" in out[1]["rationale"]
+
+
+def _fake_cli(auth=None, result=None, stdout=None):
+    """Stand-in for subprocess calls to the `claude` CLI: auth status, then decisions."""
+    calls = []
+
+    def runner(cmd, stdin, env, timeout):
+        calls.append((cmd, stdin, env))
+        if cmd[1:3] == ["auth", "status"]:
+            out = json.dumps(auth if auth is not None else
+                             {"loggedIn": True, "authMethod": "claude.ai", "subscriptionType": "max"})
+        else:
+            out = stdout if stdout is not None else json.dumps(
+                {"type": "result", "subtype": "success", "is_error": False, "result": "",
+                 "structured_output": result, "total_cost_usd": 0.01,
+                 "usage": {"input_tokens": 100, "output_tokens": 20, "cache_read_input_tokens": 50},
+                 "modelUsage": {"claude-opus-5-5": {}}})
+        return types.SimpleNamespace(stdout=out, stderr="", returncode=0)
+    runner.calls = calls
+    return runner
+
+
+def test_claude_code_backend(monkeypatch):
+    from econsim.llm_agents import ClaudeCodeBackend, DecisionRequest, FIRM_SCHEMA
+    monkeypatch.setenv("CLAUDE_CODE_SIMPLE", "1")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    req = DecisionRequest("firm", 0, "sys", {"a": 1}, FIRM_SCHEMA, {"markup": 0.2})
+    good = {"markup": 0.3, "ai_adoption_target": 1, "production_bias": 1, "payout_ratio": 0.5, "rationale": "x"}
+    run = _fake_cli(result=good)
+    be = ClaudeCodeBackend(runner=run, exe="claude")
+    assert be.decide([req])[0] == good and be.fallbacks_used == 0 and be.cost_usd > 0
+    cmd, stdin, env = run.calls[-1]
+    assert "--json-schema" in cmd and cmd[cmd.index("--tools") + 1] == "" and stdin == req.prompt()
+    assert "CLAUDE_CODE_SIMPLE" not in env and "ANTHROPIC_API_KEY" not in env
+    assert be.models_used == {"claude-opus-5-5"}
+    # missing fields, CLI errors and the call budget all fall back to the algorithmic decision
+    be = ClaudeCodeBackend(runner=_fake_cli(result={"markup": 0.3}))
+    assert be.decide([req])[0]["markup"] == 0.2 and be.fallbacks_used == 1
+    be = ClaudeCodeBackend(runner=_fake_cli(stdout="Not logged in"))
+    assert "fallback" in be.decide([req])[0]["rationale"]
+    be = ClaudeCodeBackend(runner=_fake_cli(result=good), max_calls=1)
+    assert "budget" in be.decide([req, req])[1]["rationale"]
+    # a CLI on a Console/API login (no subscription) is refused before any decision is sent
+    limited = json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429,
+                          "result": "Claude usage limit reached"})
+    with pytest.raises(RuntimeError, match="limit"):
+        ClaudeCodeBackend(runner=_fake_cli(stdout=limited)).decide([req])
+    with pytest.raises(RuntimeError, match="subscription"):
+        ClaudeCodeBackend(runner=_fake_cli(auth={"loggedIn": True, "authMethod": "oauth_token"}))

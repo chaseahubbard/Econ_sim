@@ -21,6 +21,8 @@ Backends (all share ``decide(list[DecisionRequest]) -> list[dict]``):
                          structured output, concurrent requests, a call budget, token and
                          cost accounting, and safe fallback to the algorithmic decision on
                          errors or refusals.
+* ``ClaudeCodeBackend`` - Claude through the Claude Code CLI (``claude -p``) on a Claude
+                         subscription login instead of API credits; same prompts and schemas.
 * ``CallableBackend``  - wrap any ``fn(system, prompt, schema) -> dict`` (other providers,
                          local models).
 
@@ -32,6 +34,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import shutil
+import subprocess
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable
@@ -223,11 +228,138 @@ class AnthropicBackend:
         return out
 
 
+def _run_cli(cmd, stdin, env, timeout):
+    return subprocess.run(cmd, input=stdin, capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", env=env, timeout=timeout)
+
+
+class ClaudeCodeBackend:
+    """Claude decisions through the Claude Code CLI in headless mode (``claude -p``).
+
+    The CLI uses its own sign-in, so with a Claude subscription login (``claude auth login``)
+    the calls count against the plan's usage limits instead of API credits. Each decision is
+    one CLI process with the same system prompt, observation and JSON schema as
+    ``AnthropicBackend``, ``max_workers`` at a time; Claude Code's default system prompt,
+    tools, MCP servers and slash commands are switched off.
+
+    With ``require_subscription`` (the default) the backend checks ``claude auth status``
+    first and refuses to run unless the CLI is signed in with a Claude subscription: a CLI
+    with no login of its own can fall back to an ``ant auth login`` Console profile or an API
+    key, which bill API credits. Variables inherited from an enclosing Claude Code session
+    (``CLAUDE*``, except ``CLAUDE_CONFIG_DIR``) and API keys are removed from the CLI's
+    environment.
+
+    ``cost_usd`` is the CLI's API-equivalent price for the tokens used; on a subscription
+    it is not billed.
+    """
+
+    def __init__(self, model: str = "claude-opus-5-5", effort: str = "low", max_workers: int = 8,
+                 max_calls: int = 2000, timeout: float = 600, exe: str | None = None,
+                 require_subscription: bool = True, runner=None):
+        self.exe = exe or shutil.which("claude") or "claude"
+        self.model, self.effort, self.max_workers = model, effort, max_workers
+        self.max_calls, self.timeout = max_calls, timeout
+        self.runner = runner or _run_cli
+        self.env = {k: v for k, v in os.environ.items()
+                    if not (k.startswith("CLAUDE") and k != "CLAUDE_CONFIG_DIR")
+                    and k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+        self.calls = self.fallbacks_used = 0
+        self.input_tokens = self.output_tokens = self.cache_read_tokens = self.cache_write_tokens = 0
+        self.cost_usd = 0.0
+        self.limit_hit: str | None = None
+        self.models_used: set[str] = set()
+        self.errors: list[str] = []
+        self._lock = threading.Lock()
+        self.auth = self.check_auth(require_subscription)
+
+    def check_auth(self, require_subscription: bool = True) -> dict:
+        p = self.runner([self.exe, "auth", "status", "--json"], None, self.env, 60)
+        try:
+            st = json.loads(p.stdout)
+        except (json.JSONDecodeError, TypeError):
+            raise RuntimeError(f"`claude auth status` failed: {(p.stderr or p.stdout or '')[:300]}") from None
+        # keep only what says how calls are billed (org names can contain an email address)
+        st = {k: st.get(k) for k in ("loggedIn", "authMethod", "apiProvider", "subscriptionType")}
+        if require_subscription and not (st.get("loggedIn") and st.get("subscriptionType")):
+            raise RuntimeError(
+                "The Claude Code CLI is not signed in with a Claude subscription "
+                f"(auth status: {st}); calls would bill API credits or fail. Run "
+                "`claude auth login --claudeai` first, or pass require_subscription=False.")
+        return st
+
+    def _cmd(self, r: DecisionRequest) -> list[str]:
+        return [self.exe, "-p", "--output-format", "json", "--model", self.model, "--effort", self.effort,
+                "--system-prompt", r.system, "--json-schema", json.dumps(r.schema),
+                "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+
+    def _one(self, r: DecisionRequest) -> dict:
+        try:
+            p = self.runner(self._cmd(r), r.prompt(), self.env, self.timeout)
+        except subprocess.TimeoutExpired:
+            return self._fallback(r, "CLI timeout")
+        except OSError as e:
+            return self._fallback(r, f"CLI not runnable: {e}")
+        try:
+            out = json.loads(p.stdout)
+        except (json.JSONDecodeError, TypeError):
+            return self._fallback(r, f"CLI exit {p.returncode}: {(p.stderr or p.stdout or '')[:200]}")
+        u = out.get("usage") or {}
+        with self._lock:
+            self.input_tokens += (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0)
+            self.cache_write_tokens += u.get("cache_creation_input_tokens") or 0
+            self.cache_read_tokens += u.get("cache_read_input_tokens") or 0
+            self.output_tokens += u.get("output_tokens") or 0
+            self.cost_usd += float(out.get("total_cost_usd") or 0)
+            self.models_used.update((out.get("modelUsage") or {}).keys())
+        if out.get("is_error") or out.get("subtype") != "success":
+            msg = str(out.get("result"))
+            if out.get("api_error_status") == 429 or "usage limit" in msg.lower() or "rate limit" in msg.lower():
+                self.limit_hit = msg[:200]
+            return self._fallback(r, f"CLI {out.get('subtype')}: {msg[:200]}")
+        if out.get("stop_reason") == "refusal":
+            return self._fallback(r, "refusal")
+        d = out.get("structured_output")
+        if d is None:
+            try:
+                d = json.loads(out.get("result") or "")
+            except json.JSONDecodeError:
+                return self._fallback(r, "no structured output")
+        if not isinstance(d, dict) or any(k not in d for k in r.schema.get("required", [])):
+            return self._fallback(r, "output missing required fields")
+        return d
+
+    def _fallback(self, r, why):
+        with self._lock:
+            self.fallbacks_used += 1
+            if len(self.errors) < 50:
+                self.errors.append(why)
+        return {**r.fallback, "rationale": f"fallback ({why})"}
+
+    def decide(self, reqs):
+        out = [None] * len(reqs)
+        live = []
+        for i, r in enumerate(reqs):
+            if self.calls >= self.max_calls:
+                out[i] = self._fallback(r, "call budget exhausted")
+            else:
+                self.calls += 1
+                live.append(i)
+        with ThreadPoolExecutor(self.max_workers) as ex:
+            for i, res in zip(live, ex.map(self._one, [reqs[i] for i in live])):
+                out[i] = res
+        if self.limit_hit:  # stop rather than finish the run on algorithmic fallbacks
+            raise RuntimeError(f"Claude usage or rate limit reached after {self.calls} calls; run stopped: "
+                               f"{self.limit_hit}")
+        return out
+
+
 def make_backend(kind: str = "mock", **kw):
     if kind == "mock":
         return MockBackend(**kw)
     if kind in ("anthropic", "claude"):
         return AnthropicBackend(**kw)
+    if kind in ("claude-code", "claude_code"):
+        return ClaudeCodeBackend(**kw)
     raise ValueError(f"unknown backend {kind!r}")
 
 
