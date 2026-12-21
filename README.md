@@ -108,6 +108,45 @@ stock is conserved to floating-point precision (tested). Wages are sticky downwa
 
 Every run starts from the same welfare-state economy; the chosen regime switches on when AI arrives (year 3).
 
+**Continuous levels.** `make_config(ai=2.5, innovation=0.5)` takes numbers as well as preset names:
+`ai_level(x)` puts AI usefulness on a 0-4 scale (1 `slow`, 2 `moderate`, 3 `fast`, 4 `agi`, every numeric
+parameter interpolated in between; below 1 the capability gain, tool boost and cost decline shrink toward
+0 = AI stuck at today's ability), and `job_creation(m)` scales the medium rate of new occupations and new
+product sectors by `m` (0 = no new kinds of work).
+
+**More drivers** (defaults leave every earlier result unchanged):
+
+| Parameter | What it does |
+|---|---|
+| `AIScenario.compute_growth`, `compute_start`, `scarcity_speed` | Limited compute (chips, energy). Capacity starts at `compute_start` x households in AI work units and grows `compute_growth` a year; when firms want more, the AI price rises until demand fits and the scarcity rent goes to the AI provider. `None` = unlimited. |
+| `SimConfig.human_preference` | Households tilt discretionary spending away from sectors in proportion to their AI share of work (a taste for human-made goods and services). |
+| `SimConfig.retrain_time` | Multiplier on the months needed to retrain into another occupation. |
+
+**More indicators** in every run's monthly records: `p10_wage_real`, `p90_wage_real`, `labor_productivity`,
+`poverty_rate` (below 60% of median consumption), `firms_using_ai` (AI does over 10% of a firm's task work),
+`mean_unemp_months`, `essentials_cost`, `human_only_emp_share`, `retrain_starts`, `new_occ_created`,
+`ai_profit_share`, `compute_scarcity` and `compute_use_vs_cap`.
+
+### Sweeps over levels (`scripts/run_sweep.py`)
+
+```bash
+python scripts/run_sweep.py --suite all --seeds 2 --workers 6     # ~250 runs, all agents algorithmic
+python scripts/run_sweep.py --suite response --llm-policy claude-haiku-5-5 --llm-only --yes   # Claude policymaker arm
+python scripts/export_sweep_dash.py results/sweep <out_dir>        # JSON files for the sweep dashboard
+```
+
+* `levels`: AI usefulness 0, 0.5, ..., 4 x new-work creation 0, 0.25, 0.5, 1, 2, 4 (fixed welfare state), plus no AI.
+* `sensitivity`: one driver at a time around fast AI and medium new work: compute supply, preference for
+  human-made goods, retraining time, firm adoption speed, task substitutability, AI tool boost, AI cost
+  decline, work reserved for humans.
+* `response`: the policymaker as a fixed welfare state, an adaptive rule (`RulePolicyBackend`, strength 1 or 2:
+  more UI and retraining support when unemployment is above 6%, a compute tax rising with AI's share of work
+  paid out as UBI, cutbacks above the debt ceiling), or optionally a Claude model, across AI 1-4 x new work 0.25/1/4.
+
+Each suite writes `summary.csv`, `yearly.csv`, `meta.json` and (not committed) `timeseries.csv.gz` to
+`results/sweep/<suite>/`. Keep `--workers` near the number of physical cores or below: on Windows many
+workers at once spend their time in page faults and the sweep gets slower, not faster.
+
 ## LLM agents alongside algorithmic agents
 
 `econsim/llm_agents.py` lets an LLM take over decisions for a few agents while everyone else stays algorithmic:
@@ -136,7 +175,8 @@ cloud sessions. A Claude run first prints the expected number of calls and a rou
 until you add `--yes`. As a guide, on Opus 5.5 at low effort: 4 firms + 12 households + policymaker over 10
 years ≈ 640 calls ≈ $7; 6 firms + 24 households + policymaker over 20 years ≈ 2,400 calls ≈ $27.
 `--max-calls` caps spend; decisions beyond the cap fall back to the algorithmic rule. `--model` switches
-models (e.g. `claude-sonnet-5-5` at about half the price). The script
+models (e.g. `claude-sonnet-5-5` at about half the price, or `claude-haiku-5-5` at about 1/40th: through
+`claude -p` at low effort a policymaker decision measured ~1,900 input and ~1,000 output tokens, about $0.0009). The script
 writes every decision with the model's stated rationale, and compares LLM-run firms with algorithmic
 firms in the same sectors.
 

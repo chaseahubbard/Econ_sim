@@ -120,6 +120,51 @@ class MockBackend:
         return d
 
 
+class RulePolicyBackend:
+    """Algorithmic policymaker: the same observation, levers and per-year limits as the LLM
+    policymaker, decided by a fixed rule whose ``strength`` scales every response
+    (0 = never change the levers, i.e. the fixed welfare-state baseline; 1 = moderate; 2 =
+    aggressive). It answers only policymaker requests.
+
+    * Slack labour market (unemployment above 6%): raise UI replacement and retraining
+      subsidies in proportion to the gap.
+    * AI dividend: move the compute tax toward ``0.5 x strength x AI share of work`` and pay
+      all of it out as UBI.
+    * Deprivation above 1%: raise the UBI floor.
+    * Debt above the ceiling: trim the UBI floor and raise the income tax; well below it
+      with a tight labour market, let UI drift back to 0.5.
+    """
+
+    def __init__(self, strength: float = 1.0):
+        self.strength = float(strength)
+        self.calls = 0
+
+    def decide(self, reqs):
+        self.calls += len(reqs)
+        return [self._policymaker(r) for r in reqs]
+
+    def _policymaker(self, r):
+        o, lv, k = r.obs, r.obs["levers"], self.strength
+        d = dict(lv)
+        if k > 0:
+            gap = max(0.0, o["unemployment"] - 0.06)
+            d["ui_replacement"] = lv["ui_replacement"] + k * 1.0 * gap
+            d["retrain_subsidy"] = lv["retrain_subsidy"] + k * 4.0 * gap
+            if o["unemployment"] < 0.05:
+                d["ui_replacement"] = lv["ui_replacement"] + 0.5 * (0.5 - lv["ui_replacement"])
+            target = min(0.8, 0.5 * k * o["ai_share_of_work"])
+            d["compute_tax"] = lv["compute_tax"] + 0.5 * (target - lv["compute_tax"])
+            if d["compute_tax"] > 0:
+                d["ubi_from_compute_tax"] = 1.0
+            if o["deprivation"] > 0.01:
+                d["ubi"] = lv["ubi"] + k * 0.02
+            if o["debt_to_gdp"] > o["debt_ceiling"]:
+                d["ubi"] = d["ubi"] - 0.02
+                d["income_tax"] = lv["income_tax"] + 0.01 * k
+        d["rationale"] = f"rule (strength {k:g})"
+        return d
+
+
 class CallableBackend:
     """Adapter for any provider: ``fn(system: str, prompt: str, schema: dict) -> dict``."""
 
@@ -156,6 +201,8 @@ class AnthropicBackend:
     """
 
     PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+    # models that accept server-side refusal fallbacks (Haiku has none)
+    FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
 
     def __init__(self, model: str = "claude-opus-5-5", effort: str = "low", max_workers: int = 8,
                  max_calls: int = 2000, max_tokens: int = 4000, client=None):
@@ -176,11 +223,12 @@ class AnthropicBackend:
     def _one(self, r: DecisionRequest) -> dict:
         a = self.anthropic
         try:
+            fb = ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+                  if self.model in self.FALLBACK_MODELS else {})
             resp = self.client.beta.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
+                **fb,
                 system=r.system,
                 cache_control={"type": "ephemeral"},
                 output_config={"effort": self.effort,
@@ -360,6 +408,8 @@ def make_backend(kind: str = "mock", **kw):
         return AnthropicBackend(**kw)
     if kind in ("claude-code", "claude_code"):
         return ClaudeCodeBackend(**kw)
+    if kind == "rule":
+        return RulePolicyBackend(**kw)
     raise ValueError(f"unknown backend {kind!r}")
 
 

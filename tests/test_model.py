@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 import types
 
 import numpy as np
@@ -158,3 +159,71 @@ def test_claude_code_backend(monkeypatch):
         ClaudeCodeBackend(runner=_fake_cli(stdout=limited)).decide([req])
     with pytest.raises(RuntimeError, match="subscription"):
         ClaudeCodeBackend(runner=_fake_cli(auth={"loggedIn": True, "authMethod": "oauth_token"}))
+
+
+def test_continuous_levels():
+    from dataclasses import astuple
+    from econsim.config import AI_PRESETS, INNOVATION_PRESETS, ai_level, job_creation
+    for lv, name in [(1, "slow"), (2, "moderate"), (3, "fast"), (4, "agi")]:
+        a, p = ai_level(lv), AI_PRESETS[name]
+        assert astuple(replace(a, name="")) == astuple(replace(p, name=""))
+    mid = ai_level(2.5)
+    assert mid.cap_max[0] == pytest.approx((AI_PRESETS["moderate"].cap_max[0] + AI_PRESETS["fast"].cap_max[0]) / 2)
+    assert ai_level(0).cap_max == ai_level(0).cap_start and ai_level(0).augmentation_max == 0
+    with pytest.raises(ValueError):
+        ai_level(4.5)
+    assert job_creation(2).new_occ_per_year == 2 * INNOVATION_PRESETS["medium"].new_occ_per_year
+    cfg = make_config(2.5, 0.5)
+    assert cfg.ai.name == "ai2.5" and cfg.innovation.name == "jobs0.5"
+
+
+def test_job_creation_level_controls_new_work():
+    none = Economy(make_config(3.0, 0.0, years=10, seed=1, **SMALL)).run().dataframe()
+    many = Economy(make_config(3.0, 4.0, years=10, seed=1, **SMALL)).run().dataframe()
+    assert none.new_occ_created.iloc[-1] == 0 and none.n_sectors.nunique() == 1
+    assert many.new_occ_created.iloc[-1] > 10
+
+
+def test_compute_limit_raises_price_and_slows_automation():
+    free = run("fast", years=12)
+    cfg = make_config("fast", "medium", years=12, seed=0, **SMALL)
+    cfg = replace(cfg, ai=replace(cfg.ai, compute_growth=0.2))
+    tight = Economy(cfg).run()
+    a, b = free.dataframe(), tight.dataframe()
+    assert b.compute_scarcity.max() > 1.5 and a.compute_scarcity.max() == 1.0
+    assert b.ai_task_share.iloc[-12:].mean() < a.ai_task_share.iloc[-12:].mean()
+    assert abs(tight.money_check()) < 1e-8 * (tight.total_money() + abs(tight.money0))
+
+
+def test_human_preference_and_retraining_speed_stay_consistent():
+    e = run("fast", years=10, human_preference=0.6, retrain_time=0.5)
+    assert abs(e.money_check()) < 1e-8 * (e.total_money() + abs(e.money0))
+    assert e.occ_train[0] == pytest.approx(0.5 * (3.0 + 18.0 * e.occ_cx[0]))
+    df = e.dataframe()
+    for k in ("poverty_rate", "firms_using_ai", "labor_productivity", "p10_wage_real", "retrain_starts"):
+        assert np.isfinite(df[k]).all()
+
+
+def test_rule_policymaker_strength():
+    from econsim.llm_agents import LLMPolicyController, RulePolicyBackend
+    fixed, strong = LLMPolicyController(RulePolicyBackend(0)), LLMPolicyController(RulePolicyBackend(2))
+    e0 = run("fast", years=10, controllers=[fixed])
+    e2 = run("fast", years=10, controllers=[strong])
+    assert all(d["applied"] == fixed.log[0]["applied"] for d in fixed.log)  # strength 0 never moves a lever
+    assert e0.pol.compute_tax == 0 and e2.pol.compute_tax > 0 and e2.pol.ubi_from_compute_tax == 1.0
+    assert e2.pol.retrain_subsidy > 0
+
+
+def test_haiku_requests_skip_server_side_fallbacks():
+    pytest.importorskip("anthropic")
+    from econsim.llm_agents import AnthropicBackend, DecisionRequest, FIRM_SCHEMA
+    seen = {}
+    good = {"markup": 0.3, "ai_adoption_target": 1, "production_bias": 1, "payout_ratio": 0.5, "rationale": "x"}
+    client = _fake_client(payload=good)
+    inner = client.beta.messages.create
+    client.beta.messages.create = lambda **kw: (seen.update(kw), inner(**kw))[1]
+    req = DecisionRequest("firm", 0, "sys", {"a": 1}, FIRM_SCHEMA, {"markup": 0.2})
+    AnthropicBackend(model="claude-haiku-5-5", client=client).decide([req])
+    assert "fallbacks" not in seen and "betas" not in seen
+    AnthropicBackend(model="claude-opus-5-5", client=client).decide([req])
+    assert seen["fallbacks"] == "default"

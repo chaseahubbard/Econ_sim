@@ -1,0 +1,10 @@
+{
+  "suite": "sensitivity",
+  "runs": 64,
+  "seeds": 2,
+  "households": 20000,
+  "firms": 160,
+  "years": 30.0,
+  "seconds": 707,
+  "llm_policy": null
+}

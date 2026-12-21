@@ -1,0 +1,24 @@
+{
+  "suite": "response",
+  "runs": 24,
+  "failed": 0,
+  "seeds": 2,
+  "households": 20000,
+  "firms": 160,
+  "years": 30.0,
+  "seconds": 1684,
+  "llm_policy": "claude-haiku-5-5",
+  "llm": {
+    "calls": 648,
+    "fallbacks": 0,
+    "input_tokens": 636625,
+    "output_tokens": 681718,
+    "cache_read_tokens": 581360,
+    "cost_usd": 0.4739,
+    "errors": [],
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "effort": "low"
+  }
+}

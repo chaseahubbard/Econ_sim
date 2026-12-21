@@ -5,3 +5,5 @@ __pycache__/
 results/**/timeseries.csv.gz
 results/llm_run/
 .env
+# per-run checkpoints written by scripts/run_sweep.py (large, regenerable)
+results/sweep/*/runs/

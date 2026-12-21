@@ -55,6 +55,14 @@ class AIScenario:
     # Firms' organisational adoption speed (per month) and AI-native entrants.
     firm_adoption_speed: float = 0.06
     ai_native_entrants: bool = True
+    # Compute supply (chips, energy, data centres). None = unlimited: AI work is sold at the
+    # cost path above in any quantity. Otherwise capacity starts at ``compute_start`` x the
+    # number of households (in AI work units) when AI arrives and grows ``compute_growth`` a
+    # year; when firms want more than that, the price rises until demand fits (scarcity rents
+    # go to the AI provider). ``scarcity_speed`` is how fast the price adjusts each month.
+    compute_growth: float | None = None
+    compute_start: float = 0.05
+    scarcity_speed: float = 0.25
 
 
 # --------------------------------------------------------------------------------------
@@ -171,6 +179,10 @@ class SimConfig:
     retrain_consider: float = 0.15  # monthly chance an eligible worker reviews options
     retrain_horizon: float = 60.0  # months over which retraining payoffs are evaluated
     tuition: float = 0.25  # monthly tuition while retraining (fraction of mean wage)
+    retrain_time: float = 1.0  # multiplier on months needed to retrain (0.5 = twice as fast)
+    # Consumers' preference for human-made goods and services: each sector's discretionary
+    # budget share is scaled by (1 - human_preference x the sector's AI share of task work).
+    human_preference: float = 0.0
     # --- capital market ---
     discount_rate: float = 0.05
     fund_retain: float = 0.03
@@ -265,12 +277,66 @@ POLICY_PRESETS = {
 }
 
 
-def make_config(ai: str = "moderate", innovation: str = "medium", policy: str = "welfare_state",
+# --------------------------------------------------------------------------------------
+# Continuous levels (for sweeps)
+# --------------------------------------------------------------------------------------
+AI_LADDER = ("slow", "moderate", "fast", "agi")
+
+
+def _lerp(a, b, w):
+    if w <= 0:
+        return a
+    if w >= 1:
+        return b
+    if isinstance(a, tuple):
+        return tuple(_lerp(x, y, w) for x, y in zip(a, b))
+    if isinstance(a, bool) or not isinstance(a, (int, float)) or a is None or b is None:
+        return a if w < 0.5 else b
+    return a + (b - a) * w
+
+
+def ai_level(level: float) -> AIScenario:
+    """AI usefulness on a continuous scale: 1 = ``slow``, 2 = ``moderate``, 3 = ``fast``,
+    4 = ``agi``; values in between interpolate every numeric parameter of the two presets.
+    Below 1 the capability gain, tool boost and cost decline of ``slow`` are scaled down, so
+    0 is AI that stays at today's capability (not the no-AI counterfactual, which is the
+    ``none`` preset)."""
+    level = float(level)
+    if not 0.0 <= level <= 4.0:
+        raise ValueError("ai level must be between 0 and 4")
+    if level >= 1.0:
+        i = min(int(level), 3)
+        lo, hi = AI_PRESETS[AI_LADDER[i - 1]], AI_PRESETS[AI_LADDER[min(i, 3)]]
+        w = level - i
+        kw = {f: _lerp(getattr(lo, f), getattr(hi, f), w) for f in lo.__dataclass_fields__ if f != "name"}
+    else:
+        s = AI_PRESETS["slow"]
+        kw = {f: getattr(s, f) for f in s.__dataclass_fields__ if f != "name"}
+        kw["cap_max"] = tuple(a + (b - a) * level for a, b in zip(s.cap_start, s.cap_max))
+        kw["augmentation_max"] = s.augmentation_max * level
+        kw["cost_decline"] = s.cost_decline * level
+        kw["cost_floor"] = 1.0 - (1.0 - s.cost_floor) * level
+    return AIScenario(name=f"ai{level:g}", **kw)
+
+
+def job_creation(mult: float) -> InnovationScenario:
+    """New-work creation as a multiple of the ``medium`` preset: new occupations and new
+    product sectors per year are both scaled by ``mult`` (0 = no new kinds of work at all;
+    ``low`` is about 0.27 and ``high`` about 2.7, though ``high`` also makes new work bigger)."""
+    m = INNOVATION_PRESETS["medium"]
+    return replace(m, name=f"jobs{mult:g}", new_occ_per_year=m.new_occ_per_year * mult,
+                   new_sector_per_year=m.new_sector_per_year * mult)
+
+
+def make_config(ai="moderate", innovation="medium", policy: str = "welfare_state",
                 **overrides) -> SimConfig:
-    """Build a SimConfig from preset names plus keyword overrides."""
+    """Build a SimConfig from preset names plus keyword overrides. ``ai`` may also be a
+    number (continuous level, see ``ai_level``) and ``innovation`` a number (multiple of
+    medium new-work creation, see ``job_creation``)."""
     cfg = SimConfig(
-        ai=replace(AI_PRESETS[ai]),
-        innovation=replace(INNOVATION_PRESETS[innovation]),
+        ai=ai_level(ai) if isinstance(ai, (int, float)) else replace(AI_PRESETS[ai]),
+        innovation=(job_creation(innovation) if isinstance(innovation, (int, float))
+                    else replace(INNOVATION_PRESETS[innovation])),
         policy=replace(POLICY_PRESETS[policy]),
     )
     return replace(cfg, **overrides) if overrides else cfg

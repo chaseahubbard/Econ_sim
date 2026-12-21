@@ -97,6 +97,9 @@ class Economy:
         self.kappa = cfg.ai.oversight0
         self.hours = 1.0
         self.ai_price = cfg.ai.cost0
+        self.compute_mult = 1.0  # scarcity mark-up on AI work when compute supply binds
+        self.compute_used = 0.0  # AI work units bought last month
+        self.compute_cap = math.inf
         self._init_catalog()
         self._init_households()
         self._init_equilibrium()
@@ -123,6 +126,7 @@ class Economy:
         for name, (req, cx) in catalog.OCCUPATIONS.items():
             self._add_occupation(name, np.array(req, float), cx, born=-1)
         self.aiops = self.occ_names.index(catalog.AI_OPS)
+        self.n_occ_init = self.n_occ
         # occupations AI is never used for (trust/regulation/preference): most social ones
         n_init = self.n_occ
         n_ho = int(round(self.cfg.ai.human_only_share * (n_init - 1)))
@@ -188,7 +192,7 @@ class Economy:
 
     @property
     def occ_train(self):  # base months to train into an occupation
-        return 3.0 + 18.0 * self.occ_cx
+        return (3.0 + 18.0 * self.occ_cx) * self.cfg.retrain_time
 
     def _init_households(self):
         N, rng = self.N, self.rng
@@ -416,7 +420,7 @@ class Economy:
             "wages", "income_tax", "corp_tax", "div_tax", "compute_tax", "wealth_tax", "estate_tax",
             "ui", "ubi", "assist", "jg", "stipend", "tuition_sub", "gov_cons", "swf_div", "compute", "subs",
             "ai_hw", "dividends", "swf_gov_div", "cons_nom", "cons_real", "gov_real", "ai_real", "hires", "layoffs",
-            "bankrupt", "entries")}
+            "bankrupt", "entries", "retrain_starts", "ai_profit")}
         self._update_tech()
         self._innovate()
         self._demographics()
@@ -474,6 +478,13 @@ class Economy:
             self.kappa = ai.oversight_min + (ai.oversight0 - ai.oversight_min) * math.exp(-yrs / ai.autonomy_years)
             # compute is priced on a global market: nominal path = cost decline x target inflation
             self.ai_price = ai.cost0 * self.W0 * self._nominal_path() * max(ai.cost_floor, (1 - ai.cost_decline) ** yrs)
+            if ai.compute_growth is not None:
+                # limited compute: the price moves until the work firms buy fits capacity
+                self.compute_cap = ai.compute_start * self.N * (1 + ai.compute_growth) ** yrs
+                if self.compute_used > 0:
+                    ratio = self.compute_used / self.compute_cap
+                    self.compute_mult = float(np.clip(self.compute_mult * ratio ** ai.scarcity_speed, 1.0, 100.0))
+                self.ai_price *= self.compute_mult
             gap = (self.A[None, :] - self.occ_cx[:, None]) / ai.softness
             logq = (self.occ_req * np.log(logistic(gap) + 1e-12)).sum(1)
             q = np.exp(logq)
@@ -968,6 +979,7 @@ class Economy:
         self.h_status[g] = TRAIN
         self.h_train_target[g] = target[go]
         self.h_train_left[g] = T[go]
+        self.flow["retrain_starts"] += len(g)
 
     # ---- public helpers used by external controllers (e.g. LLM agents) ----
     def occupation_options(self, i: int, k: int = 4) -> list[dict]:
@@ -1003,6 +1015,8 @@ class Economy:
         self.h_status[i] = TRAIN
         self.h_train_target[i] = occ_id
         self.h_train_left[i] = max(1, int(months))
+        if hasattr(self, "flow"):
+            self.flow["retrain_starts"] += 1
 
     # ==================================================================================
     # Production & payroll
@@ -1056,6 +1070,7 @@ class Economy:
         # compute bill
         units = np.divide(A, np.maximum(self.aiq, 1e-12)[None, :], out=np.zeros_like(A), where=self.aiq[None, :] > 0)
         compute = units.sum(1) * self.ai_price
+        self.compute_used = float(units.sum())
         ctax = compute * self.pol.compute_tax
         self.f_money -= wage_bill + compute + ctax
         self.f_cost = wage_bill + compute + ctax
@@ -1160,6 +1175,13 @@ class Economy:
         ess_split = np.divide(price * sub_w, (price * sub_w).sum(1, keepdims=True),
                               out=np.zeros_like(price), where=(price * sub_w).sum(1, keepdims=True) > 0)
         share = self.sec_share[secs] / self.sec_share[secs].sum()
+        if cfg.human_preference > 0:  # tilt discretionary spending toward human-made goods
+            fa = self.f_alive
+            a_s = np.bincount(self.f_sector[fa], weights=self.f_A[fa].sum(1), minlength=self.S)[secs]
+            h_s = np.bincount(self.f_sector[fa], weights=self.f_H[fa].sum(1), minlength=self.S)[secs]
+            ai_s = np.divide(a_s, a_s + h_s, out=np.zeros_like(a_s), where=(a_s + h_s) > 0)
+            share = share * (1 - min(cfg.human_preference, 1.0) * ai_s)
+            share = share / share.sum()
         Bm = ess[:, None] * ess_split + (B - ess)[:, None] * share[None, :]
         self.sub_cost_ref = float(np.median(sub_cost))
         if not hasattr(self, "sub_cost0"):
@@ -1570,6 +1592,8 @@ class Economy:
         wages = self.h_wage[emp]
         new_occ = self.occ_born[self.h_occ] >= 0
         n_alive = self.f_alive.sum()
+        fH, fA = self.f_H.sum(1), self.f_A.sum(1)
+        f_ai = np.divide(fA, fA + fH, out=np.zeros_like(fA), where=(fA + fH) > 0)
         rec = {
             "t": self.t, "year": self.t / 12,
             "gdp_nominal": gdp, "gdp_real": real_gdp, "price_level": self.P, "inflation": (1 + self.infl) ** 12 - 1,
@@ -1607,6 +1631,20 @@ class Economy:
             "profit_share": (fl["dividends"]) / max(gdp, 1e-9),
             "unit_price_real": self.unit_price / max(self.P, 1e-9), "swf_share": self.gov_units / self.units_total,
             "hires": fl["hires"], "layoffs": fl["layoffs"], "money_drift": self.money_check(),
+            # --- added indicators ---
+            "p10_wage_real": float(np.percentile(wages, 10) / self.P) if len(wages) else 0.0,
+            "p90_wage_real": float(np.percentile(wages, 90) / self.P) if len(wages) else 0.0,
+            "labor_productivity": real_gdp / max(emp.sum(), 1),
+            "poverty_rate": float((cons < 0.6 * np.median(cons)).mean()),
+            "firms_using_ai": float((f_ai[self.f_alive] > 0.10).mean()) if n_alive else 0.0,
+            "mean_unemp_months": float(self.h_unemp_dur[st == UNEMP].mean()) if unemp else 0.0,
+            "essentials_cost": self.living,
+            "human_only_emp_share": float(((self.occ_ceiling[self.h_occ] == 0) & emp).sum() / max(emp.sum(), 1)),
+            "retrain_starts": fl["retrain_starts"] / N,
+            "new_occ_created": self.n_occ - self.n_occ_init,
+            "ai_profit_share": fl.get("ai_profit", 0.0) / max(gdp, 1e-9),
+            "compute_scarcity": self.compute_mult,
+            "compute_use_vs_cap": self.compute_used / self.compute_cap if math.isfinite(self.compute_cap) else 0.0,
         }
         self.records.append(rec)
 

@@ -1,0 +1,10 @@
+{
+  "suite": "response",
+  "runs": 72,
+  "seeds": 2,
+  "households": 20000,
+  "firms": 160,
+  "years": 30.0,
+  "seconds": 898,
+  "llm_policy": null
+}
