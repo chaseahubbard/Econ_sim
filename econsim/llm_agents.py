@@ -23,6 +23,10 @@ Backends (all share ``decide(list[DecisionRequest]) -> list[dict]``):
                          errors or refusals.
 * ``ClaudeCodeBackend`` - Claude through the Claude Code CLI (``claude -p``) on a Claude
                          subscription login instead of API credits; same prompts and schemas.
+* ``SubagentBackend``  - hands each decision to something outside the simulation through
+                         files: a Claude Code session whose subagents play the agents reads a
+                         request with ``scripts/subagent_io.py get`` and answers with ``put``.
+                         Also writes a live status for the agent monitor page.
 * ``CallableBackend``  - wrap any ``fn(system, prompt, schema) -> dict`` (other providers,
                          local models).
 
@@ -37,6 +41,7 @@ import os
 import shutil
 import subprocess
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable
@@ -401,6 +406,212 @@ class ClaudeCodeBackend:
         return out
 
 
+def _atomic_json(path: str, obj) -> None:
+    """Write JSON so readers never see a half-written file (retries while Windows has it open)."""
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, default=float)
+    for _ in range(100):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+    os.replace(tmp, path)
+
+
+def _read_json(path: str):
+    for _ in range(20):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        except (PermissionError, json.JSONDecodeError):
+            time.sleep(0.05)
+    return None
+
+
+LIVE_SERIES = ("unemployment", "inflation", "gdp_real", "median_cons_real", "p10_cons_real", "gini_income",
+               "ai_task_share", "poverty_rate", "gov_debt_gdp", "compute_scarcity", "labor_share",
+               "mean_unemp_months", "deprivation")
+
+
+class SubagentBackend:
+    """Decisions made outside the simulation, handed over through files.
+
+    Each call to ``decide`` is one *round*. For every agent in it the backend writes
+    ``<run_dir>/queue/rNNN/<slot>.req.json`` (role, rules, situation, the agent's last few
+    decisions as memory, answer schema) and waits. Slots are stable names for the agents of a
+    round: ``firm1``.., ``hh01``.., ``policy``. Whatever plays the agents (here: subagents of a
+    Claude Code session, one per slot and round) reads its request with
+    ``scripts/subagent_io.py get`` and answers with ``scripts/subagent_io.py put``, which checks
+    the answer. A slot falls back to the algorithmic decision when its answer is invalid, when
+    ``<slot>.skip`` or ``queue/STOP`` appears, or after ``round_timeout`` seconds.
+
+    For the agent monitor page (``monitor/index.html``) it keeps ``<run_dir>/live/status.json``
+    (round, every slot's state), ``live/series.json`` (monthly indicators so far) and
+    ``live/decisions.json`` (every decision with its rationale) up to date.
+    """
+
+    def __init__(self, run_dir: str, round_timeout: float = 1500.0, poll: float = 0.5, memory: int = 3,
+                 n_rounds: int | None = None, label: str = "", agent_model: str = ""):
+        self.run_dir = run_dir
+        self.qdir, self.live = os.path.join(run_dir, "queue"), os.path.join(run_dir, "live")
+        os.makedirs(self.qdir, exist_ok=True)
+        os.makedirs(self.live, exist_ok=True)
+        self.round_timeout, self.poll, self.memory = round_timeout, poll, memory
+        self.n_rounds, self.label, self.agent_model = n_rounds, label, agent_model
+        self.round = 0
+        self.calls = self.fallbacks_used = 0
+        self.input_tokens = self.output_tokens = self.cache_read_tokens = 0
+        self.cost_usd = 0.0
+        self.errors: list[str] = []
+        self.history: dict[str, list[dict]] = {}
+        self.feed: list[dict] = []
+        self.slots_state: dict[str, dict] = {}
+        self.state, self.cur = "starting", {}
+        self.econ = None  # set by the run script so the live files can show the simulation clock
+        self.started = time.time()
+
+    # ------------------------------------------------------------------ naming
+    @staticmethod
+    def slot_names(reqs) -> list[str]:
+        seen: dict[str, int] = {}
+        out = []
+        for r in reqs:
+            seen[r.role] = seen.get(r.role, 0) + 1
+            k = seen[r.role]
+            out.append("policy" if r.role == "policymaker" else f"hh{k:02d}" if r.role == "household"
+                       else f"{r.role}{k}")
+        return out
+
+    @staticmethod
+    def agent_label(r) -> str:
+        if r.role == "firm":
+            return f"{str(r.obs.get('sector', '?')).capitalize()} firm #{r.agent_id}"
+        if r.role == "household":
+            return f"Household #{r.agent_id}"
+        return "Finance minister"
+
+    @staticmethod
+    def agent_detail(r) -> str:
+        o = r.obs
+        try:
+            if r.role == "firm":
+                return (f"{o['employees']} staff, AI does {o['ai_share_of_work']:.0%} of work, "
+                        f"cash {o['cash_months_of_costs']:.1f} months of costs")
+            if r.role == "household":
+                return f"{o['persona']}; {o['status']}, {o['occupation']}"
+            return f"unemployment {o['unemployment']:.1%}, debt {o['debt_to_gdp']:.0%} of GDP"
+        except (KeyError, TypeError, ValueError):
+            return ""
+
+    # ------------------------------------------------------------------ live files
+    def tick(self, econ=None):
+        econ = econ or self.econ
+        if econ is not None and econ.records:
+            rows = [{"t": i, **{k: _num(r.get(k, 0), 5) for k in LIVE_SERIES}} for i, r in enumerate(econ.records)]
+            _atomic_json(os.path.join(self.live, "series.json"), rows)
+        self._write_status()
+
+    def _write_status(self):
+        e = self.econ
+        _atomic_json(os.path.join(self.live, "status.json"), {
+            "label": self.label, "agent_model": self.agent_model, "state": self.state,
+            "t": None if e is None else int(e.t), "months": None if e is None else int(e.cfg.months),
+            "ai_start": None if e is None else int(e.ai_start),
+            "policy_start": None if e is None else int(e.policy_start),
+            "round": self.cur.get("round"), "round_t": self.cur.get("t"), "rounds_done": self.round - (
+                1 if self.state == "waiting" else 0), "n_rounds": self.n_rounds,
+            "slots": list(self.slots_state.values()), "decisions": len(self.feed),
+            "fallbacks": self.fallbacks_used, "started": self.started, "updated": time.time()})
+
+    def finish(self):
+        self.state = "done"
+        self.tick()
+
+    # ------------------------------------------------------------------ decisions
+    def _fallback(self, r, why):
+        self.fallbacks_used += 1
+        if len(self.errors) < 50:
+            self.errors.append(why)
+        return {**r.fallback, "rationale": f"fallback ({why})"}
+
+    def decide(self, reqs):
+        n = self.round
+        self.round += 1
+        rdir = os.path.join(self.qdir, f"r{n:03d}")
+        os.makedirs(rdir, exist_ok=True)
+        slots = self.slot_names(reqs)
+        t = None if self.econ is None else int(self.econ.t)
+        year = None if t is None else round(t / 12, 2)
+        for s, r in zip(slots, reqs):
+            key = f"{r.role}:{r.agent_id}"
+            _atomic_json(os.path.join(rdir, f"{s}.req.json"), {
+                "round": n, "t": t, "year": year, "slot": s, "role": r.role, "agent_id": int(r.agent_id),
+                "label": self.agent_label(r), "system": r.system, "situation": r.obs,
+                "memory": self.history.get(key, [])[-self.memory:], "schema": r.schema})
+        _atomic_json(os.path.join(rdir, "index.json"), {"round": n, "t": t, "slots": slots, "open": True})
+        self.calls += len(reqs)
+        posted = time.time()
+        self.slots_state = {s: {"slot": s, "role": r.role, "label": self.agent_label(r),
+                                "detail": self.agent_detail(r), "status": "posted", "posted": posted}
+                            for s, r in zip(slots, reqs)}
+        self.state, self.cur = "waiting", {"round": n, "t": t}
+        self.tick()
+
+        out: list[dict | None] = [None] * len(reqs)
+        secs: list[float | None] = [None] * len(reqs)
+        pending = set(range(len(reqs)))
+        deadline = posted + self.round_timeout
+        while pending:
+            stop = os.path.exists(os.path.join(self.qdir, "STOP"))
+            changed = False
+            for i in sorted(pending):
+                s, r = slots[i], reqs[i]
+                base, st = os.path.join(rdir, s), self.slots_state[s]
+                if os.path.exists(base + ".resp.json"):
+                    d = _read_json(base + ".resp.json")
+                    if isinstance(d, dict) and all(k in d for k in r.schema.get("required", [])):
+                        out[i] = d
+                        st.update(status="decided", decision={k: v for k, v in d.items() if k != "rationale"},
+                                  rationale=str(d.get("rationale", "")))
+                    else:
+                        out[i] = self._fallback(r, "invalid answer")
+                        st.update(status="fallback", rationale=out[i]["rationale"])
+                    secs[i] = round(time.time() - posted, 1)
+                elif os.path.exists(base + ".skip") or stop or time.time() > deadline:
+                    why = "skipped" if os.path.exists(base + ".skip") else "stopped" if stop else "timeout"
+                    out[i] = self._fallback(r, why)
+                    st.update(status="fallback", rationale=out[i]["rationale"])
+                elif st["status"] == "posted" and os.path.exists(base + ".picked"):
+                    st.update(status="thinking", picked=time.time())
+                    changed = True
+                    continue
+                else:
+                    continue
+                pending.discard(i)
+                changed = True
+            if changed:
+                self._write_status()
+            if pending:
+                time.sleep(self.poll)
+        _atomic_json(os.path.join(rdir, "index.json"), {"round": n, "t": t, "slots": slots, "open": False})
+
+        for i, (s, r, d) in enumerate(zip(slots, reqs, out)):
+            rat = str(d.get("rationale", ""))
+            dec = {k: v for k, v in d.items() if k != "rationale"}
+            self.feed.append({"round": n, "t": t, "year": year, "slot": s, "role": r.role,
+                              "agent_id": int(r.agent_id), "label": self.agent_label(r),
+                              "detail": self.agent_detail(r), "decision": dec, "rationale": rat,
+                              "fallback": rat.startswith("fallback ("), "secs": secs[i]})
+            self.history.setdefault(f"{r.role}:{r.agent_id}", []).append(
+                {"year": year, "decision": dec, "rationale": rat[:240]})
+        _atomic_json(os.path.join(self.live, "decisions.json"), self.feed)
+        self.state = "simulating"
+        self._write_status()
+        return out
+
+
 def make_backend(kind: str = "mock", **kw):
     if kind == "mock":
         return MockBackend(**kw)
@@ -410,6 +621,8 @@ def make_backend(kind: str = "mock", **kw):
         return ClaudeCodeBackend(**kw)
     if kind == "rule":
         return RulePolicyBackend(**kw)
+    if kind == "subagent":
+        return SubagentBackend(**kw)
     raise ValueError(f"unknown backend {kind!r}")
 
 
@@ -434,13 +647,18 @@ class Controller:
         self.backend, self.interval, self.start_month = backend, interval, start_month
         self.log: list[dict] = []
 
+    def fires(self, econ, phase) -> bool:
+        return phase == self.phase and econ.t >= self.start_month and (econ.t - self.start_month) % self.interval == 0
+
     def on_phase(self, econ, phase):
-        if phase != self.phase or econ.t < self.start_month or (econ.t - self.start_month) % self.interval:
+        if not self.fires(econ, phase):
             return
         reqs = self.requests(econ)
-        if not reqs:
-            return
-        decisions = self.backend.decide(reqs)
+        if reqs:
+            self.record(econ, reqs, self.backend.decide(reqs))
+
+    def record(self, econ, reqs, decisions):
+        """Apply each decision and log it with the observation it answered."""
         for r, d in zip(reqs, decisions):
             applied = self.apply(econ, r, d or r.fallback)
             self.log.append({"t": econ.t, "role": r.role, "agent": r.agent_id, "decision": d, "applied": applied,
@@ -451,6 +669,40 @@ class Controller:
 
     def apply(self, econ, req, d) -> dict:
         raise NotImplementedError
+
+
+class RoundController:
+    """Sends the requests of several controllers that fire in the same phase to the backend as
+    one batch, so all agents of a round decide together (one round of subagents instead of one
+    per controller). The child controllers keep their own logs."""
+
+    def __init__(self, backend, controllers):
+        self.backend, self.controllers = backend, list(controllers)
+
+    def on_phase(self, econ, phase):
+        batch = [(c, c.requests(econ)) for c in self.controllers if c.fires(econ, phase)]
+        reqs = [r for _, rs in batch for r in rs]
+        if not reqs:
+            return
+        ds, i = self.backend.decide(reqs), 0
+        for c, rs in batch:
+            c.record(econ, rs, ds[i:i + len(rs)])
+            i += len(rs)
+
+    @property
+    def log(self):
+        return [e for c in self.controllers for e in c.log]
+
+
+class LiveMonitor:
+    """Refreshes a backend's live files once a simulated month (``backend.tick``)."""
+
+    def __init__(self, backend):
+        self.backend, self.log = backend, []
+
+    def on_phase(self, econ, phase):
+        if phase == "month_start":
+            self.backend.tick(econ)
 
 
 # ---------------------------------- firms ---------------------------------------------
@@ -524,6 +776,8 @@ class LLMFirmController(Controller):
                 "profit_margin": _num(econ.f_profit_ema[f] / max(econ.f_rev_ema[f], 1e-9)),
                 "employees": heads, "ai_share_of_work": _num(econ.f_A[f].sum() / max(HA, 1e-9)),
                 "ai_readiness": _num(econ.f_ready[f]), "payout_ratio": _num(econ.f_payout[f]),
+                "compute_price_multiple": _num(econ.compute_mult),
+                "buyers_shift_away_from_ai_made_goods": _num(econ.cfg.human_preference),
                 "tasks": [{"task": econ.occ_names[j], "weight": _num(alpha[j]), "human_cost": _num(h[j]),
                            "ai_cost": _num(a[j]) if np.isfinite(a[j]) else None} for j in top],
             }
@@ -576,7 +830,8 @@ PERSONAS = [
     "near retirement, short planning horizon",
 ]
 
-STATUS = {UNEMP: "unemployed", EMP: "employed", TRAIN: "training", JG: "public job-guarantee work"}
+STATUS = {UNEMP: "unemployed", EMP: "employed", TRAIN: "training", JG: "public job-guarantee work",
+          4: "not looking for work"}
 
 
 class LLMHouseholdController(Controller):
@@ -669,12 +924,8 @@ class LLMPolicyController(Controller):
         self.objective, self.debt_ceiling = objective, debt_ceiling
         self._start = start_month
 
-    def on_phase(self, econ, phase):
-        if phase == self.phase and econ.t >= (econ.policy_start if self._start is None else self._start):
-            reqs = self.requests(econ)
-            for r, d in zip(reqs, self.backend.decide(reqs)):
-                self.log.append({"t": econ.t, "role": "policymaker", "agent": 0, "decision": d,
-                                 "applied": self.apply(econ, r, d), "obs": r.obs})
+    def fires(self, econ, phase) -> bool:
+        return phase == self.phase and econ.t >= (econ.policy_start if self._start is None else self._start)
 
     def requests(self, econ):
         recs = econ.records[-12:]
@@ -685,6 +936,10 @@ class LLMPolicyController(Controller):
                "deprivation": avg("deprivation"), "income_gini": avg("gini_income"),
                "debt_to_gdp": avg("gov_debt_gdp"), "debt_ceiling": self.debt_ceiling,
                "tax_revenue_to_gdp": avg("tax_revenue_gdp"), "transfers_to_gdp": avg("transfers_gdp"),
+               "poverty_rate": avg("poverty_rate"), "mean_months_unemployed": avg("mean_unemp_months"),
+               "ai_company_profits_to_gdp": avg("ai_profit_share"),
+               "compute_price_multiple": avg("compute_scarcity"),
+               "new_occupations_since_start": int(recs[-1].get("new_occ_created", 0)),
                "levers": {k: _num(getattr(econ.pol, k)) for k in POLICY_LEVERS}}
         fb = dict(obs["levers"])
         return [DecisionRequest("policymaker", 0, POLICY_SYSTEM.format(objective=self.objective), obs,

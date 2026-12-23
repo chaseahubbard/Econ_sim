@@ -1,0 +1,1041 @@
+group,view,measure,year,p10,p25,p50,p75,p90
+slow,model,gdp,2027,-3.472,-1.266,0.621,1.919,4.58
+slow,model,gdp,2028,-1.568,-0.639,1.069,2.091,3.578
+slow,model,gdp,2029,-0.888,0.528,1.481,2.297,3.608
+slow,model,gdp,2030,-0.287,1.024,1.868,2.605,3.705
+slow,model,gdp,2031,0.085,1.383,2.098,2.879,3.914
+slow,model,gdp,2032,0.564,1.598,2.471,3.105,4.236
+slow,model,gdp,2033,1.045,1.814,2.656,3.285,4.488
+slow,model,gdp,2034,1.24,2.059,2.899,3.467,4.748
+slow,model,gdp,2035,1.417,2.351,3.084,3.713,5.015
+slow,model,gdp,2036,1.561,2.447,3.237,3.969,5.187
+slow,model,gdp,2037,1.813,2.579,3.37,4.209,5.412
+slow,model,gdp,2038,1.931,2.697,3.575,4.531,5.568
+slow,model,gdp,2039,2.145,2.788,3.732,4.806,5.788
+slow,model,gdp,2040,2.241,2.953,3.787,5.068,6.0
+slow,model,gdp,2041,2.339,3.069,3.983,5.317,6.186
+slow,model,gdp,2042,2.323,3.181,4.149,5.574,6.282
+slow,model,gdp,2043,2.486,3.249,4.251,5.704,6.432
+slow,model,gdp,2044,2.478,3.27,4.408,5.705,6.814
+slow,model,gdp,2045,2.494,3.343,4.575,5.746,7.043
+slow,model,gdp,2046,2.443,3.315,4.558,5.634,6.946
+slow,model,unemployment,2027,4.723,5.278,6.035,7.143,7.859
+slow,model,unemployment,2028,4.818,5.383,6.612,7.853,8.651
+slow,model,unemployment,2029,4.858,5.583,6.846,8.39,9.627
+slow,model,unemployment,2030,5.226,5.914,7.626,8.698,10.192
+slow,model,unemployment,2031,5.609,6.521,8.161,9.447,11.305
+slow,model,unemployment,2032,5.707,7.037,8.651,10.437,12.574
+slow,model,unemployment,2033,6.032,7.105,8.698,11.205,13.371
+slow,model,unemployment,2034,6.229,7.008,9.101,11.34,13.221
+slow,model,unemployment,2035,6.49,7.073,8.719,11.31,13.677
+slow,model,unemployment,2036,6.566,7.526,8.786,11.481,15.303
+slow,model,unemployment,2037,6.451,7.36,9.262,11.691,16.183
+slow,model,unemployment,2038,6.342,7.702,9.688,12.142,16.69
+slow,model,unemployment,2039,5.913,7.386,9.487,12.38,19.191
+slow,model,unemployment,2040,5.677,7.235,9.599,13.15,20.251
+slow,model,unemployment,2041,5.384,7.129,10.026,13.663,22.695
+slow,model,unemployment,2042,5.345,7.918,9.887,14.442,23.643
+slow,model,unemployment,2043,5.394,7.7,10.019,14.588,22.635
+slow,model,unemployment,2044,5.758,7.599,9.989,15.565,24.15
+slow,model,unemployment,2045,6.432,7.869,10.005,15.99,26.588
+slow,model,unemployment,2046,5.717,8.053,9.86,15.92,26.453
+slow,model,no_job,2027,6.718,7.509,9.298,10.636,11.752
+slow,model,no_job,2028,6.891,7.922,9.617,11.606,13.217
+slow,model,no_job,2029,7.068,8.437,9.78,12.402,14.607
+slow,model,no_job,2030,7.266,8.765,10.654,12.973,14.738
+slow,model,no_job,2031,7.685,9.716,11.589,13.748,15.998
+slow,model,no_job,2032,8.068,10.127,12.464,15.013,17.139
+slow,model,no_job,2033,8.218,10.48,13.018,16.061,18.261
+slow,model,no_job,2034,8.631,10.419,12.755,16.48,19.146
+slow,model,no_job,2035,9.168,10.762,12.974,17.312,20.727
+slow,model,no_job,2036,9.605,10.966,13.312,18.903,22.103
+slow,model,no_job,2037,9.368,11.259,13.766,19.388,23.898
+slow,model,no_job,2038,9.461,11.377,14.42,18.526,25.074
+slow,model,no_job,2039,8.991,11.042,14.956,19.433,28.07
+slow,model,no_job,2040,9.217,10.916,15.558,20.671,30.615
+slow,model,no_job,2041,8.595,11.365,15.616,21.252,33.377
+slow,model,no_job,2042,8.63,11.515,16.278,21.841,35.547
+slow,model,no_job,2043,8.967,12.161,15.774,23.596,36.663
+slow,model,no_job,2044,9.125,12.295,15.832,25.152,36.935
+slow,model,no_job,2045,9.355,12.368,16.651,24.849,40.458
+slow,model,no_job,2046,8.482,12.956,17.052,24.921,41.113
+slow,model,pay,2027,-0.405,0.941,2.328,4.016,4.957
+slow,model,pay,2028,0.873,1.365,2.535,3.618,4.344
+slow,model,pay,2029,1.086,1.788,2.717,3.8,4.386
+slow,model,pay,2030,1.378,2.091,2.915,3.939,4.626
+slow,model,pay,2031,1.735,2.325,3.143,4.095,4.699
+slow,model,pay,2032,2.016,2.535,3.279,4.195,4.752
+slow,model,pay,2033,2.241,2.72,3.281,4.127,4.845
+slow,model,pay,2034,2.399,2.763,3.342,4.16,4.711
+slow,model,pay,2035,2.406,2.851,3.391,4.158,4.663
+slow,model,pay,2036,2.471,2.903,3.413,4.065,4.8
+slow,model,pay,2037,2.515,2.961,3.453,3.913,4.682
+slow,model,pay,2038,2.538,2.991,3.493,3.926,4.461
+slow,model,pay,2039,2.549,3.06,3.506,3.959,4.386
+slow,model,pay,2040,2.535,3.003,3.442,3.766,4.389
+slow,model,pay,2041,2.575,3.037,3.328,3.79,4.357
+slow,model,pay,2042,2.569,2.937,3.354,3.825,4.415
+slow,model,pay,2043,2.551,2.845,3.355,3.879,4.372
+slow,model,pay,2044,2.438,2.791,3.282,3.887,4.332
+slow,model,pay,2045,2.393,2.795,3.292,3.914,4.432
+slow,model,pay,2046,2.35,2.69,3.203,3.73,4.355
+slow,model,low40,2027,-1.386,-0.519,1.073,2.805,4.456
+slow,model,low40,2028,-0.511,0.173,1.238,2.374,3.205
+slow,model,low40,2029,-0.11,0.512,1.43,2.167,2.88
+slow,model,low40,2030,-0.093,0.744,1.435,2.21,2.698
+slow,model,low40,2031,0.08,0.93,1.456,2.153,2.711
+slow,model,low40,2032,0.04,1.056,1.533,2.149,2.595
+slow,model,low40,2033,0.218,1.059,1.525,2.133,2.472
+slow,model,low40,2034,0.324,1.056,1.521,2.147,2.424
+slow,model,low40,2035,0.425,1.047,1.562,2.095,2.424
+slow,model,low40,2036,0.503,1.043,1.58,2.147,2.375
+slow,model,low40,2037,0.494,1.039,1.609,2.138,2.388
+slow,model,low40,2038,0.596,1.023,1.608,2.101,2.428
+slow,model,low40,2039,0.49,0.998,1.631,2.117,2.523
+slow,model,low40,2040,0.436,1.071,1.595,2.139,2.505
+slow,model,low40,2041,0.273,1.076,1.65,2.031,2.548
+slow,model,low40,2042,0.196,1.065,1.566,2.111,2.549
+slow,model,low40,2043,0.235,0.981,1.615,2.183,2.66
+slow,model,low40,2044,0.13,1.033,1.675,2.119,2.649
+slow,model,low40,2045,0.023,0.968,1.629,2.172,2.72
+slow,model,low40,2046,-0.011,0.967,1.586,2.124,2.639
+slow,model,labour_share,2027,58.595,59.343,60.992,62.617,63.698
+slow,model,labour_share,2028,58.892,59.557,61.248,63.023,64.659
+slow,model,labour_share,2029,59.109,59.8,61.215,63.537,65.135
+slow,model,labour_share,2030,58.409,59.667,60.916,63.683,65.358
+slow,model,labour_share,2031,57.747,59.459,61.013,63.569,65.642
+slow,model,labour_share,2032,56.93,58.906,60.683,63.554,65.263
+slow,model,labour_share,2033,55.755,58.331,60.619,63.149,64.809
+slow,model,labour_share,2034,53.989,57.787,60.487,62.726,64.369
+slow,model,labour_share,2035,52.259,57.112,59.646,62.406,64.093
+slow,model,labour_share,2036,50.547,55.569,58.71,61.574,63.992
+slow,model,labour_share,2037,48.206,54.027,58.014,60.448,63.516
+slow,model,labour_share,2038,45.721,52.009,57.199,59.747,63.251
+slow,model,labour_share,2039,42.882,49.452,55.559,59.317,63.067
+slow,model,labour_share,2040,38.906,46.186,54.078,58.496,63.413
+slow,model,labour_share,2041,34.912,42.974,51.872,57.393,63.806
+slow,model,labour_share,2042,31.643,41.582,50.532,56.758,62.872
+slow,model,labour_share,2043,28.312,40.666,48.91,56.316,62.751
+slow,model,labour_share,2044,24.438,38.849,47.172,56.426,61.931
+slow,model,labour_share,2045,23.302,34.958,45.907,56.147,61.488
+slow,model,labour_share,2046,22.214,33.425,45.235,56.129,61.037
+slow,model,ai_share,2027,-0.002,-0.002,0.0,0.011,0.031
+slow,model,ai_share,2028,-0.002,-0.0,0.009,0.05,0.135
+slow,model,ai_share,2029,-0.001,0.006,0.033,0.136,0.398
+slow,model,ai_share,2030,0.003,0.027,0.091,0.353,1.052
+slow,model,ai_share,2031,0.012,0.065,0.226,0.837,2.089
+slow,model,ai_share,2032,0.038,0.126,0.546,1.942,4.076
+slow,model,ai_share,2033,0.094,0.286,1.321,4.051,7.088
+slow,model,ai_share,2034,0.186,0.607,2.983,7.128,12.199
+slow,model,ai_share,2035,0.36,1.314,4.648,11.038,18.443
+slow,model,ai_share,2036,0.603,2.568,7.292,15.812,25.383
+slow,model,ai_share,2037,1.26,4.496,11.798,20.386,34.366
+slow,model,ai_share,2038,2.44,6.793,16.027,26.313,41.171
+slow,model,ai_share,2039,3.692,9.925,20.263,32.574,45.712
+slow,model,ai_share,2040,5.321,13.601,24.831,38.171,52.815
+slow,model,ai_share,2041,6.928,16.772,29.435,43.907,59.189
+slow,model,ai_share,2042,8.67,21.479,34.26,48.204,62.176
+slow,model,ai_share,2043,10.448,24.873,38.828,51.086,65.011
+slow,model,ai_share,2044,12.054,28.381,43.895,54.155,67.478
+slow,model,ai_share,2045,13.925,32.777,47.726,57.504,69.143
+slow,model,ai_share,2046,15.241,34.477,49.124,58.904,69.985
+slow,model,top10_income,2027,21.789,22.416,23.422,24.303,25.541
+slow,model,top10_income,2028,21.863,22.451,23.476,24.442,25.717
+slow,model,top10_income,2029,21.892,22.561,23.567,24.687,25.773
+slow,model,top10_income,2030,21.743,22.479,23.361,24.637,25.98
+slow,model,top10_income,2031,21.708,22.564,23.345,24.681,26.381
+slow,model,top10_income,2032,21.535,22.64,23.31,24.88,26.49
+slow,model,top10_income,2033,21.697,22.756,23.618,25.166,26.834
+slow,model,top10_income,2034,21.821,22.83,23.953,25.487,27.662
+slow,model,top10_income,2035,22.049,22.976,24.057,25.869,28.05
+slow,model,top10_income,2036,22.327,23.173,24.419,26.149,28.49
+slow,model,top10_income,2037,22.28,23.364,24.856,26.658,29.691
+slow,model,top10_income,2038,22.279,23.473,25.255,27.675,30.771
+slow,model,top10_income,2039,22.221,23.562,26.088,28.385,31.464
+slow,model,top10_income,2040,22.457,23.73,26.418,29.504,32.601
+slow,model,top10_income,2041,22.449,23.791,26.829,31.165,33.94
+slow,model,top10_income,2042,22.529,24.016,27.221,31.774,36.49
+slow,model,top10_income,2043,22.341,24.445,27.464,32.539,38.873
+slow,model,top10_income,2044,22.247,24.214,27.85,33.352,41.129
+slow,model,top10_income,2045,22.248,24.199,28.428,33.756,42.721
+slow,model,top10_income,2046,22.247,24.287,28.486,34.3,43.573
+slow,model,inflation,2027,0.472,1.005,1.83,2.945,3.864
+slow,model,inflation,2028,0.379,1.0,1.937,3.137,4.131
+slow,model,inflation,2029,0.203,0.924,1.67,3.045,4.201
+slow,model,inflation,2030,0.056,0.691,1.821,3.043,4.166
+slow,model,inflation,2031,0.092,0.697,1.788,2.818,4.121
+slow,model,inflation,2032,0.195,0.87,1.531,2.617,3.633
+slow,model,inflation,2033,0.081,0.573,1.362,2.432,3.259
+slow,model,inflation,2034,-0.027,0.575,1.193,2.161,3.026
+slow,model,inflation,2035,-0.172,0.597,1.183,2.019,3.036
+slow,model,inflation,2036,-0.754,0.362,1.162,2.003,2.797
+slow,model,inflation,2037,-0.655,0.214,1.061,1.883,2.879
+slow,model,inflation,2038,-1.165,0.194,1.015,1.68,2.692
+slow,model,inflation,2039,-0.93,-0.13,0.902,1.888,2.791
+slow,model,inflation,2040,-0.958,0.314,1.063,2.125,3.243
+slow,model,inflation,2041,-1.076,0.469,1.174,2.135,3.403
+slow,model,inflation,2042,-2.479,-0.323,1.051,2.417,3.569
+slow,model,inflation,2043,-1.955,-0.443,1.08,2.46,3.981
+slow,model,inflation,2044,-1.474,0.159,1.718,2.913,4.177
+slow,model,inflation,2045,-1.285,-0.032,1.533,3.033,5.087
+slow,model,inflation,2046,-3.385,-0.559,1.724,3.525,7.894
+slow,model,debt,2027,54.947,56.208,57.553,59.932,61.453
+slow,model,debt,2028,52.957,54.657,56.512,58.263,61.234
+slow,model,debt,2029,51.185,53.016,55.38,56.966,60.329
+slow,model,debt,2030,48.755,51.069,53.373,55.482,58.696
+slow,model,debt,2031,46.397,48.815,51.366,54.317,57.498
+slow,model,debt,2032,44.208,46.93,49.57,52.293,55.54
+slow,model,debt,2033,41.477,45.231,47.465,50.57,54.301
+slow,model,debt,2034,39.086,42.923,45.187,48.015,52.459
+slow,model,debt,2035,35.321,40.447,43.306,46.321,50.455
+slow,model,debt,2036,31.675,37.809,41.047,44.163,48.349
+slow,model,debt,2037,29.555,35.086,38.887,42.627,46.913
+slow,model,debt,2038,26.538,32.326,37.167,40.279,44.689
+slow,model,debt,2039,23.792,30.092,34.597,38.452,43.559
+slow,model,debt,2040,18.91,26.544,31.589,36.348,41.833
+slow,model,debt,2041,15.629,22.483,28.803,34.069,40.031
+slow,model,debt,2042,12.708,19.654,26.216,32.221,37.941
+slow,model,debt,2043,8.909,15.854,23.624,31.141,36.331
+slow,model,debt,2044,5.932,12.265,20.204,29.823,35.521
+slow,model,debt,2045,3.65,8.483,17.97,28.198,34.917
+slow,model,debt,2046,1.806,6.821,16.626,27.34,34.408
+slow,model,gdp_fixed_prices,2027,-3.275,-1.499,0.697,2.178,4.125
+slow,model,gdp_fixed_prices,2028,-1.659,-0.474,0.873,2.055,3.339
+slow,model,gdp_fixed_prices,2029,-1.024,0.483,1.319,2.296,3.618
+slow,model,gdp_fixed_prices,2030,-0.425,0.885,1.724,2.634,3.675
+slow,model,gdp_fixed_prices,2031,0.092,1.152,2.012,2.828,3.786
+slow,model,gdp_fixed_prices,2032,0.334,1.415,2.38,3.029,4.107
+slow,model,gdp_fixed_prices,2033,0.796,1.684,2.593,3.223,4.444
+slow,model,gdp_fixed_prices,2034,1.052,1.833,2.837,3.462,4.772
+slow,model,gdp_fixed_prices,2035,1.188,2.247,3.051,3.658,5.084
+slow,model,gdp_fixed_prices,2036,1.44,2.433,3.23,3.974,5.38
+slow,model,gdp_fixed_prices,2037,1.622,2.476,3.328,4.304,5.714
+slow,model,gdp_fixed_prices,2038,1.784,2.609,3.559,4.608,5.826
+slow,model,gdp_fixed_prices,2039,1.988,2.804,3.709,4.969,6.042
+slow,model,gdp_fixed_prices,2040,2.159,2.992,3.848,5.319,6.13
+slow,model,gdp_fixed_prices,2041,2.284,2.994,4.076,5.523,6.452
+slow,model,gdp_fixed_prices,2042,2.332,3.202,4.269,5.711,6.732
+slow,model,gdp_fixed_prices,2043,2.376,3.177,4.429,5.914,6.868
+slow,model,gdp_fixed_prices,2044,2.394,3.263,4.519,6.104,7.205
+slow,model,gdp_fixed_prices,2045,2.399,3.358,4.642,6.055,7.428
+slow,model,gdp_fixed_prices,2046,2.342,3.278,4.627,5.815,7.337
+slow,with past errors,gdp,2027,-3.789,-1.716,0.433,2.468,4.405
+slow,with past errors,gdp,2028,-2.816,-1.087,0.728,2.48,4.127
+slow,with past errors,gdp,2029,-2.129,-0.56,1.077,2.653,4.227
+slow,with past errors,gdp,2030,-1.595,-0.2,1.319,2.806,4.285
+slow,with past errors,gdp,2031,-1.236,0.057,1.468,2.911,4.335
+slow,with past errors,gdp,2032,-0.895,0.265,1.583,2.978,4.426
+slow,with past errors,gdp,2033,-0.633,0.439,1.692,3.065,4.556
+slow,with past errors,gdp,2034,-0.403,0.606,1.811,3.156,4.717
+slow,with past errors,gdp,2035,-0.227,0.746,1.916,3.233,4.868
+slow,with past errors,gdp,2036,-0.091,0.866,2.016,3.335,5.013
+slow,with past errors,gdp,2037,-0.004,0.95,2.114,3.455,5.194
+slow,with past errors,gdp,2038,0.068,1.049,2.221,3.604,5.376
+slow,with past errors,gdp,2039,0.123,1.122,2.328,3.751,5.557
+slow,with past errors,gdp,2040,0.174,1.196,2.415,3.893,5.72
+slow,with past errors,gdp,2041,0.236,1.254,2.483,4.006,5.853
+slow,with past errors,gdp,2042,0.31,1.328,2.551,4.104,5.961
+slow,with past errors,gdp,2043,0.382,1.376,2.626,4.202,6.066
+slow,with past errors,gdp,2044,0.428,1.417,2.685,4.286,6.166
+slow,with past errors,gdp,2045,0.464,1.458,2.738,4.371,6.2
+slow,with past errors,gdp,2046,0.433,1.429,2.695,4.301,6.082
+slow,with past errors,unemployment,2027,4.357,5.071,5.965,6.927,7.856
+slow,with past errors,unemployment,2028,3.742,4.838,6.215,7.673,9.267
+slow,with past errors,unemployment,2029,3.193,4.558,6.269,8.192,10.248
+slow,with past errors,unemployment,2030,2.857,4.422,6.314,8.553,11.026
+slow,with past errors,unemployment,2031,2.762,4.443,6.481,8.989,11.806
+slow,with past errors,unemployment,2032,2.702,4.511,6.795,9.468,12.502
+slow,with past errors,unemployment,2033,2.733,4.576,6.97,9.796,12.908
+slow,with past errors,unemployment,2034,2.666,4.578,7.05,9.958,13.085
+slow,with past errors,unemployment,2035,2.732,4.656,7.117,10.053,13.35
+slow,with past errors,unemployment,2036,2.736,4.715,7.237,10.285,13.763
+slow,with past errors,unemployment,2037,2.733,4.807,7.403,10.589,14.329
+slow,with past errors,unemployment,2038,2.708,4.84,7.485,10.821,14.836
+slow,with past errors,unemployment,2039,2.68,4.85,7.538,11.056,15.469
+slow,with past errors,unemployment,2040,2.715,4.874,7.558,11.135,15.767
+slow,with past errors,unemployment,2041,2.784,4.949,7.634,11.245,16.11
+slow,with past errors,unemployment,2042,2.807,5.039,7.732,11.277,16.219
+slow,with past errors,unemployment,2043,2.835,5.096,7.818,11.401,16.465
+slow,with past errors,unemployment,2044,2.977,5.232,7.819,11.417,16.588
+slow,with past errors,unemployment,2045,3.199,5.375,7.947,11.452,16.874
+slow,with past errors,unemployment,2046,3.304,5.414,7.991,11.533,16.975
+moderate,model,gdp,2027,-2.738,-1.086,0.916,2.604,4.074
+moderate,model,gdp,2028,-1.074,0.162,1.177,2.656,3.733
+moderate,model,gdp,2029,-0.361,0.86,1.883,2.972,4.328
+moderate,model,gdp,2030,0.337,1.222,2.354,3.338,4.482
+moderate,model,gdp,2031,0.867,1.804,2.697,3.637,4.683
+moderate,model,gdp,2032,1.258,2.199,3.017,4.016,5.075
+moderate,model,gdp,2033,1.455,2.431,3.258,4.305,5.508
+moderate,model,gdp,2034,1.976,2.777,3.637,4.633,5.829
+moderate,model,gdp,2035,2.259,3.092,3.963,4.955,6.139
+moderate,model,gdp,2036,2.532,3.395,4.279,5.325,6.477
+moderate,model,gdp,2037,2.804,3.67,4.564,5.641,6.628
+moderate,model,gdp,2038,2.981,3.928,4.849,5.967,6.989
+moderate,model,gdp,2039,3.108,4.169,5.127,6.175,7.229
+moderate,model,gdp,2040,3.311,4.304,5.379,6.262,7.488
+moderate,model,gdp,2041,3.42,4.525,5.613,6.434,7.681
+moderate,model,gdp,2042,3.541,4.682,5.664,6.587,7.852
+moderate,model,gdp,2043,3.607,4.831,5.779,6.683,7.928
+moderate,model,gdp,2044,3.739,4.952,5.888,6.795,7.949
+moderate,model,gdp,2045,3.862,4.985,5.954,6.895,8.002
+moderate,model,gdp,2046,3.803,4.892,5.821,6.71,7.733
+moderate,model,unemployment,2027,5.017,5.563,6.283,6.891,7.759
+moderate,model,unemployment,2028,5.236,5.971,6.975,7.967,9.004
+moderate,model,unemployment,2029,5.499,6.305,7.371,8.901,9.679
+moderate,model,unemployment,2030,5.6,6.826,8.043,9.638,11.693
+moderate,model,unemployment,2031,6.071,7.366,8.798,11.141,13.109
+moderate,model,unemployment,2032,6.741,8.049,9.673,12.66,15.51
+moderate,model,unemployment,2033,7.351,8.683,11.293,14.487,20.52
+moderate,model,unemployment,2034,7.698,9.789,12.657,18.489,25.832
+moderate,model,unemployment,2035,7.863,10.756,14.097,23.05,30.133
+moderate,model,unemployment,2036,8.804,12.033,17.21,26.299,32.517
+moderate,model,unemployment,2037,9.441,13.243,19.606,28.471,34.301
+moderate,model,unemployment,2038,10.142,14.762,21.102,29.513,34.622
+moderate,model,unemployment,2039,10.31,15.291,20.868,31.108,35.566
+moderate,model,unemployment,2040,9.578,14.995,20.002,30.745,36.783
+moderate,model,unemployment,2041,9.392,13.937,19.369,28.902,37.073
+moderate,model,unemployment,2042,8.255,12.482,18.483,27.815,37.799
+moderate,model,unemployment,2043,7.178,10.681,17.18,26.462,36.384
+moderate,model,unemployment,2044,6.888,10.769,15.803,23.986,34.342
+moderate,model,unemployment,2045,7.024,9.362,14.832,22.961,33.225
+moderate,model,unemployment,2046,6.33,8.967,14.554,22.395,33.173
+moderate,model,no_job,2027,6.787,8.057,9.542,10.851,11.905
+moderate,model,no_job,2028,7.064,8.671,10.576,12.027,12.895
+moderate,model,no_job,2029,7.583,9.037,11.405,12.833,14.698
+moderate,model,no_job,2030,8.426,9.705,11.989,14.405,16.195
+moderate,model,no_job,2031,8.976,10.589,13.204,15.721,18.715
+moderate,model,no_job,2032,9.778,11.701,14.681,18.249,21.51
+moderate,model,no_job,2033,10.624,13.012,16.526,20.696,27.29
+moderate,model,no_job,2034,11.389,14.009,18.334,24.871,32.944
+moderate,model,no_job,2035,12.239,16.092,21.206,30.736,38.983
+moderate,model,no_job,2036,13.246,17.514,24.714,36.348,44.412
+moderate,model,no_job,2037,14.068,19.116,27.913,39.793,46.629
+moderate,model,no_job,2038,14.899,21.94,30.192,42.519,48.116
+moderate,model,no_job,2039,15.934,23.873,32.204,44.517,49.48
+moderate,model,no_job,2040,16.129,23.594,32.817,44.689,51.109
+moderate,model,no_job,2041,15.352,22.747,32.028,44.593,54.101
+moderate,model,no_job,2042,14.237,21.076,31.061,44.355,54.183
+moderate,model,no_job,2043,12.913,19.938,30.07,42.079,54.046
+moderate,model,no_job,2044,12.416,17.783,28.77,40.684,51.658
+moderate,model,no_job,2045,11.465,16.236,26.391,38.937,50.728
+moderate,model,no_job,2046,11.525,15.595,25.241,37.448,50.675
+moderate,model,pay,2027,0.133,1.257,2.437,3.935,5.254
+moderate,model,pay,2028,1.195,1.777,2.823,3.848,4.74
+moderate,model,pay,2029,1.618,2.192,3.122,4.077,4.817
+moderate,model,pay,2030,1.808,2.473,3.378,4.323,5.023
+moderate,model,pay,2031,2.085,2.69,3.578,4.356,5.371
+moderate,model,pay,2032,2.152,2.962,3.716,4.416,5.552
+moderate,model,pay,2033,2.276,3.087,3.814,4.628,5.583
+moderate,model,pay,2034,2.462,3.171,3.966,4.705,5.585
+moderate,model,pay,2035,2.573,3.121,3.977,4.853,5.389
+moderate,model,pay,2036,2.604,3.135,3.867,4.655,5.369
+moderate,model,pay,2037,2.523,3.029,3.785,4.592,5.19
+moderate,model,pay,2038,2.381,2.931,3.698,4.52,5.134
+moderate,model,pay,2039,2.248,2.794,3.563,4.463,4.999
+moderate,model,pay,2040,2.1,2.673,3.438,4.185,4.814
+moderate,model,pay,2041,1.878,2.54,3.267,3.99,4.627
+moderate,model,pay,2042,1.752,2.467,3.084,3.781,4.498
+moderate,model,pay,2043,1.602,2.273,3.105,3.729,4.364
+moderate,model,pay,2044,1.56,2.006,3.107,3.708,4.3
+moderate,model,pay,2045,1.369,2.133,3.048,3.766,4.388
+moderate,model,pay,2046,1.194,1.973,2.872,3.723,4.465
+moderate,model,low40,2027,-1.272,-0.247,1.381,2.476,3.855
+moderate,model,low40,2028,-0.56,0.486,1.466,2.12,3.179
+moderate,model,low40,2029,-0.185,0.727,1.59,2.244,2.895
+moderate,model,low40,2030,0.173,0.765,1.627,2.261,2.655
+moderate,model,low40,2031,0.318,0.874,1.631,2.117,2.515
+moderate,model,low40,2032,0.336,0.794,1.494,2.044,2.483
+moderate,model,low40,2033,0.271,0.742,1.327,1.952,2.314
+moderate,model,low40,2034,0.135,0.633,1.14,1.704,2.197
+moderate,model,low40,2035,-0.187,0.379,0.976,1.52,2.062
+moderate,model,low40,2036,-0.505,0.075,0.85,1.416,1.898
+moderate,model,low40,2037,-0.676,-0.084,0.545,1.266,1.784
+moderate,model,low40,2038,-0.728,-0.19,0.339,1.189,1.656
+moderate,model,low40,2039,-0.71,-0.274,0.18,1.118,1.516
+moderate,model,low40,2040,-0.817,-0.381,0.16,1.038,1.465
+moderate,model,low40,2041,-0.861,-0.411,0.213,0.931,1.504
+moderate,model,low40,2042,-0.831,-0.357,0.358,0.993,1.544
+moderate,model,low40,2043,-0.695,-0.266,0.441,1.074,1.621
+moderate,model,low40,2044,-0.656,-0.175,0.452,1.238,1.811
+moderate,model,low40,2045,-0.628,-0.069,0.559,1.458,1.967
+moderate,model,low40,2046,-0.604,0.023,0.627,1.484,2.064
+moderate,model,labour_share,2027,58.27,59.539,60.993,62.565,63.648
+moderate,model,labour_share,2028,57.887,59.597,61.186,62.971,64.449
+moderate,model,labour_share,2029,57.621,59.33,61.216,62.922,64.718
+moderate,model,labour_share,2030,56.901,58.677,60.599,62.547,64.592
+moderate,model,labour_share,2031,55.585,57.97,59.77,62.111,64.194
+moderate,model,labour_share,2032,53.341,56.15,58.839,61.702,63.936
+moderate,model,labour_share,2033,49.626,52.949,57.348,61.097,63.564
+moderate,model,labour_share,2034,45.474,49.388,55.314,60.402,62.272
+moderate,model,labour_share,2035,38.65,45.376,53.119,58.957,61.226
+moderate,model,labour_share,2036,32.421,40.85,49.991,56.363,59.954
+moderate,model,labour_share,2037,28.121,35.859,46.415,53.849,58.535
+moderate,model,labour_share,2038,25.972,32.147,43.031,50.093,58.308
+moderate,model,labour_share,2039,22.461,29.627,40.488,48.776,56.318
+moderate,model,labour_share,2040,19.206,27.641,37.109,45.193,56.111
+moderate,model,labour_share,2041,16.587,25.045,33.977,44.5,55.301
+moderate,model,labour_share,2042,15.193,23.29,31.891,42.287,54.114
+moderate,model,labour_share,2043,13.622,21.325,30.049,41.312,53.102
+moderate,model,labour_share,2044,12.936,20.949,29.916,40.14,53.884
+moderate,model,labour_share,2045,12.567,20.374,29.642,40.823,54.851
+moderate,model,labour_share,2046,12.291,20.451,29.472,41.475,55.469
+moderate,model,ai_share,2027,-0.026,-0.013,0.017,0.128,0.312
+moderate,model,ai_share,2028,0.007,0.051,0.152,0.541,1.339
+moderate,model,ai_share,2029,0.081,0.286,0.663,1.639,3.703
+moderate,model,ai_share,2030,0.346,0.988,2.147,4.197,8.378
+moderate,model,ai_share,2031,1.208,2.578,4.982,9.339,16.525
+moderate,model,ai_share,2032,3.186,5.224,9.706,16.089,24.5
+moderate,model,ai_share,2033,6.132,8.875,15.137,24.565,37.287
+moderate,model,ai_share,2034,10.14,12.674,22.934,34.661,49.418
+moderate,model,ai_share,2035,13.815,17.818,30.283,43.83,58.603
+moderate,model,ai_share,2036,18.07,24.034,37.788,51.512,64.078
+moderate,model,ai_share,2037,20.88,29.572,44.144,57.084,68.202
+moderate,model,ai_share,2038,24.461,37.377,50.846,63.094,70.617
+moderate,model,ai_share,2039,27.655,42.834,57.039,66.393,72.389
+moderate,model,ai_share,2040,30.693,47.069,60.853,69.726,73.785
+moderate,model,ai_share,2041,34.09,50.161,63.96,72.578,75.836
+moderate,model,ai_share,2042,37.511,54.445,66.614,74.914,78.112
+moderate,model,ai_share,2043,41.37,54.65,68.324,76.219,79.809
+moderate,model,ai_share,2044,44.463,57.553,69.891,76.886,81.056
+moderate,model,ai_share,2045,47.645,59.167,71.255,78.196,82.278
+moderate,model,ai_share,2046,49.124,60.031,72.003,78.777,82.828
+moderate,model,top10_income,2027,21.719,22.36,23.239,24.441,25.669
+moderate,model,top10_income,2028,21.621,22.459,23.212,24.455,25.589
+moderate,model,top10_income,2029,21.536,22.341,23.224,24.531,25.557
+moderate,model,top10_income,2030,21.63,22.384,23.6,24.616,25.712
+moderate,model,top10_income,2031,21.586,22.474,23.986,24.996,26.25
+moderate,model,top10_income,2032,21.827,23.018,24.573,25.978,27.623
+moderate,model,top10_income,2033,22.178,23.63,25.369,27.388,29.844
+moderate,model,top10_income,2034,22.476,24.332,26.579,29.2,32.622
+moderate,model,top10_income,2035,23.028,25.333,27.627,31.214,35.264
+moderate,model,top10_income,2036,23.449,25.854,29.282,33.095,38.522
+moderate,model,top10_income,2037,23.991,26.535,30.953,35.176,41.266
+moderate,model,top10_income,2038,25.096,27.221,32.109,36.946,43.708
+moderate,model,top10_income,2039,26.267,28.026,33.895,39.004,45.675
+moderate,model,top10_income,2040,26.549,28.939,34.824,40.913,47.149
+moderate,model,top10_income,2041,26.936,29.447,35.511,42.646,48.238
+moderate,model,top10_income,2042,26.858,29.984,37.157,43.622,48.892
+moderate,model,top10_income,2043,26.067,30.571,37.507,44.633,49.429
+moderate,model,top10_income,2044,26.568,30.441,37.727,44.845,49.923
+moderate,model,top10_income,2045,26.118,30.931,37.748,45.132,50.719
+moderate,model,top10_income,2046,25.799,30.898,38.157,45.71,51.029
+moderate,model,inflation,2027,0.325,1.09,2.079,3.036,4.17
+moderate,model,inflation,2028,0.346,1.135,2.003,3.173,4.383
+moderate,model,inflation,2029,0.0,0.799,1.776,3.007,4.308
+moderate,model,inflation,2030,0.044,0.578,1.725,2.94,4.075
+moderate,model,inflation,2031,-0.567,0.264,1.466,2.633,3.456
+moderate,model,inflation,2032,-1.642,-0.135,1.042,2.042,3.155
+moderate,model,inflation,2033,-3.267,-0.632,0.829,1.839,2.516
+moderate,model,inflation,2034,-4.147,-1.225,0.518,1.608,2.603
+moderate,model,inflation,2035,-5.616,-1.036,0.5,1.568,2.526
+moderate,model,inflation,2036,-4.212,-1.557,0.318,1.465,2.93
+moderate,model,inflation,2037,-4.623,-1.683,0.476,1.908,3.19
+moderate,model,inflation,2038,-6.054,-1.76,0.216,2.047,3.495
+moderate,model,inflation,2039,-6.308,-1.785,0.46,2.366,3.702
+moderate,model,inflation,2040,-4.69,-1.431,0.79,2.655,4.467
+moderate,model,inflation,2041,-3.588,-1.053,1.3,3.076,5.785
+moderate,model,inflation,2042,-3.606,-0.129,1.623,3.428,5.374
+moderate,model,inflation,2043,-3.526,-0.013,1.765,3.644,5.687
+moderate,model,inflation,2044,-3.061,-0.058,1.916,3.625,5.209
+moderate,model,inflation,2045,-2.913,-0.631,1.618,3.278,4.609
+moderate,model,inflation,2046,-6.977,-0.827,1.591,3.692,6.521
+moderate,model,debt,2027,55.039,56.446,57.679,59.25,61.137
+moderate,model,debt,2028,53.386,54.769,56.213,57.932,60.507
+moderate,model,debt,2029,51.259,52.564,54.852,56.587,59.972
+moderate,model,debt,2030,48.966,50.456,52.784,54.947,58.691
+moderate,model,debt,2031,46.921,48.453,50.942,53.437,57.575
+moderate,model,debt,2032,44.491,46.64,49.046,51.33,57.185
+moderate,model,debt,2033,42.06,45.067,47.227,50.004,54.471
+moderate,model,debt,2034,38.942,43.235,45.86,48.822,54.303
+moderate,model,debt,2035,35.621,41.334,44.666,47.144,52.993
+moderate,model,debt,2036,32.095,39.778,42.945,45.891,52.073
+moderate,model,debt,2037,29.809,36.731,41.165,45.34,50.178
+moderate,model,debt,2038,25.726,32.917,39.699,45.187,50.784
+moderate,model,debt,2039,20.566,29.893,37.094,43.843,48.833
+moderate,model,debt,2040,16.365,25.764,35.593,41.226,46.68
+moderate,model,debt,2041,10.678,21.078,31.623,38.952,46.292
+moderate,model,debt,2042,6.12,16.674,27.368,35.623,44.047
+moderate,model,debt,2043,1.532,13.885,22.636,32.515,40.29
+moderate,model,debt,2044,-1.2,9.076,19.23,29.147,37.718
+moderate,model,debt,2045,-3.69,5.38,14.651,27.208,35.143
+moderate,model,debt,2046,-4.819,3.228,12.501,26.038,34.284
+moderate,model,gdp_fixed_prices,2027,-2.792,-1.483,0.748,2.491,4.094
+moderate,model,gdp_fixed_prices,2028,-1.538,0.113,1.139,2.577,3.711
+moderate,model,gdp_fixed_prices,2029,-0.436,0.693,1.691,2.965,4.335
+moderate,model,gdp_fixed_prices,2030,0.156,1.2,2.227,3.338,4.429
+moderate,model,gdp_fixed_prices,2031,0.574,1.659,2.583,3.706,4.688
+moderate,model,gdp_fixed_prices,2032,0.956,2.075,2.927,4.056,5.087
+moderate,model,gdp_fixed_prices,2033,1.351,2.319,3.279,4.34,5.614
+moderate,model,gdp_fixed_prices,2034,1.879,2.644,3.615,4.726,6.018
+moderate,model,gdp_fixed_prices,2035,2.231,3.106,4.058,5.147,6.276
+moderate,model,gdp_fixed_prices,2036,2.422,3.324,4.402,5.482,6.653
+moderate,model,gdp_fixed_prices,2037,2.628,3.675,4.74,5.837,6.854
+moderate,model,gdp_fixed_prices,2038,2.794,3.955,5.116,6.218,7.243
+moderate,model,gdp_fixed_prices,2039,2.982,4.243,5.422,6.502,7.552
+moderate,model,gdp_fixed_prices,2040,3.149,4.498,5.597,6.497,7.752
+moderate,model,gdp_fixed_prices,2041,3.326,4.559,5.785,6.605,7.982
+moderate,model,gdp_fixed_prices,2042,3.335,4.797,5.884,6.749,8.204
+moderate,model,gdp_fixed_prices,2043,3.484,5.022,5.979,6.825,8.238
+moderate,model,gdp_fixed_prices,2044,3.62,5.103,6.069,7.072,8.412
+moderate,model,gdp_fixed_prices,2045,3.757,5.083,6.138,7.039,8.49
+moderate,model,gdp_fixed_prices,2046,3.712,4.947,5.996,6.921,8.216
+moderate,with past errors,gdp,2027,-3.608,-1.543,0.586,2.582,4.539
+moderate,with past errors,gdp,2028,-2.694,-0.939,0.882,2.637,4.402
+moderate,with past errors,gdp,2029,-2.015,-0.397,1.278,2.902,4.635
+moderate,with past errors,gdp,2030,-1.477,-0.016,1.544,3.108,4.759
+moderate,with past errors,gdp,2031,-1.053,0.246,1.73,3.252,4.895
+moderate,with past errors,gdp,2032,-0.731,0.467,1.876,3.391,5.054
+moderate,with past errors,gdp,2033,-0.482,0.671,2.019,3.553,5.265
+moderate,with past errors,gdp,2034,-0.248,0.864,2.186,3.757,5.533
+moderate,with past errors,gdp,2035,-0.048,1.027,2.338,3.949,5.792
+moderate,with past errors,gdp,2036,0.092,1.166,2.493,4.139,6.052
+moderate,with past errors,gdp,2037,0.193,1.279,2.647,4.362,6.309
+moderate,with past errors,gdp,2038,0.266,1.373,2.796,4.559,6.56
+moderate,with past errors,gdp,2039,0.335,1.459,2.931,4.764,6.768
+moderate,with past errors,gdp,2040,0.413,1.549,3.04,4.918,6.95
+moderate,with past errors,gdp,2041,0.495,1.63,3.144,5.063,7.082
+moderate,with past errors,gdp,2042,0.575,1.704,3.236,5.172,7.162
+moderate,with past errors,gdp,2043,0.638,1.761,3.308,5.233,7.259
+moderate,with past errors,gdp,2044,0.67,1.796,3.367,5.284,7.306
+moderate,with past errors,gdp,2045,0.682,1.825,3.412,5.329,7.326
+moderate,with past errors,gdp,2046,0.654,1.789,3.345,5.222,7.157
+moderate,with past errors,unemployment,2027,4.64,5.31,6.099,7.034,7.974
+moderate,with past errors,unemployment,2028,4.083,5.146,6.42,7.836,9.404
+moderate,with past errors,unemployment,2029,3.59,4.92,6.548,8.42,10.495
+moderate,with past errors,unemployment,2030,3.272,4.783,6.7,8.946,11.37
+moderate,with past errors,unemployment,2031,3.218,4.849,6.975,9.548,12.44
+moderate,with past errors,unemployment,2032,3.348,5.135,7.477,10.365,13.618
+moderate,with past errors,unemployment,2033,3.522,5.464,8.067,11.284,15.118
+moderate,with past errors,unemployment,2034,3.697,5.761,8.619,12.348,17.022
+moderate,with past errors,unemployment,2035,3.839,6.047,9.148,13.481,18.974
+moderate,with past errors,unemployment,2036,3.968,6.322,9.708,14.589,20.754
+moderate,with past errors,unemployment,2037,4.114,6.574,10.265,15.542,22.071
+moderate,with past errors,unemployment,2038,4.147,6.671,10.588,16.086,22.836
+moderate,with past errors,unemployment,2039,4.189,6.743,10.709,16.333,23.221
+moderate,with past errors,unemployment,2040,4.269,6.755,10.559,16.127,23.271
+moderate,with past errors,unemployment,2041,4.33,6.718,10.335,15.786,23.013
+moderate,with past errors,unemployment,2042,4.191,6.597,10.044,15.235,22.465
+moderate,with past errors,unemployment,2043,4.026,6.409,9.675,14.66,21.546
+moderate,with past errors,unemployment,2044,3.945,6.296,9.367,14.142,20.768
+moderate,with past errors,unemployment,2045,3.914,6.189,9.043,13.535,20.222
+moderate,with past errors,unemployment,2046,3.914,6.135,8.88,13.238,19.926
+rapid,model,gdp,2027,-1.744,0.026,1.842,4.059,5.578
+rapid,model,gdp,2028,0.297,1.382,2.739,3.926,4.93
+rapid,model,gdp,2029,1.343,2.12,3.376,4.324,5.479
+rapid,model,gdp,2030,1.857,2.696,3.834,5.052,6.035
+rapid,model,gdp,2031,2.252,3.171,4.321,5.726,6.556
+rapid,model,gdp,2032,2.489,3.56,4.77,6.076,6.953
+rapid,model,gdp,2033,2.676,4.028,5.156,6.475,7.218
+rapid,model,gdp,2034,3.163,4.338,5.46,6.763,7.304
+rapid,model,gdp,2035,3.346,4.646,5.828,6.861,7.621
+rapid,model,gdp,2036,3.566,4.831,6.152,7.137,7.902
+rapid,model,gdp,2037,3.807,5.161,6.312,7.35,8.1
+rapid,model,gdp,2038,4.023,5.364,6.443,7.422,8.423
+rapid,model,gdp,2039,4.312,5.587,6.498,7.616,8.577
+rapid,model,gdp,2040,4.52,5.672,6.67,7.785,8.678
+rapid,model,gdp,2041,4.705,5.86,6.792,7.948,8.893
+rapid,model,gdp,2042,4.962,5.996,6.901,8.048,8.985
+rapid,model,gdp,2043,5.01,6.085,6.959,8.159,9.126
+rapid,model,gdp,2044,5.139,6.052,7.031,8.239,9.067
+rapid,model,gdp,2045,5.126,6.107,7.141,8.223,9.044
+rapid,model,gdp,2046,5.03,5.993,6.979,8.037,8.88
+rapid,model,unemployment,2027,5.11,5.579,6.173,6.977,7.35
+rapid,model,unemployment,2028,5.749,6.338,7.248,7.959,8.892
+rapid,model,unemployment,2029,6.318,7.428,8.915,10.486,12.541
+rapid,model,unemployment,2030,7.475,8.894,11.729,15.83,19.577
+rapid,model,unemployment,2031,8.954,11.097,15.367,23.481,27.261
+rapid,model,unemployment,2032,10.704,13.675,19.771,30.086,34.214
+rapid,model,unemployment,2033,12.057,16.003,23.207,33.304,38.781
+rapid,model,unemployment,2034,12.374,17.623,25.856,34.015,39.804
+rapid,model,unemployment,2035,12.499,17.811,26.727,34.379,40.251
+rapid,model,unemployment,2036,13.399,18.416,26.522,33.712,40.597
+rapid,model,unemployment,2037,14.429,17.728,25.748,33.681,40.239
+rapid,model,unemployment,2038,13.705,17.891,25.851,33.024,40.654
+rapid,model,unemployment,2039,13.309,17.168,24.123,32.701,40.488
+rapid,model,unemployment,2040,11.853,16.459,23.765,32.071,40.144
+rapid,model,unemployment,2041,10.629,16.07,22.398,30.892,39.254
+rapid,model,unemployment,2042,9.524,14.799,20.725,30.442,38.752
+rapid,model,unemployment,2043,8.068,13.435,18.696,29.458,38.452
+rapid,model,unemployment,2044,7.836,11.166,16.286,27.742,38.369
+rapid,model,unemployment,2045,6.551,9.339,15.036,28.749,36.96
+rapid,model,unemployment,2046,5.984,8.327,14.962,27.455,35.632
+rapid,model,no_job,2027,7.306,8.049,9.025,10.266,11.872
+rapid,model,no_job,2028,8.343,9.482,10.306,11.614,13.548
+rapid,model,no_job,2029,9.464,11.093,12.678,14.814,16.763
+rapid,model,no_job,2030,10.587,13.305,16.494,20.137,24.163
+rapid,model,no_job,2031,12.773,16.645,20.91,28.785,33.689
+rapid,model,no_job,2032,14.454,19.818,26.467,36.93,42.59
+rapid,model,no_job,2033,17.262,22.745,32.062,42.463,48.266
+rapid,model,no_job,2034,18.162,26.143,35.65,45.266,51.193
+rapid,model,no_job,2035,20.082,27.716,37.341,48.451,53.734
+rapid,model,no_job,2036,21.37,29.153,39.245,47.913,56.253
+rapid,model,no_job,2037,22.122,29.234,38.979,47.764,57.229
+rapid,model,no_job,2038,21.935,28.735,39.733,48.972,57.787
+rapid,model,no_job,2039,21.348,28.664,39.398,48.851,59.075
+rapid,model,no_job,2040,20.599,28.464,38.786,48.278,58.708
+rapid,model,no_job,2041,19.323,26.393,37.836,47.444,57.616
+rapid,model,no_job,2042,19.197,25.021,35.065,46.581,57.597
+rapid,model,no_job,2043,16.623,24.231,33.469,45.65,57.101
+rapid,model,no_job,2044,15.579,21.907,31.612,45.749,56.247
+rapid,model,no_job,2045,14.992,19.735,28.369,44.918,54.969
+rapid,model,no_job,2046,12.802,18.078,27.809,44.121,54.243
+rapid,model,pay,2027,0.093,1.171,2.379,3.747,5.451
+rapid,model,pay,2028,1.213,1.971,2.991,4.168,4.953
+rapid,model,pay,2029,1.742,2.45,3.58,4.776,6.15
+rapid,model,pay,2030,2.054,2.933,4.113,5.666,7.058
+rapid,model,pay,2031,2.539,3.287,4.43,6.11,8.086
+rapid,model,pay,2032,2.65,3.343,4.518,6.328,7.877
+rapid,model,pay,2033,2.514,3.176,4.469,5.779,7.53
+rapid,model,pay,2034,2.249,2.998,3.987,5.007,6.684
+rapid,model,pay,2035,2.148,2.728,3.454,4.561,5.932
+rapid,model,pay,2036,1.908,2.486,3.204,4.152,5.217
+rapid,model,pay,2037,1.407,2.19,2.849,3.865,4.679
+rapid,model,pay,2038,1.108,1.751,2.749,3.603,4.414
+rapid,model,pay,2039,0.688,1.345,2.402,3.356,4.103
+rapid,model,pay,2040,0.514,1.35,2.071,3.299,3.899
+rapid,model,pay,2041,0.105,1.183,2.033,3.153,3.809
+rapid,model,pay,2042,0.048,0.93,1.955,3.106,3.894
+rapid,model,pay,2043,-0.084,0.786,1.841,3.039,3.927
+rapid,model,pay,2044,-0.063,0.815,1.839,2.981,3.901
+rapid,model,pay,2045,-0.166,0.822,2.104,3.003,4.193
+rapid,model,pay,2046,-0.377,0.793,2.051,3.051,4.165
+rapid,model,low40,2027,-0.663,0.405,1.281,2.85,3.997
+rapid,model,low40,2028,0.195,0.857,1.563,2.518,3.015
+rapid,model,low40,2029,0.262,1.006,1.613,2.279,2.89
+rapid,model,low40,2030,0.102,0.922,1.485,1.972,2.743
+rapid,model,low40,2031,-0.271,0.595,1.043,1.798,2.462
+rapid,model,low40,2032,-0.717,-0.169,0.573,1.46,2.217
+rapid,model,low40,2033,-1.201,-0.558,0.173,1.041,1.793
+rapid,model,low40,2034,-1.35,-0.702,-0.1,0.795,1.531
+rapid,model,low40,2035,-1.344,-0.841,-0.215,0.603,1.352
+rapid,model,low40,2036,-1.327,-0.835,-0.25,0.509,1.219
+rapid,model,low40,2037,-1.282,-0.837,-0.233,0.446,1.179
+rapid,model,low40,2038,-1.296,-0.932,-0.249,0.408,1.167
+rapid,model,low40,2039,-1.331,-0.906,-0.281,0.54,1.175
+rapid,model,low40,2040,-1.331,-0.974,-0.244,0.551,1.064
+rapid,model,low40,2041,-1.38,-0.697,-0.24,0.588,1.221
+rapid,model,low40,2042,-1.403,-0.611,-0.225,0.578,1.478
+rapid,model,low40,2043,-1.267,-0.676,-0.191,0.604,1.592
+rapid,model,low40,2044,-1.156,-0.557,-0.035,0.899,1.571
+rapid,model,low40,2045,-1.056,-0.521,0.09,1.02,1.818
+rapid,model,low40,2046,-1.099,-0.502,0.164,1.091,2.041
+rapid,model,labour_share,2027,57.92,58.905,60.096,61.475,62.172
+rapid,model,labour_share,2028,56.911,58.076,59.408,60.681,61.957
+rapid,model,labour_share,2029,55.048,56.348,58.234,60.176,61.456
+rapid,model,labour_share,2030,50.9,53.917,56.357,58.789,60.675
+rapid,model,labour_share,2031,45.451,49.34,53.849,57.244,59.852
+rapid,model,labour_share,2032,39.268,43.486,50.315,54.563,58.3
+rapid,model,labour_share,2033,32.671,37.613,45.966,51.797,56.259
+rapid,model,labour_share,2034,27.201,32.294,41.374,48.581,54.192
+rapid,model,labour_share,2035,23.715,28.63,37.231,45.254,51.252
+rapid,model,labour_share,2036,20.946,24.536,33.414,42.658,48.798
+rapid,model,labour_share,2037,18.344,22.208,30.607,40.476,46.481
+rapid,model,labour_share,2038,15.8,19.955,28.164,38.306,44.169
+rapid,model,labour_share,2039,13.576,17.876,26.526,35.851,41.578
+rapid,model,labour_share,2040,12.834,16.508,24.786,34.081,40.187
+rapid,model,labour_share,2041,11.682,16.073,23.866,31.933,39.939
+rapid,model,labour_share,2042,10.611,14.911,22.001,29.973,38.789
+rapid,model,labour_share,2043,9.846,13.997,20.35,29.227,36.814
+rapid,model,labour_share,2044,9.023,13.529,20.159,28.162,36.554
+rapid,model,labour_share,2045,8.413,13.045,19.915,27.271,36.747
+rapid,model,labour_share,2046,8.369,12.851,20.257,27.12,37.39
+rapid,model,ai_share,2027,-0.141,0.018,0.373,0.861,2.666
+rapid,model,ai_share,2028,0.351,1.107,2.013,4.011,8.832
+rapid,model,ai_share,2029,2.226,3.142,5.717,11.468,20.593
+rapid,model,ai_share,2030,5.421,7.586,13.475,23.465,32.587
+rapid,model,ai_share,2031,8.939,14.385,22.105,37.557,45.537
+rapid,model,ai_share,2032,12.74,21.22,32.371,50.069,56.981
+rapid,model,ai_share,2033,16.859,27.567,42.952,57.337,63.224
+rapid,model,ai_share,2034,20.548,33.038,50.179,62.441,67.246
+rapid,model,ai_share,2035,24.176,38.966,56.627,65.933,70.676
+rapid,model,ai_share,2036,27.803,44.561,61.085,68.674,73.382
+rapid,model,ai_share,2037,31.971,50.278,63.633,69.618,75.692
+rapid,model,ai_share,2038,35.591,55.531,66.895,71.295,77.527
+rapid,model,ai_share,2039,40.058,59.472,67.94,73.644,78.629
+rapid,model,ai_share,2040,44.975,63.076,69.341,75.37,80.27
+rapid,model,ai_share,2041,49.608,66.056,70.959,76.847,81.371
+rapid,model,ai_share,2042,53.939,68.374,72.524,77.952,82.545
+rapid,model,ai_share,2043,58.119,69.298,73.949,78.852,82.72
+rapid,model,ai_share,2044,60.987,71.056,75.857,80.299,83.381
+rapid,model,ai_share,2045,63.449,72.645,76.93,81.168,84.759
+rapid,model,ai_share,2046,65.215,73.265,77.479,81.854,85.117
+rapid,model,top10_income,2027,21.811,22.319,23.019,24.325,25.408
+rapid,model,top10_income,2028,21.673,22.452,23.104,24.205,25.279
+rapid,model,top10_income,2029,21.939,22.67,23.514,24.946,26.248
+rapid,model,top10_income,2030,22.7,23.677,24.677,26.119,28.666
+rapid,model,top10_income,2031,23.442,25.038,26.571,28.684,31.995
+rapid,model,top10_income,2032,24.503,26.533,29.015,32.023,36.114
+rapid,model,top10_income,2033,25.433,28.15,31.473,35.582,39.894
+rapid,model,top10_income,2034,26.655,29.708,34.143,38.711,43.397
+rapid,model,top10_income,2035,27.565,31.499,36.235,41.84,46.128
+rapid,model,top10_income,2036,28.572,32.295,38.307,43.466,47.921
+rapid,model,top10_income,2037,28.958,32.839,39.68,44.636,49.15
+rapid,model,top10_income,2038,29.931,33.856,41.282,45.399,50.474
+rapid,model,top10_income,2039,30.882,34.466,42.175,46.257,51.662
+rapid,model,top10_income,2040,31.356,35.356,42.891,47.47,52.793
+rapid,model,top10_income,2041,30.919,35.785,43.603,48.401,53.578
+rapid,model,top10_income,2042,31.172,36.415,43.723,49.625,54.675
+rapid,model,top10_income,2043,31.691,36.99,44.489,50.403,55.593
+rapid,model,top10_income,2044,32.263,37.234,44.814,51.203,55.94
+rapid,model,top10_income,2045,31.836,37.774,45.645,51.338,56.605
+rapid,model,top10_income,2046,31.833,37.626,45.504,51.569,56.984
+rapid,model,inflation,2027,0.397,0.721,1.507,2.46,3.305
+rapid,model,inflation,2028,-0.276,0.432,1.342,2.402,3.175
+rapid,model,inflation,2029,-1.649,-0.592,0.643,1.85,3.055
+rapid,model,inflation,2030,-4.818,-2.584,-0.232,1.322,3.341
+rapid,model,inflation,2031,-7.738,-4.89,-1.319,1.093,2.183
+rapid,model,inflation,2032,-8.155,-5.514,-2.089,0.646,1.961
+rapid,model,inflation,2033,-7.534,-3.887,-1.403,0.682,2.038
+rapid,model,inflation,2034,-4.84,-2.637,-1.03,1.184,2.927
+rapid,model,inflation,2035,-3.908,-1.874,0.233,1.932,3.738
+rapid,model,inflation,2036,-2.777,-1.198,1.005,2.487,4.588
+rapid,model,inflation,2037,-2.525,-0.917,1.26,2.945,5.155
+rapid,model,inflation,2038,-2.319,0.043,1.365,3.572,6.122
+rapid,model,inflation,2039,-2.345,-0.434,2.061,4.386,7.511
+rapid,model,inflation,2040,-2.409,-0.745,1.55,4.02,7.602
+rapid,model,inflation,2041,-4.133,-0.79,1.735,3.946,6.928
+rapid,model,inflation,2042,-3.919,-0.655,1.681,3.806,7.062
+rapid,model,inflation,2043,-3.568,-0.723,2.096,4.688,7.511
+rapid,model,inflation,2044,-5.294,-1.362,1.736,4.496,6.806
+rapid,model,inflation,2045,-6.972,-0.663,2.109,3.931,5.925
+rapid,model,inflation,2046,-9.239,-1.849,2.282,4.32,7.72
+rapid,model,debt,2027,54.135,55.775,57.019,58.797,61.274
+rapid,model,debt,2028,51.874,53.405,55.129,57.14,59.27
+rapid,model,debt,2029,49.841,51.615,53.257,55.586,56.917
+rapid,model,debt,2030,48.352,50.018,52.013,54.326,56.383
+rapid,model,debt,2031,47.316,49.138,51.232,53.871,58.082
+rapid,model,debt,2032,46.354,48.177,51.103,55.668,59.724
+rapid,model,debt,2033,44.695,46.858,50.318,56.111,61.346
+rapid,model,debt,2034,42.135,44.275,48.775,54.758,62.758
+rapid,model,debt,2035,37.13,41.249,46.08,52.474,58.418
+rapid,model,debt,2036,32.552,37.161,43.096,49.209,54.248
+rapid,model,debt,2037,26.079,31.797,39.369,45.839,53.189
+rapid,model,debt,2038,20.427,26.238,35.658,41.152,48.342
+rapid,model,debt,2039,14.297,20.909,30.045,38.345,45.143
+rapid,model,debt,2040,10.916,16.302,25.236,34.917,42.889
+rapid,model,debt,2041,4.095,12.589,20.113,31.974,39.795
+rapid,model,debt,2042,0.279,8.455,16.512,27.359,36.051
+rapid,model,debt,2043,-2.483,4.879,12.683,22.559,34.705
+rapid,model,debt,2044,-5.718,0.874,9.155,18.475,31.288
+rapid,model,debt,2045,-8.603,-2.458,5.793,15.148,27.271
+rapid,model,debt,2046,-9.949,-3.33,3.804,14.331,25.466
+rapid,model,gdp_fixed_prices,2027,-1.713,-0.257,1.676,3.905,5.369
+rapid,model,gdp_fixed_prices,2028,0.133,1.309,2.483,3.815,4.994
+rapid,model,gdp_fixed_prices,2029,1.04,2.078,3.29,4.277,5.503
+rapid,model,gdp_fixed_prices,2030,1.738,2.637,3.74,5.082,6.264
+rapid,model,gdp_fixed_prices,2031,2.13,3.249,4.253,5.713,6.828
+rapid,model,gdp_fixed_prices,2032,2.328,3.448,4.764,6.194,7.306
+rapid,model,gdp_fixed_prices,2033,2.579,3.949,5.263,6.603,7.351
+rapid,model,gdp_fixed_prices,2034,3.069,4.3,5.6,6.952,7.441
+rapid,model,gdp_fixed_prices,2035,3.264,4.632,5.957,7.155,7.908
+rapid,model,gdp_fixed_prices,2036,3.457,4.826,6.253,7.232,8.095
+rapid,model,gdp_fixed_prices,2037,3.662,5.233,6.524,7.494,8.349
+rapid,model,gdp_fixed_prices,2038,3.947,5.574,6.619,7.648,8.759
+rapid,model,gdp_fixed_prices,2039,4.213,5.695,6.705,7.751,8.934
+rapid,model,gdp_fixed_prices,2040,4.435,5.869,6.798,8.009,9.047
+rapid,model,gdp_fixed_prices,2041,4.672,6.068,6.96,8.285,9.218
+rapid,model,gdp_fixed_prices,2042,4.957,6.169,7.035,8.416,9.33
+rapid,model,gdp_fixed_prices,2043,5.039,6.214,7.135,8.512,9.626
+rapid,model,gdp_fixed_prices,2044,5.183,6.301,7.314,8.546,9.589
+rapid,model,gdp_fixed_prices,2045,5.319,6.318,7.389,8.604,9.712
+rapid,model,gdp_fixed_prices,2046,5.162,6.154,7.24,8.38,9.361
+rapid,with past errors,gdp,2027,-2.841,-0.848,1.312,3.333,5.428
+rapid,with past errors,gdp,2028,-1.884,-0.165,1.732,3.546,5.374
+rapid,with past errors,gdp,2029,-1.226,0.378,2.129,3.865,5.696
+rapid,with past errors,gdp,2030,-0.732,0.781,2.423,4.146,6.059
+rapid,with past errors,gdp,2031,-0.404,0.995,2.614,4.389,6.381
+rapid,with past errors,gdp,2032,-0.172,1.176,2.799,4.622,6.673
+rapid,with past errors,gdp,2033,0.027,1.325,2.95,4.859,6.93
+rapid,with past errors,gdp,2034,0.195,1.478,3.075,5.084,7.169
+rapid,with past errors,gdp,2035,0.333,1.591,3.216,5.278,7.369
+rapid,with past errors,gdp,2036,0.438,1.687,3.338,5.435,7.572
+rapid,with past errors,gdp,2037,0.524,1.765,3.456,5.565,7.732
+rapid,with past errors,gdp,2038,0.584,1.837,3.578,5.701,7.913
+rapid,with past errors,gdp,2039,0.631,1.905,3.683,5.839,8.059
+rapid,with past errors,gdp,2040,0.695,1.957,3.775,5.949,8.197
+rapid,with past errors,gdp,2041,0.747,2.021,3.869,6.058,8.329
+rapid,with past errors,gdp,2042,0.814,2.074,3.959,6.15,8.435
+rapid,with past errors,gdp,2043,0.865,2.124,4.024,6.231,8.501
+rapid,with past errors,gdp,2044,0.882,2.164,4.068,6.261,8.528
+rapid,with past errors,gdp,2045,0.884,2.188,4.074,6.286,8.537
+rapid,with past errors,gdp,2046,0.847,2.128,3.984,6.144,8.333
+rapid,with past errors,unemployment,2027,4.561,5.192,5.964,6.803,7.743
+rapid,with past errors,unemployment,2028,4.14,5.117,6.351,7.791,9.34
+rapid,with past errors,unemployment,2029,3.83,5.178,6.845,8.899,11.153
+rapid,with past errors,unemployment,2030,3.69,5.407,7.651,10.521,14.038
+rapid,with past errors,unemployment,2031,3.764,5.801,8.684,12.642,17.914
+rapid,with past errors,unemployment,2032,3.958,6.355,9.777,14.901,21.62
+rapid,with past errors,unemployment,2033,4.105,6.757,10.595,16.449,23.879
+rapid,with past errors,unemployment,2034,4.174,6.999,11.093,17.347,24.913
+rapid,with past errors,unemployment,2035,4.275,7.107,11.369,17.647,25.115
+rapid,with past errors,unemployment,2036,4.322,7.141,11.483,17.836,25.079
+rapid,with past errors,unemployment,2037,4.378,7.207,11.554,17.862,25.154
+rapid,with past errors,unemployment,2038,4.354,7.116,11.459,17.777,25.109
+rapid,with past errors,unemployment,2039,4.293,7.01,11.237,17.586,25.021
+rapid,with past errors,unemployment,2040,4.239,6.866,11.015,17.182,24.838
+rapid,with past errors,unemployment,2041,4.238,6.753,10.747,16.625,24.325
+rapid,with past errors,unemployment,2042,4.048,6.498,10.173,15.838,23.713
+rapid,with past errors,unemployment,2043,3.871,6.251,9.643,15.115,22.949
+rapid,with past errors,unemployment,2044,3.769,6.131,9.181,14.512,22.239
+rapid,with past errors,unemployment,2045,3.684,5.949,8.901,14.013,21.79
+rapid,with past errors,unemployment,2046,3.618,5.808,8.747,13.763,21.734
+all,model,gdp,2027,-2.827,-1.011,0.857,2.608,4.386
+all,model,gdp,2028,-1.362,0.231,1.335,2.665,3.874
+all,model,gdp,2029,-0.416,0.877,1.818,3.036,4.274
+all,model,gdp,2030,0.191,1.349,2.317,3.485,4.518
+all,model,gdp,2031,0.658,1.728,2.588,3.654,4.958
+all,model,gdp,2032,0.978,2.042,2.887,4.064,5.313
+all,model,gdp,2033,1.344,2.343,3.168,4.43,5.671
+all,model,gdp,2034,1.676,2.618,3.384,4.719,6.083
+all,model,gdp,2035,1.947,2.843,3.637,4.988,6.358
+all,model,gdp,2036,2.176,3.049,3.963,5.322,6.54
+all,model,gdp,2037,2.269,3.176,4.239,5.528,6.735
+all,model,gdp,2038,2.425,3.388,4.532,5.833,7.07
+all,model,gdp,2039,2.606,3.502,4.787,6.041,7.238
+all,model,gdp,2040,2.727,3.644,5.081,6.161,7.461
+all,model,gdp,2041,2.736,3.793,5.265,6.34,7.619
+all,model,gdp,2042,2.816,3.983,5.461,6.452,7.832
+all,model,gdp,2043,2.88,4.103,5.594,6.589,7.921
+all,model,gdp,2044,3.026,4.245,5.675,6.755,7.951
+all,model,gdp,2045,3.086,4.306,5.691,6.692,8.002
+all,model,gdp,2046,3.148,4.208,5.555,6.545,7.739
+all,model,unemployment,2027,4.931,5.445,6.222,7.03,7.778
+all,model,unemployment,2028,4.99,5.779,6.871,7.914,8.911
+all,model,unemployment,2029,5.216,6.154,7.355,8.982,10.297
+all,model,unemployment,2030,5.464,6.63,8.158,9.874,12.285
+all,model,unemployment,2031,5.906,7.311,8.797,11.226,15.216
+all,model,unemployment,2032,6.446,7.732,9.647,12.986,18.682
+all,model,unemployment,2033,6.596,8.252,10.659,14.52,22.472
+all,model,unemployment,2034,6.851,8.504,11.353,17.217,26.449
+all,model,unemployment,2035,6.91,8.543,12.052,20.358,30.097
+all,model,unemployment,2036,7.257,8.923,13.177,23.115,31.57
+all,model,unemployment,2037,7.215,9.401,14.504,24.868,32.671
+all,model,unemployment,2038,7.32,9.869,15.482,25.723,33.61
+all,model,unemployment,2039,7.237,9.591,16.319,25.284,34.364
+all,model,unemployment,2040,6.937,9.597,16.588,25.461,35.042
+all,model,unemployment,2041,6.813,9.812,15.889,24.317,35.816
+all,model,unemployment,2042,6.322,9.309,14.814,24.114,35.282
+all,model,unemployment,2043,6.372,9.05,14.327,23.479,35.822
+all,model,unemployment,2044,6.54,8.666,13.556,22.106,33.658
+all,model,unemployment,2045,6.515,8.448,12.703,20.361,32.852
+all,model,unemployment,2046,5.994,8.33,12.57,20.331,31.976
+all,model,no_job,2027,6.812,7.773,9.428,10.75,11.862
+all,model,no_job,2028,7.033,8.374,10.255,11.852,13.167
+all,model,no_job,2029,7.272,8.944,10.972,12.863,14.93
+all,model,no_job,2030,7.713,9.656,11.739,14.522,17.887
+all,model,no_job,2031,8.551,10.217,12.979,16.16,21.307
+all,model,no_job,2032,9.471,11.086,14.31,18.569,25.036
+all,model,no_job,2033,9.707,11.771,15.824,21.087,31.328
+all,model,no_job,2034,10.151,12.605,16.69,24.256,36.412
+all,model,no_job,2035,10.401,12.964,17.852,28.543,40.268
+all,model,no_job,2036,10.694,13.415,20.29,32.962,44.231
+all,model,no_job,2037,11.172,14.047,21.824,35.493,46.134
+all,model,no_job,2038,11.335,14.596,23.121,37.802,47.077
+all,model,no_job,2039,11.001,15.646,24.939,38.791,48.289
+all,model,no_job,2040,10.37,15.876,25.501,39.068,50.236
+all,model,no_job,2041,10.474,15.685,25.122,38.839,50.853
+all,model,no_job,2042,11.102,15.007,24.671,38.929,50.782
+all,model,no_job,2043,10.67,14.952,24.347,38.219,51.137
+all,model,no_job,2044,10.475,14.524,24.443,36.684,50.065
+all,model,no_job,2045,10.714,14.442,22.931,34.608,49.353
+all,model,no_job,2046,10.498,14.314,22.171,34.443,49.131
+all,model,pay,2027,-0.063,1.134,2.376,3.958,5.181
+all,model,pay,2028,0.978,1.662,2.747,3.771,4.722
+all,model,pay,2029,1.412,2.101,2.989,4.031,4.848
+all,model,pay,2030,1.7,2.377,3.281,4.22,5.292
+all,model,pay,2031,1.978,2.622,3.484,4.419,5.388
+all,model,pay,2032,2.143,2.829,3.594,4.526,5.466
+all,model,pay,2033,2.275,2.915,3.676,4.578,5.37
+all,model,pay,2034,2.428,2.978,3.663,4.541,5.292
+all,model,pay,2035,2.406,2.994,3.671,4.541,5.208
+all,model,pay,2036,2.402,2.964,3.609,4.44,5.09
+all,model,pay,2037,2.375,2.899,3.512,4.365,4.985
+all,model,pay,2038,2.259,2.804,3.5,4.214,4.96
+all,model,pay,2039,2.19,2.718,3.429,4.022,4.714
+all,model,pay,2040,1.955,2.634,3.344,3.912,4.626
+all,model,pay,2041,1.772,2.589,3.239,3.759,4.528
+all,model,pay,2042,1.721,2.548,3.185,3.728,4.42
+all,model,pay,2043,1.473,2.443,3.131,3.79,4.354
+all,model,pay,2044,1.479,2.349,3.112,3.758,4.296
+all,model,pay,2045,1.347,2.335,3.064,3.776,4.356
+all,model,pay,2046,1.219,2.217,2.99,3.684,4.365
+all,model,low40,2027,-1.276,-0.17,1.297,2.677,4.136
+all,model,low40,2028,-0.498,0.356,1.408,2.297,3.159
+all,model,low40,2029,-0.108,0.654,1.56,2.238,2.882
+all,model,low40,2030,0.156,0.758,1.569,2.201,2.668
+all,model,low40,2031,0.123,0.808,1.453,2.117,2.578
+all,model,low40,2032,0.084,0.695,1.456,2.041,2.468
+all,model,low40,2033,0.033,0.604,1.337,2.004,2.367
+all,model,low40,2034,-0.223,0.514,1.274,1.856,2.312
+all,model,low40,2035,-0.362,0.379,1.15,1.765,2.294
+all,model,low40,2036,-0.542,0.2,1.01,1.687,2.276
+all,model,low40,2037,-0.665,0.052,0.965,1.686,2.231
+all,model,low40,2038,-0.672,-0.064,0.919,1.604,2.156
+all,model,low40,2039,-0.694,-0.139,0.843,1.582,2.125
+all,model,low40,2040,-0.746,-0.181,0.808,1.525,2.147
+all,model,low40,2041,-0.686,-0.146,0.785,1.525,2.094
+all,model,low40,2042,-0.67,-0.1,0.743,1.554,2.144
+all,model,low40,2043,-0.625,-0.043,0.791,1.643,2.236
+all,model,low40,2044,-0.612,0.041,0.933,1.738,2.289
+all,model,low40,2045,-0.559,0.095,0.979,1.771,2.298
+all,model,low40,2046,-0.572,0.101,0.985,1.761,2.312
+all,model,labour_share,2027,58.341,59.338,60.808,62.356,63.611
+all,model,labour_share,2028,57.968,59.407,60.94,62.768,64.38
+all,model,labour_share,2029,57.245,59.165,60.815,62.814,64.583
+all,model,labour_share,2030,56.2,58.541,60.499,62.56,64.65
+all,model,labour_share,2031,54.23,57.585,59.983,62.4,64.753
+all,model,labour_share,2032,51.374,56.211,59.233,61.953,64.416
+all,model,labour_share,2033,47.126,53.559,58.362,61.847,63.877
+all,model,labour_share,2034,42.273,50.732,56.799,61.131,63.376
+all,model,labour_share,2035,35.759,46.365,55.029,60.093,62.802
+all,model,labour_share,2036,31.908,42.452,53.359,58.997,62.371
+all,model,labour_share,2037,27.408,39.07,50.896,57.998,61.866
+all,model,labour_share,2038,24.675,35.24,48.674,56.982,60.826
+all,model,labour_share,2039,22.424,31.948,44.29,55.525,60.028
+all,model,labour_share,2040,18.995,28.981,41.802,53.803,58.995
+all,model,labour_share,2041,16.718,27.391,39.352,52.218,59.032
+all,model,labour_share,2042,15.828,25.913,37.686,50.673,57.725
+all,model,labour_share,2043,15.089,24.227,35.385,49.225,57.728
+all,model,labour_share,2044,14.004,22.952,34.711,48.308,58.655
+all,model,labour_share,2045,12.991,22.243,34.282,47.254,58.651
+all,model,labour_share,2046,12.753,21.896,33.474,47.739,58.465
+all,model,ai_share,2027,-0.024,-0.002,0.008,0.079,0.405
+all,model,ai_share,2028,-0.001,0.01,0.087,0.495,2.015
+all,model,ai_share,2029,0.006,0.049,0.379,1.633,6.61
+all,model,ai_share,2030,0.027,0.17,1.235,4.159,12.687
+all,model,ai_share,2031,0.067,0.492,3.177,9.251,21.759
+all,model,ai_share,2032,0.135,1.187,5.998,15.649,32.38
+all,model,ai_share,2033,0.295,2.502,9.859,24.014,43.337
+all,model,ai_share,2034,0.608,4.42,14.557,32.124,53.204
+all,model,ai_share,2035,1.425,7.147,19.412,40.459,59.816
+all,model,ai_share,2036,2.621,10.852,25.85,48.521,64.336
+all,model,ai_share,2037,4.817,14.596,33.445,55.075,67.621
+all,model,ai_share,2038,7.042,19.229,39.474,60.24,70.277
+all,model,ai_share,2039,10.37,23.748,44.977,64.033,72.161
+all,model,ai_share,2040,14.561,28.177,50.586,66.937,73.669
+all,model,ai_share,2041,18.989,32.43,54.223,68.986,75.595
+all,model,ai_share,2042,22.887,36.665,57.194,71.294,77.739
+all,model,ai_share,2043,25.02,40.679,60.112,73.495,79.118
+all,model,ai_share,2044,30.158,44.424,62.547,74.848,80.568
+all,model,ai_share,2045,32.802,48.02,64.674,75.71,81.644
+all,model,ai_share,2046,34.214,49.906,65.317,76.574,81.95
+all,model,top10_income,2027,21.749,22.371,23.264,24.331,25.485
+all,model,top10_income,2028,21.725,22.453,23.385,24.437,25.562
+all,model,top10_income,2029,21.727,22.448,23.417,24.66,25.674
+all,model,top10_income,2030,21.717,22.485,23.672,24.835,26.181
+all,model,top10_income,2031,21.707,22.629,24.078,25.403,27.213
+all,model,top10_income,2032,21.822,22.892,24.34,26.292,28.807
+all,model,top10_income,2033,22.096,23.029,24.959,27.417,31.125
+all,model,top10_income,2034,22.34,23.51,25.606,28.968,33.764
+all,model,top10_income,2035,22.602,23.722,26.526,30.559,37.136
+all,model,top10_income,2036,22.744,24.15,27.626,31.715,39.521
+all,model,top10_income,2037,22.938,24.638,28.626,33.758,41.53
+all,model,top10_income,2038,23.139,25.363,29.736,35.995,43.453
+all,model,top10_income,2039,23.276,26.133,30.731,37.539,45.002
+all,model,top10_income,2040,23.446,26.549,31.533,38.934,46.377
+all,model,top10_income,2041,23.607,27.078,32.237,40.58,47.593
+all,model,top10_income,2042,23.834,27.345,33.096,41.756,48.507
+all,model,top10_income,2043,23.951,27.403,33.674,42.736,49.424
+all,model,top10_income,2044,23.961,27.553,34.465,43.603,49.872
+all,model,top10_income,2045,23.986,27.616,34.628,44.053,50.414
+all,model,top10_income,2046,23.858,27.58,34.819,44.341,50.785
+all,model,inflation,2027,0.363,0.999,1.893,2.87,3.859
+all,model,inflation,2028,0.254,0.924,1.89,3.002,4.218
+all,model,inflation,2029,-0.189,0.715,1.638,2.882,4.234
+all,model,inflation,2030,-0.497,0.416,1.498,2.773,4.076
+all,model,inflation,2031,-1.238,0.238,1.329,2.531,3.673
+all,model,inflation,2032,-2.223,-0.016,1.135,2.064,3.22
+all,model,inflation,2033,-3.122,-0.342,1.019,2.034,2.928
+all,model,inflation,2034,-2.91,-0.322,0.805,1.875,2.865
+all,model,inflation,2035,-2.722,-0.295,0.918,1.773,3.029
+all,model,inflation,2036,-2.892,-0.664,0.923,1.86,2.989
+all,model,inflation,2037,-3.33,-0.715,0.86,1.928,3.273
+all,model,inflation,2038,-2.961,-0.721,0.877,1.992,3.572
+all,model,inflation,2039,-3.305,-0.53,0.874,2.232,3.671
+all,model,inflation,2040,-3.275,-0.572,1.105,2.653,4.142
+all,model,inflation,2041,-3.047,-0.278,1.257,2.935,5.195
+all,model,inflation,2042,-2.953,-0.303,1.317,3.011,5.112
+all,model,inflation,2043,-2.885,-0.367,1.599,3.149,5.348
+all,model,inflation,2044,-2.349,-0.051,1.787,3.366,5.109
+all,model,inflation,2045,-2.516,-0.146,1.622,3.205,5.394
+all,model,inflation,2046,-5.266,-0.78,1.693,3.77,7.13
+all,model,debt,2027,54.88,56.264,57.582,59.43,61.252
+all,model,debt,2028,52.95,54.555,56.24,58.067,60.599
+all,model,debt,2029,51.06,52.516,54.721,56.63,59.806
+all,model,debt,2030,48.76,50.561,52.803,55.027,58.495
+all,model,debt,2031,46.821,48.658,51.054,53.65,57.693
+all,model,debt,2032,44.551,46.983,49.453,52.311,56.963
+all,model,debt,2033,42.123,45.364,47.817,51.054,55.654
+all,model,debt,2034,39.1,43.317,45.859,49.569,54.677
+all,model,debt,2035,35.681,41.069,44.373,47.389,53.109
+all,model,debt,2036,31.888,38.379,41.86,45.732,51.884
+all,model,debt,2037,28.755,35.082,40.123,44.407,49.531
+all,model,debt,2038,24.63,32.058,37.61,42.776,48.032
+all,model,debt,2039,19.963,29.22,34.983,40.987,46.222
+all,model,debt,2040,15.778,24.67,32.338,38.272,44.538
+all,model,debt,2041,10.931,20.113,29.329,35.696,42.127
+all,model,debt,2042,7.024,15.946,25.898,32.82,40.255
+all,model,debt,2043,3.234,12.385,21.733,30.861,38.484
+all,model,debt,2044,-0.035,8.608,18.436,28.117,36.096
+all,model,debt,2045,-2.894,5.411,15.039,26.003,34.887
+all,model,debt,2046,-3.862,3.75,13.295,25.822,34.094
+all,model,gdp_fixed_prices,2027,-2.982,-1.362,0.796,2.569,4.228
+all,model,gdp_fixed_prices,2028,-1.544,0.106,1.28,2.52,3.761
+all,model,gdp_fixed_prices,2029,-0.616,0.783,1.728,2.969,4.27
+all,model,gdp_fixed_prices,2030,0.042,1.188,2.213,3.396,4.506
+all,model,gdp_fixed_prices,2031,0.509,1.569,2.506,3.7,4.999
+all,model,gdp_fixed_prices,2032,0.881,1.86,2.826,4.061,5.337
+all,model,gdp_fixed_prices,2033,1.208,2.184,3.077,4.371,5.811
+all,model,gdp_fixed_prices,2034,1.554,2.489,3.411,4.747,6.195
+all,model,gdp_fixed_prices,2035,1.858,2.671,3.614,5.147,6.553
+all,model,gdp_fixed_prices,2036,2.039,2.882,3.984,5.467,6.803
+all,model,gdp_fixed_prices,2037,2.183,3.11,4.333,5.788,7.027
+all,model,gdp_fixed_prices,2038,2.352,3.32,4.606,5.983,7.307
+all,model,gdp_fixed_prices,2039,2.462,3.541,4.938,6.126,7.524
+all,model,gdp_fixed_prices,2040,2.683,3.65,5.195,6.399,7.684
+all,model,gdp_fixed_prices,2041,2.74,3.807,5.356,6.527,7.896
+all,model,gdp_fixed_prices,2042,2.762,3.998,5.606,6.692,8.066
+all,model,gdp_fixed_prices,2043,2.84,4.122,5.747,6.779,8.236
+all,model,gdp_fixed_prices,2044,3.074,4.356,5.853,6.986,8.409
+all,model,gdp_fixed_prices,2045,3.122,4.443,5.887,6.999,8.486
+all,model,gdp_fixed_prices,2046,3.014,4.299,5.735,6.859,8.216
+all,with past errors,gdp,2027,-3.581,-1.515,0.62,2.653,4.633
+all,with past errors,gdp,2028,-2.658,-0.907,0.933,2.71,4.46
+all,with past errors,gdp,2029,-1.968,-0.371,1.304,2.946,4.661
+all,with past errors,gdp,2030,-1.441,0.005,1.572,3.142,4.829
+all,with past errors,gdp,2031,-1.056,0.253,1.734,3.273,4.933
+all,with past errors,gdp,2032,-0.736,0.461,1.863,3.405,5.089
+all,with past errors,gdp,2033,-0.495,0.64,1.994,3.541,5.296
+all,with past errors,gdp,2034,-0.27,0.822,2.13,3.694,5.542
+all,with past errors,gdp,2035,-0.091,0.967,2.255,3.846,5.786
+all,with past errors,gdp,2036,0.046,1.09,2.373,4.008,6.003
+all,with past errors,gdp,2037,0.145,1.183,2.496,4.174,6.217
+all,with past errors,gdp,2038,0.214,1.271,2.62,4.347,6.43
+all,with past errors,gdp,2039,0.277,1.351,2.741,4.523,6.61
+all,with past errors,gdp,2040,0.347,1.431,2.844,4.673,6.77
+all,with past errors,gdp,2041,0.42,1.502,2.933,4.803,6.871
+all,with past errors,gdp,2042,0.489,1.571,3.01,4.896,6.965
+all,with past errors,gdp,2043,0.551,1.626,3.087,4.985,7.034
+all,with past errors,gdp,2044,0.59,1.669,3.151,5.048,7.109
+all,with past errors,gdp,2045,0.609,1.699,3.196,5.096,7.14
+all,with past errors,gdp,2046,0.579,1.665,3.143,4.994,6.98
+all,with past errors,unemployment,2027,4.511,5.202,6.032,6.958,7.893
+all,with past errors,unemployment,2028,3.956,5.02,6.332,7.768,9.34
+all,with past errors,unemployment,2029,3.458,4.813,6.488,8.4,10.519
+all,with past errors,unemployment,2030,3.141,4.705,6.664,8.993,11.599
+all,with past errors,unemployment,2031,3.08,4.789,6.967,9.68,12.91
+all,with past errors,unemployment,2032,3.129,4.987,7.431,10.489,14.264
+all,with past errors,unemployment,2033,3.239,5.204,7.862,11.212,15.56
+all,with past errors,unemployment,2034,3.275,5.364,8.174,11.864,16.81
+all,with past errors,unemployment,2035,3.354,5.523,8.446,12.489,18.036
+all,with past errors,unemployment,2036,3.44,5.632,8.776,13.105,19.159
+all,with past errors,unemployment,2037,3.477,5.783,9.07,13.75,20.187
+all,with past errors,unemployment,2038,3.476,5.84,9.228,14.144,20.836
+all,with past errors,unemployment,2039,3.495,5.876,9.306,14.312,21.16
+all,with past errors,unemployment,2040,3.549,5.877,9.235,14.277,21.213
+all,with past errors,unemployment,2041,3.59,5.933,9.165,14.088,21.029
+all,with past errors,unemployment,2042,3.566,5.902,9.019,13.734,20.657
+all,with past errors,unemployment,2043,3.479,5.829,8.859,13.38,20.118
+all,with past errors,unemployment,2044,3.497,5.813,8.708,13.093,19.559
+all,with past errors,unemployment,2045,3.596,5.828,8.563,12.78,19.222
+all,with past errors,unemployment,2046,3.614,5.799,8.502,12.672,19.15

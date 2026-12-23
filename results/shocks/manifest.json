@@ -1,0 +1,65 @@
+{
+ "years": 12,
+ "shock_year": 6.0,
+ "seeds": 3,
+ "households": 6000,
+ "runs": 1701,
+ "policies": [
+  "welfare_state",
+  "laissez_faire",
+  "cash_all",
+  "cash_targeted",
+  "energy_cap",
+  "job_retention",
+  "credit_backstop",
+  "strategic_reserve",
+  "stimulus",
+  "wage_subsidy",
+  "ubi_floor",
+  "ubi_compute_tax",
+  "job_guarantee",
+  "retraining",
+  "sovereign_fund"
+ ],
+ "shocks": [
+  "none",
+  "energy_crisis",
+  "supply_chain",
+  "war_abroad",
+  "war_home",
+  "pandemic",
+  "financial_crisis",
+  "trade_war",
+  "chip_embargo",
+  "ai_outage",
+  "crop_failure"
+ ],
+ "ai": [
+  "none",
+  "moderate",
+  "fast"
+ ],
+ "jobs_grid": {
+  "ai": [
+   "moderate",
+   "fast"
+  ],
+  "jobs": [
+   0.25,
+   2.5
+  ],
+  "shocks": [
+   "none",
+   "war_abroad",
+   "financial_crisis"
+  ],
+  "policies": [
+   "welfare_state",
+   "cash_targeted",
+   "job_retention",
+   "ubi_floor",
+   "job_guarantee",
+   "retraining"
+  ]
+ }
+}

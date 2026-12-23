@@ -1,0 +1,60 @@
+{
+ "strength": {
+  "energy": 0.45,
+  "export": 0.75,
+  "harvest": 0.25,
+  "disaster": 1.0,
+  "bank": 0.75,
+  "boom": 0.0,
+  "currency": 0.2,
+  "war": 0.5,
+  "war_after": 1.0,
+  "war_power": 1.0,
+  "war_scar": 0.0,
+  "war_short": 1.0,
+  "war_start": 0,
+  "bank_start": 6,
+  "pandemic": 1.0,
+  "adapted": 0.2,
+  "travel": 0.35,
+  "unseen": 0.4
+ },
+ "structure": {
+  "macro": {
+   "invest_months": 12.0
+  }
+ },
+ "tuned_on": 156,
+ "seeds": 1,
+ "households": 3000,
+ "check_on_used_events": {
+  "round-one model": {
+   "gdp0": 28.44,
+   "gdp1": 20.14,
+   "du": 2.59,
+   "dpi": 11.01,
+   "gdp": 23.64
+  },
+  "tuned on all": {
+   "gdp0": 31.05,
+   "gdp1": 21.71,
+   "du": 12.09,
+   "dpi": 11.36,
+   "gdp": 25.65
+  },
+  "tuned on the other half": {
+   "gdp0": 23.52,
+   "gdp1": 18.86,
+   "du": 5.3,
+   "dpi": 8.76,
+   "gdp": 20.83
+  },
+  "drift alone": {
+   "gdp0": 4.86,
+   "gdp1": 11.8,
+   "du": -2.35,
+   "dpi": -2.63,
+   "gdp": 8.87
+  }
+ }
+}

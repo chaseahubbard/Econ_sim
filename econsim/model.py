@@ -75,6 +75,19 @@ def top_share(x: np.ndarray, q: float) -> float:
 
 
 class Economy:
+    """The classic model. ``Economy(cfg)`` builds ``econsim.extended.ExtendedEconomy`` instead when
+    ``cfg.model == "extended"``; the small methods marked *hook* are what that class overrides."""
+
+    ration_switch = 0.5  # chance that a customer who was turned away stays with the firm that served them
+
+    def __new__(cls, cfg: SimConfig, controllers: Iterable = ()):
+        if cls is Economy and cfg.model == "extended":
+            from .extended import ExtendedEconomy
+            cls = ExtendedEconomy
+        elif cfg.model not in ("classic", "extended"):
+            raise ValueError("cfg.model must be 'classic' or 'extended'")
+        return object.__new__(cls)
+
     def __init__(self, cfg: SimConfig, controllers: Iterable = ()):
         self.cfg = cfg
         self.rng = np.random.default_rng(cfg.seed)
@@ -84,7 +97,8 @@ class Economy:
         self.events: list[dict] = []
         self.controllers = list(controllers)
         self.ai_start = int(round(cfg.ai.start_year * 12))
-        self.policy_start = self.ai_start
+        self.policy_start = (self.ai_start if cfg.policy_start_year is None
+                             else int(round(cfg.policy_start_year * 12)))
         self.baseline_policy = replace(POLICY_PRESETS["welfare_state"])
         self.pol = self.baseline_policy
         self.W0 = 1.0
@@ -195,8 +209,8 @@ class Economy:
         return (3.0 + 18.0 * self.occ_cx) * self.cfg.retrain_time
 
     def _init_households(self):
-        N, rng = self.N, self.rng
-        sd = 0.3
+        N, rng, start = self.N, self.rng, self.cfg.start
+        sd = start.skill_spread
         corr = np.full((D, D), 0.35) + 0.65 * np.eye(D)
         L = np.linalg.cholesky(corr)
         z = rng.standard_normal((N, D)) @ L.T
@@ -225,8 +239,8 @@ class Economy:
         self.h_aug = np.ones(N)
         self.h_pref = np.full((N, self.S), -1, int)
         # equity: 35% hold nothing, the rest Pareto distributed (top-heavy)
-        holders = rng.random(N) > 0.35
-        u = rng.pareto(1.25, N) + 1.0
+        holders = rng.random(N) > start.no_equity_share
+        u = rng.pareto(start.wealth_tail, N) + 1.0
         units = np.where(holders, u, 0.0)
         self.units_total = 100.0 * N
         self.h_units = units / units.sum() * self.units_total
@@ -250,17 +264,20 @@ class Economy:
         ess_w = self.sec_sub[secs] / self.sec_sub[secs].sum()
         exp_share = (1 - g) * (sub_frac * ess_w + (1 - sub_frac) * self.sec_share[secs]) + g * self.sec_gov[secs]
         w = 0.6 + 0.8 * self.occ_cx[occ]
+        inp = self._input_cost_factor(secs)  # unit cost / unit labour cost
         for _ in range(80):
             choice = np.argmax(np.log(w) + logp + noise, axis=1)
             Sj = np.bincount(choice, weights=prod_all[np.arange(N), choice], minlength=len(occ))
             Cs = (alpha * w ** (1 - sigma)).sum(1) ** (1 / (1 - sigma))
-            ys = exp_share / ((1 + mu0) * Cs)
+            exp_share = self._demand_shares(secs, exp_share)
+            ys = exp_share / ((1 + mu0) * Cs * inp)
             Dshape = (ys[:, None] * alpha * (w[None, :] / Cs[:, None]) ** (-sigma)).sum(0)
-            scale = 0.955 * Sj.sum() / Dshape.sum()
+            scale = self._initial_employment() * Sj.sum() / Dshape.sum()
             Dj = Dshape * scale
             w *= np.clip((Dj / np.maximum(Sj, 1e-9)) ** 0.25, 0.85, 1.2)
             w /= (w * Sj).sum() / Sj.sum()
         Cs = (alpha * w ** (1 - sigma)).sum(1) ** (1 / (1 - sigma))
+        Cs = Cs * inp
         Ys = scale * exp_share / ((1 + mu0) * Cs)
         self.occ_wage[occ] = w
         self.occ_wage[self.aiops] = 1.3
@@ -317,7 +334,7 @@ class Economy:
                 self.f_cost_ema[fid] = y * Cs[si] / z
                 self.f_money[fid] = cfg.cash_buffer * 1.3 * self.f_cost_ema[fid]
                 self.f_rev_ema[fid] = y * self.f_price[fid]
-                Ht[fid] = y / z * alpha[si] * (w / Cs[si]) ** (-sigma)
+                Ht[fid] = y / z * alpha[si] * (w / (Cs[si] / inp[si])) ** (-sigma)
                 fid += 1
         self.f_Ht[:, occ] = Ht
         for s in secs:
@@ -350,7 +367,7 @@ class Economy:
         mpc = self._mpc()
         Lt = cfg.liquidity_months * y
         target = Lt + (1 - mpc) * y / cfg.wealth_spend
-        self.h_money = np.minimum(target, 2.0 * Lt) * rng.lognormal(0, 0.25, N)
+        self.h_money = np.minimum(target, 2.0 * Lt) * rng.lognormal(0, 0.25, N) * cfg.start.savings
         self.h_last_wage = np.where(self.h_wage > 0, self.h_wage, 0.8 * self.occ_wage[self.h_occ])
         self.h_ui_left[self.h_status == UNEMP] = self.pol.ui_months
 
@@ -369,6 +386,19 @@ class Economy:
         self.ai_rev_ema = 0.0
         self._h_cost = self.occ_wage.copy()
         self._a_cost = np.full(self.K, np.inf)
+
+    # ---- hooks for the starting equilibrium ----
+    def _input_cost_factor(self, secs):
+        """Hook: unit cost relative to unit labour cost, by sector (energy and imports)."""
+        return np.ones(len(secs))
+
+    def _demand_shares(self, secs, exp_share):
+        """Hook: share of all sales going to each sector."""
+        return exp_share
+
+    def _initial_employment(self):
+        """Hook: share of the labour supply in work at the start."""
+        return 0.955
 
     def _spawn_firm(self, f, s, money, exp_d, z, ready=0.0, price=None):
         self.f_alive[f] = True
@@ -478,11 +508,11 @@ class Economy:
             self.kappa = ai.oversight_min + (ai.oversight0 - ai.oversight_min) * math.exp(-yrs / ai.autonomy_years)
             # compute is priced on a global market: nominal path = cost decline x target inflation
             self.ai_price = ai.cost0 * self.W0 * self._nominal_path() * max(ai.cost_floor, (1 - ai.cost_decline) ** yrs)
-            if ai.compute_growth is not None:
+            self.compute_cap = self._compute_capacity(yrs)
+            if math.isfinite(self.compute_cap):
                 # limited compute: the price moves until the work firms buy fits capacity
-                self.compute_cap = ai.compute_start * self.N * (1 + ai.compute_growth) ** yrs
                 if self.compute_used > 0:
-                    ratio = self.compute_used / self.compute_cap
+                    ratio = self._ai_wanted() / self.compute_cap
                     self.compute_mult = float(np.clip(self.compute_mult * ratio ** ai.scarcity_speed, 1.0, 100.0))
                 self.ai_price *= self.compute_mult
             gap = (self.A[None, :] - self.occ_cx[:, None]) / ai.softness
@@ -496,6 +526,15 @@ class Economy:
             self.aiq = q
         pol = self.pol
         self.hours = 1.0 - (1.0 - pol.work_hours) * min(1.0, self.prog / 0.5)
+
+    def _compute_capacity(self, yrs):
+        """Hook: AI work the world's computers can do for this economy, ``yrs`` years after AI arrived."""
+        ai = self.cfg.ai
+        return math.inf if ai.compute_growth is None else ai.compute_start * self.N * (1 + ai.compute_growth) ** yrs
+
+    def _ai_wanted(self):
+        """Hook: AI work firms wanted to buy last month."""
+        return self.compute_used
 
     def _nominal_path(self):
         return (1 + self.cfg.inflation_target) ** (self.t / 12)
@@ -647,7 +686,7 @@ class Economy:
             rec = rng.integers(0, self.N, size=(len(idx), 2))
             np.add.at(self.h_money, rec.ravel(), np.repeat(m_out / 2, 2))
             np.add.at(self.h_units, rec.ravel(), np.repeat(u_out / 2, 2))
-        sd = 0.3
+        sd = cfg.start.skill_spread
         corr = np.full((D, D), 0.35) + 0.65 * np.eye(D)
         z = rng.standard_normal((len(idx), D)) @ np.linalg.cholesky(corr).T
         self.h_abil[idx] = np.exp(sd * z - sd * sd / 2)
@@ -797,7 +836,7 @@ class Economy:
             return sk
         vf, vj = np.nonzero(vac > 1e-12)
         vv = vac[vf, vj]
-        vord = np.lexsort((rng.random(len(vf)), vj))
+        vord = np.lexsort((self._vacancy_order(vf), vj))
         vf, vj, vv = vf[vord], vj[vord], vv[vord]
         vcs = group_cumsum(vj, vv)
         base = np.concatenate([[0.0], np.cumsum(Vj)])[:-1]
@@ -825,14 +864,14 @@ class Economy:
         cfg, rng, K, F = self.cfg, self.rng, self.K, self.F
         # --- voluntary quits ---
         emp = np.flatnonzero(self.h_status == EMP)
-        quits = emp[rng.random(len(emp)) < cfg.quit_rate]
+        quits = emp[rng.random(len(emp)) < self._quit_prob(emp)]
         self._separate(quits, layoff=False)
         # --- layoffs where firms are over target ---
         emp = np.flatnonzero(self.h_status == EMP)
         key = self.h_firm[emp] * K + self.h_occ[emp]
         Hcur = np.bincount(key, weights=self.h_prod[emp], minlength=F * K).reshape(F, K)
         excess = np.maximum(0.0, Hcur - self.f_Ht * 1.05)
-        excess = np.minimum(excess, cfg.fire_cap * Hcur + 1.0 + 0.5 * (self.f_Ht < 1e-9) * Hcur)
+        excess = self._layoff_limit(excess, Hcur)
         if (excess > 0).any():
             score = np.log(np.maximum(self.h_prod[emp], 1e-9)) + rng.gumbel(size=len(emp)) * 0.5
             order = np.lexsort((score, key))
@@ -850,8 +889,7 @@ class Economy:
         seekers = np.flatnonzero((self.h_status == UNEMP) | (self.h_status == JG))
         # reservation wage: decline jobs paying less than what you'd keep by not working
         offer = self.occ_wage[self.h_occ[seekers]] * self.h_prod_noaug[seekers] * self.h_aug[seekers] ** 0.5
-        res = (np.where(self.h_ui_left[seekers] > 0, self.pol.ui_replacement * self.h_last_wage[seekers], 0.0)
-               + 0.3 * self._ubi_amount() + 0.05 * self.W0 * self.P)
+        res = self._reservation_wage(seekers)
         res = np.where(self.h_status[seekers] == JG, np.maximum(res, self._jg_wage()), res)
         seekers = seekers[offer >= res]
         U = np.bincount(self.h_occ[seekers], weights=self.h_prod[seekers], minlength=K)
@@ -884,13 +922,12 @@ class Economy:
         u = np.divide(n_un, lab, out=np.zeros(K), where=lab > 0)
         v = np.divide(vac_left, n_emp + vac_left, out=np.zeros(K), where=(n_emp + vac_left) > 0)
         self.occ_u, self.occ_v = u, v
-        dlw = cfg.wage_phillips * (cfg.natural_u - u) + 0.03 * np.maximum(0.0, v - u)
-        dlw = np.where(dlw < 0, dlw * cfg.wage_down_rigidity, dlw)
-        dlw = np.clip(dlw, -0.015, 0.03) + cfg.wage_indexation * self.infl
+        dlw = self._wage_growth(u, v)
         act = self.occ_active
         mean_w = np.average(self.occ_wage[act], weights=n_emp[act] + 1e-9)
         self.occ_wage[act] = np.clip(self.occ_wage[act] * np.exp(dlw[act]), 0.02 * self.W0 * self.P, 4.0 * mean_w)
         # --- retraining decisions ---
+        self._participation()
         self._retraining()
         # --- duration counters ---
         un = (self.h_status == UNEMP) | (self.h_status == JG)
@@ -905,6 +942,34 @@ class Economy:
             self.h_status[done] = UNEMP
             self.h_unemp_dur[done] = 0
             self.h_train_target[done] = -1
+
+    # ---- labour-market hooks ----
+    def _quit_prob(self, emp):
+        """Hook: monthly chance that each employed household ``emp`` quits."""
+        return self.cfg.quit_rate
+
+    def _layoff_limit(self, excess, Hcur):
+        """Hook: how much surplus labour firms shed this month."""
+        return np.minimum(excess, self.cfg.fire_cap * Hcur + 1.0 + 0.5 * (self.f_Ht < 1e-9) * Hcur)
+
+    def _reservation_wage(self, seekers):
+        """Hook: lowest monthly pay each jobseeker accepts."""
+        return (np.where(self.h_ui_left[seekers] > 0, self.pol.ui_replacement * self.h_last_wage[seekers], 0.0)
+                + 0.3 * self._ubi_amount() + 0.05 * self.W0 * self.P)
+
+    def _vacancy_order(self, vf):
+        """Hook: sort key deciding which firms' vacancies in an occupation fill first."""
+        return self.rng.random(len(vf))
+
+    def _wage_growth(self, u, v):
+        """Hook: monthly log wage growth by occupation given unemployment ``u`` and vacancies ``v``."""
+        cfg = self.cfg
+        dlw = cfg.wage_phillips * (cfg.natural_u - u) + 0.03 * np.maximum(0.0, v - u)
+        dlw = np.where(dlw < 0, dlw * cfg.wage_down_rigidity, dlw)
+        return np.clip(dlw, -0.015, 0.03) + cfg.wage_indexation * self.infl
+
+    def _participation(self):
+        """Hook: jobseekers leaving and re-entering the labour force."""
 
     def _occ_prospects(self):
         """Perceived chance of holding a job in each occupation, accounting for the queue of
@@ -1053,12 +1118,14 @@ class Economy:
         Y = Y * self.f_Z[fa] * self._tfp_level()
         Y = np.where(self.f_ytarget[fa] > 0, Y, 0.0)
         Y = np.nan_to_num(Y, nan=0.0, posinf=0.0)
+        Y = self._limit_output(fa, Y)
         self.f_output[:] = 0
         self.f_output[fa] = Y
         self.f_inv[fa] = self.f_inv[fa] * 0.95 + Y
         self.f_H, self.f_A = H, A
         # wages
         gross = self.occ_wage[self.h_occ[emp]] * self.h_prod_noaug[emp] * self.h_aug[emp] ** 0.5
+        gross = self._firm_pay(emp, gross)
         if self.pol.min_wage > 0:
             gross = np.maximum(gross, self.pol.min_wage * self.W0 * self.living * self.hours)
         self.h_wage[:] = 0
@@ -1080,6 +1147,19 @@ class Economy:
         self.flow["income_tax"] += tax.sum()
         self.flow["compute"] += compute.sum()
         self.flow["compute_tax"] += ctax.sum()
+        self._other_costs(fa, Y)
+
+    # ---- production hooks ----
+    def _limit_output(self, fa, Y):
+        """Hook: output of living firms ``fa`` after limits other than labour and AI."""
+        return Y
+
+    def _firm_pay(self, emp, gross):
+        """Hook: pay of employed households ``emp`` after firm-specific pay policies."""
+        return gross
+
+    def _other_costs(self, fa, Y):
+        """Hook: pay for inputs other than labour and AI work."""
 
     # ==================================================================================
     # Government transfers
@@ -1169,7 +1249,7 @@ class Economy:
         own_t = np.where(tr, np.minimum(m, tuition * (1 - self.pol.retrain_subsidy)), 0.0)
         m = m - own_t
         eq = self.h_units * self.unit_price
-        B = (mpc * self.h_yperm + cfg.wealth_spend * (m - Lt) + cfg.equity_spend * eq) * self.h_spend_adj
+        B = self._spending_plan(mpc, m, Lt, eq) * self.h_spend_adj
         B = np.clip(B, np.minimum(m, sub_cost), m)
         ess = np.minimum(B, sub_cost)
         ess_split = np.divide(price * sub_w, (price * sub_w).sum(1, keepdims=True),
@@ -1182,6 +1262,7 @@ class Economy:
             ai_s = np.divide(a_s, a_s + h_s, out=np.zeros_like(a_s), where=(a_s + h_s) > 0)
             share = share * (1 - min(cfg.human_preference, 1.0) * ai_s)
             share = share / share.sum()
+        share = self._tilt_shares(secs, share)
         Bm = ess[:, None] * ess_split + (B - ess)[:, None] * share[None, :]
         self.sub_cost_ref = float(np.median(sub_cost))
         if not hasattr(self, "sub_cost0"):
@@ -1235,7 +1316,7 @@ class Economy:
             revenue += d2 * f2
             req_q += q2
             # rationed customers sometimes switch to the firm that served them
-            sw = (fill[self.h_pref[hh, s]] < 0.9) & (rng.random(len(hh)) < 0.5)
+            sw = (fill[self.h_pref[hh, s]] < 0.9) & (rng.random(len(hh)) < self.ration_switch)
             self.h_pref[hh[sw], s] = alt[sw]
         tot_spent = spent.sum(1)
         self.h_money -= tot_spent  # includes tuition (education column)
@@ -1269,6 +1350,9 @@ class Economy:
         self.flow["ai_hw"] += a_spent
         self.flow["gov_real"] += g_real
         self.flow["ai_real"] += a_real
+        x_spent, x_real, rev_x, q_x = self._other_buyers(secs)
+        revenue += rev_x
+        req_q += q_x
         self.f_money += revenue
         self.f_revenue = revenue
         self.f_demand = req_q
@@ -1277,14 +1361,33 @@ class Economy:
         # ---- price index ----
         nom = self.flow["cons_nom"] + g_spent + a_spent
         real = self.flow["cons_real"] + g_real + a_real
-        if real > 0:
-            P_new = nom / real
+        P_new = self._price_index(nom, real)
+        if P_new > 0:
             infl = P_new / self.P - 1
             self.infl = 0.9 * self.infl + 0.1 * infl
             self.P = P_new
-        self.gdp_nom = nom + self.flow["jg"]
+        self.gdp_nom = nom + x_spent + self.flow["jg"]
         self.gdp_ema = 0.9 * self.gdp_ema + 0.1 * self.gdp_nom
         self.cons_ema = 0.9 * self.cons_ema + 0.1 * self.flow["cons_nom"]
+
+    # ---- goods-market hooks ----
+    def _spending_plan(self, mpc, m, Lt, eq):
+        """Hook: planned spending per household from income, cash ``m`` and equity ``eq``."""
+        cfg = self.cfg
+        return mpc * self.h_yperm + cfg.wealth_spend * (m - Lt) + cfg.equity_spend * eq
+
+    def _tilt_shares(self, secs, share):
+        """Hook: adjust households' discretionary budget shares."""
+        return share
+
+    def _other_buyers(self, secs):
+        """Hook: purchases beyond households, government and the AI provider. Returns their
+        contribution to nominal GDP (net of imports), to real output, firm revenue and demand."""
+        return 0.0, 0.0, 0.0, 0.0
+
+    def _price_index(self, nom, real):
+        """Hook: the price level this month (0 = keep the last one)."""
+        return nom / real if real > 0 else 0.0
 
     def _institutional(self, secs, budget_by_sec):
         F = self.F
@@ -1315,10 +1418,14 @@ class Economy:
         steer debt toward ``debt_anchor``; bounded around the policy's target share of GDP."""
         pol = self.pol
         target_money = -(pol.debt_anchor + self.mp_anchor) * 12 * self.gdp_ema
-        g = self.rev_trend - self.transfer_trend + 0.02 * (self.gov_money - target_money)
+        g = self.rev_trend - self.transfer_trend + 0.02 * (self.gov_money - target_money) + self._extra_budget()
         base = pol.gov_consumption * self.gdp_ema
         hi = 3.0
         return float(np.clip(g, 0.25 * base, hi * base))
+
+    def _extra_budget(self):
+        """Hook: change to the public-consumption budget (interest, defence)."""
+        return 0.0
 
     def _fix_prefs(self, secs):
         """Re-point customers whose preferred firm died or left the sector."""
@@ -1489,8 +1596,12 @@ class Economy:
         keep = self.cfg.ai.hw_share * self.ai_rev_ema * 1.5
         div = max(0.0, self.ai_money - keep)
         self.ai_money -= div
-        self._div_in += div
+        self._div_in += self._ai_dividend_home(div)
         self.flow["ai_profit"] = profit
+
+    def _ai_dividend_home(self, div):
+        """Hook: part of the AI provider's dividend that goes to the domestic equity fund."""
+        return div
 
     @property
     def unit_price(self):

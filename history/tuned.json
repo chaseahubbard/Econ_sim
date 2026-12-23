@@ -1,0 +1,24 @@
+{
+ "strength": {
+  "energy": 0.45,
+  "export": 0.75,
+  "harvest": 0.25,
+  "disaster": 1.0,
+  "bank": 1.0,
+  "boom": 0.5,
+  "currency": 0.2,
+  "war": 0.75,
+  "war_after": 1.0,
+  "pandemic": 0.75,
+  "travel": 0.35,
+  "adapted": 0.35
+ },
+ "structure": {
+  "macro": {
+   "invest_months": 12.0
+  }
+ },
+ "tuned_on": 78,
+ "seeds": 2,
+ "households": 3000
+}

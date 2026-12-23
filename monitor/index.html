@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Econ_sim agent monitor</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3; --panel: #ffffff; --line: #e3e1db; --fg: #191919; --muted: #666666; --faint: #9a978f;
+  --run: #257de0; --twin: #8f8c85; --grid: #ecebe6; --ref: #b9b6ae;
+  --firm: #f47230; --household: #00b894; --policymaker: #6a4ce2;
+  --ok: #008a17; --busy: #b57c00; --bad: #d03b3c; --wait: #8f8c85;
+  --ok-bg: #e7f4e9; --busy-bg: #fbf1d9; --bad-bg: #fbe7e7; --wait-bg: #efeee9;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141413; --panel: #1f1e1c; --line: #34332f; --fg: #efefef; --muted: #a3a19a; --faint: #78766f;
+    --run: #338ced; --twin: #8a8881; --grid: #2a2926; --ref: #57554f;
+    --firm: #e76624; --household: #00a888; --policymaker: #9887ef;
+    --ok: #0aac23; --busy: #d28e05; --bad: #eb6263; --wait: #8a8881;
+    --ok-bg: #16301b; --busy-bg: #33290f; --bad-bg: #3a1c1c; --wait-bg: #2a2926;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+main { max-width: 1440px; margin: 0 auto; padding: 20px 20px 40px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.num { font-variant-numeric: tabular-nums; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.busy { background: var(--busy-bg); color: var(--busy); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.wait { background: var(--wait-bg); color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.pulse { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.clock { margin: 12px 0 6px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; }
+.clock b { font-size: 20px; font-weight: 600; }
+.bar { height: 8px; background: var(--wait-bg); border-radius: 4px; overflow: hidden; margin: 4px 0 2px; }
+.bar > i { display: block; height: 100%; background: var(--run); border-radius: 4px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; margin-top: 18px; }
+@media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+.sw.dash { border-top-style: dashed; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.kpi { padding: 10px 12px; position: relative; }
+.kpi .lab { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 22px; font-weight: 600; margin: 1px 0 0; }
+.kpi .sub { font-size: 12px; color: var(--muted); min-height: 1.4em; }
+.spark { display: block; width: 100%; height: 46px; margin-top: 6px; overflow: visible; cursor: crosshair; }
+.spark .run { stroke: var(--run); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.spark .twin { stroke: var(--twin); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.spark .ai { stroke: var(--ref); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.spark .x { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 8px; padding: 6px 9px; font-size: 12px; white-space: nowrap; }
+.groups { margin-top: 18px; display: grid; gap: 16px; }
+.grp-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.agent { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--line); }
+.agent:hover { border-color: var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.agent:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.agent.firm { border-left-color: var(--firm); }
+.agent.household { border-left-color: var(--household); }
+.agent.policymaker { border-left-color: var(--policymaker); }
+.agent.active { box-shadow: 0 0 0 1px var(--busy) inset; }
+.a-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.a-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-detail { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 12px; padding: 1px 7px; border-radius: 6px; background: var(--wait-bg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip .up { color: var(--ok); } .chip .dn { color: var(--bad); }
+.why { font-size: 13px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.why.fb { color: var(--bad); }
+.feed-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12px; background: none; border: 0; padding: 4px 9px; color: var(--fg); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 1180px; overflow: auto; }
+.feed li { padding: 9px 2px; border-top: 1px solid var(--line); }
+.feed li:first-child { border-top: 0; }
+.f-h { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.f-h b { color: var(--fg); font-weight: 600; }
+.f-why { font-size: 13px; margin: 3px 0 4px; }
+.empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--fg); padding: 0; width: min(880px, 94vw); max-height: 88vh; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.dlg-h { position: sticky; top: 0; background: var(--panel); padding: 14px 16px 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+.dlg-b { padding: 12px 16px 16px; }
+.close { font: inherit; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 2px 10px; cursor: pointer; height: fit-content; }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.mini { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; position: relative; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; border-top: 0; }
+.err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Agent monitor</h1>
+    <span id="state" class="pill wait">Connecting…</span>
+    <span id="label" class="muted"></span>
+  </div>
+  <div class="clock">
+    <span><b id="year" class="num">–</b> <span class="muted" id="yearOf"></span></span>
+    <span class="muted num" id="roundTxt"></span>
+    <span class="muted num" id="countTxt"></span>
+    <span class="muted num" id="timeTxt"></span>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Decision rounds done" id="bar" aria-valuemin="0" aria-valuemax="100"><i id="barFill" style="width:0"></i></div>
+  <p id="err" class="err small" hidden></p>
+
+  <div class="layout">
+    <div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw" style="border-color:var(--run)"></i>This run (Claude agents)</span>
+        <span><i class="sw dash" style="border-color:var(--twin)"></i>Same economy, all-algorithmic</span>
+        <span><i class="sw dash" style="border-color:var(--ref);border-top-width:1px"></i>AI arrives</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="groups" id="groups"></div>
+    </div>
+    <aside class="card">
+      <div class="feed-h">
+        <h2 style="margin:0">Decisions as they come in</h2>
+        <div class="seg" id="feedFilter" role="group" aria-label="Show decisions from">
+          <button aria-pressed="true" data-r="all">All</button><button aria-pressed="false" data-r="policymaker">Minister</button><button aria-pressed="false" data-r="firm">Firms</button><button aria-pressed="false" data-r="household">Households</button>
+        </div>
+      </div>
+      <ul class="feed" id="feed"></ul>
+    </aside>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-h"><div><h2 id="dlgTitle" style="margin:0"></h2><div class="small muted" id="dlgSub"></div></div><button class="close" id="dlgClose">Close</button></div>
+  <div class="dlg-b"><div class="minis" id="dlgMinis"></div><div id="dlgTable"></div></div>
+</dialog>
+
+<script>
+const RUN = new URLSearchParams(location.search).get("run") || "results/subagent_run";
+const BASE = "/" + RUN.replace(/^\/+|\/+$/g, "") + "/live/";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pct = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const fx = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
+const ROLE = {firm: "Firm", household: "Household", policymaker: "Finance minister"};
+const STATUS = {
+  posted: ["wait", "◷", "Waiting to start"], thinking: ["busy", "●", "Deciding"], decided: ["ok", "✓", "Decided"],
+  fallback: ["bad", "↺", "Fell back to rule"], idle: ["wait", "–", "Not deciding now"],
+};
+
+const KPIS = [
+  {k: "unemployment", lab: "Unemployment", f: v => pct(v)},
+  {k: "median_cons_real", lab: "Median real consumption", f: v => fx(v, 2), rel: true},
+  {k: "p10_cons_real", lab: "Bottom-10% consumption", f: v => fx(v, 2), rel: true},
+  {k: "gini_income", lab: "Income inequality (Gini)", f: v => fx(v, 3)},
+  {k: "ai_task_share", lab: "AI share of work", f: v => pct(v, 0)},
+  {k: "poverty_rate", lab: "Poverty rate", f: v => pct(v)},
+  {k: "gov_debt_gdp", lab: "Public debt / GDP", f: v => pct(v, 0)},
+  {k: "compute_scarcity", lab: "Compute price multiple", f: v => "×" + fx(v, 2)},
+];
+
+const FIELDS = {
+  markup: ["markup", v => pct(v, 0)], ai_adoption_target: ["AI target", v => fx(v, 2)],
+  production_bias: ["output", v => "×" + fx(v, 2)], payout_ratio: ["payout", v => pct(v, 0)],
+  spending_multiplier: ["spend", v => "×" + fx(v, 2)],
+  retrain_into: ["retrain", v => v ? "→ " + v : "stay"], adopt_ai_tools: ["AI tools", v => v ? "yes" : "no"],
+  income_tax: ["income tax", v => pct(v, 0)], corporate_tax: ["corp. tax", v => pct(v, 0)],
+  compute_tax: ["compute tax", v => pct(v, 0)], ubi: ["UBI", v => fx(v, 2)],
+  ubi_from_compute_tax: ["tax→UBI", v => pct(v, 0)], ui_replacement: ["jobless benefit", v => pct(v, 0)],
+  retrain_subsidy: ["retrain subsidy", v => fx(v, 2)],
+};
+
+let status = null, series = [], twin = [], feed = [], lastCount = -1, lastT = -1, filter = "all", openSlot = null, lastSig = "";
+
+async function getJSON(name) {
+  const r = await fetch(BASE + name + "?_=" + Date.now(), {cache: "no-store"});
+  if (!r.ok) throw new Error(name + ": HTTP " + r.status);
+  return r.json();
+}
+
+function chips(dec, prev) {
+  return Object.entries(dec || {}).filter(([k]) => FIELDS[k]).map(([k, v]) => {
+    const [lab, f] = FIELDS[k];
+    let arrow = "";
+    if (prev && typeof v === "number" && typeof prev[k] === "number" && Math.abs(v - prev[k]) > 1e-9)
+      arrow = v > prev[k] ? ' <span class="up" aria-label="up">▲</span>' : ' <span class="dn" aria-label="down">▼</span>';
+    return `<span class="chip">${esc(lab)} ${esc(f(v))}${arrow}</span>`;
+  }).join("");
+}
+
+function sparkSVG(rows, twinRows, key, months, aiStart) {
+  const pts = rows.filter(r => r[key] != null), tw = (twinRows || []).filter(r => r[key] != null && r.t < (months || 1e9));
+  if (!pts.length) return '<svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"></svg>';
+  const all = pts.map(r => r[key]).concat(tw.map(r => r[key]));
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (hi - lo < 1e-9) { hi += Math.abs(hi) * 0.05 + 1e-3; lo -= Math.abs(lo) * 0.05 + 1e-3; }
+  const X = t => (t / Math.max(months - 1, 1)) * 200, Y = v => 44 - ((v - lo) / (hi - lo)) * 42;
+  const path = rs => rs.map((r, i) => (i ? "L" : "M") + X(r.t).toFixed(2) + " " + Y(r[key]).toFixed(2)).join("");
+  const ai = aiStart != null ? `<line class="ai" x1="${X(aiStart)}" x2="${X(aiStart)}" y1="0" y2="46"/>` : "";
+  return `<svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none" data-key="${key}" data-lo="${lo}" data-hi="${hi}">${ai}` +
+    (tw.length ? `<path class="twin" d="${path(tw)}"/>` : "") + `<path class="run" d="${path(pts)}"/></svg>`;
+}
+
+function attachTip(el, getRows, getTwin, key, fmt, months) {
+  const svg = el.querySelector("svg.spark");
+  if (!svg) return;
+  let tip = el.querySelector(".tip");
+  svg.onmousemove = e => {
+    const b = svg.getBoundingClientRect(), t = Math.round(((e.clientX - b.left) / b.width) * (months - 1));
+    const r = getRows().find(x => x.t === t), w = (getTwin() || []).find(x => x.t === t);
+    if (!r && !w) return;
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<div class="muted">Year ${(t / 12).toFixed(1)}</div>` +
+      (r ? `<div>This run: <b class="num">${fmt(r[key])}</b></div>` : "") + (w ? `<div class="muted">Algorithmic: <span class="num">${fmt(w[key])}</span></div>` : "");
+    const eb = el.getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX - eb.left + 10, eb.width - 150) + "px";
+    tip.style.top = (b.top - eb.top - 44) + "px";
+    tip.hidden = false;
+  };
+  svg.onmouseleave = () => { if (tip) tip.hidden = true; };
+}
+
+function renderKpis() {
+  const months = status?.months || 120, aiStart = status?.ai_start;
+  const last = series[series.length - 1] || {}, base = series[0] || {};
+  const tLast = last.t ?? 0, tw = twin.find(r => r.t === tLast);
+  $("kpis").innerHTML = KPIS.map(m => {
+    const v = last[m.k];
+    const val = m.rel ? (base[m.k] ? "×" + fx(v / base[m.k], 2) : "–") : m.f(v);
+    const tv = tw ? (m.rel ? (twin[0]?.[m.k] ? "×" + fx(tw[m.k] / twin[0][m.k], 2) : "–") : m.f(tw[m.k])) : null;
+    return `<div class="card kpi" data-k="${m.k}"><div class="lab">${esc(m.lab)}${m.rel ? " (× start)" : ""}</div>` +
+      `<div class="val num">${esc(val)}</div><div class="sub num">${tv ? "algorithmic: " + esc(tv) : "&nbsp;"}</div>` +
+      sparkSVG(series, twin, m.k, months, aiStart) + `</div>`;
+  }).join("");
+  for (const m of KPIS) {
+    const el = $("kpis").querySelector(`[data-k="${m.k}"]`);
+    attachTip(el, () => series, () => twin, m.k, m.f, months);
+  }
+}
+
+function slotsView() {
+  // every slot seen so far: its latest decision, plus its live state if it is in the current round
+  const bySlot = new Map();
+  for (const e of feed) bySlot.set(e.slot, {slot: e.slot, role: e.role, label: e.label, detail: e.detail, last: e, status: "idle"});
+  const live = status?.state === "waiting" ? (status.slots || []) : [];
+  for (const s of live) {
+    const prev = bySlot.get(s.slot) || {slot: s.slot, role: s.role};
+    bySlot.set(s.slot, {...prev, label: s.label, detail: s.detail, status: s.status, live: s});
+  }
+  return [...bySlot.values()];
+}
+
+function prevDecision(slot, round) {
+  for (let i = feed.length - 1; i >= 0; i--) if (feed[i].slot === slot && feed[i].round < round) return feed[i].decision;
+  return null;
+}
+
+function renderGroups() {
+  const focused = document.activeElement?.dataset?.slot;
+  const all = slotsView();
+  const groups = [["policymaker", "Finance minister", "decides once a year from year 3, when AI arrives"],
+                  ["firm", "Firms", "set prices, AI adoption, output and payout every quarter"],
+                  ["household", "Households", "set spending, retraining and AI-tool use every quarter"]];
+  $("groups").innerHTML = groups.map(([role, title, note]) => {
+    const items = all.filter(a => a.role === role).sort((a, b) => a.slot.localeCompare(b.slot));
+    const cards = items.length ? items.map(a => {
+      const [cls, icon, txt] = STATUS[a.status] || STATUS.idle;
+      const showLive = a.live && (a.status === "decided" || a.status === "fallback");
+      const dec = showLive ? a.live.decision : a.last?.decision;
+      const why = showLive ? a.live.rationale : a.status === "idle" || !a.live ? a.last?.rationale : "";
+      const fb = (showLive && a.status === "fallback") || (!showLive && a.last?.fallback);
+      const when = a.status === "idle" && a.last ? `last decided in year ${fx(a.last.year, 2)}` : "";
+      const prev = showLive ? prevDecision(a.slot, status.round) : a.last ? prevDecision(a.slot, a.last.round) : null;
+      return `<button class="card agent ${role}${a.status === "thinking" ? " active" : ""}" data-slot="${esc(a.slot)}" aria-label="${esc(a.label)}: open its decision history">` +
+        `<div class="a-top"><span class="a-name">${esc(a.label || a.slot)}</span><span class="pill ${cls}"><span class="${a.status === "thinking" ? "pulse" : ""}" aria-hidden="true">${icon}</span>${esc(txt)}</span></div>` +
+        `<div class="a-detail">${esc(a.detail || "")}${when ? (a.detail ? " · " : "") + esc(when) : ""}</div>` +
+        (dec ? `<div class="chips">${chips(dec, prev)}</div>` : "") +
+        (why ? `<div class="why${fb ? " fb" : ""}">${esc(why)}</div>` : "") + `</button>`;
+    }).join("") : `<div class="empty">No decisions yet.</div>`;
+    return `<section><div class="grp-h"><i class="dot" style="background:var(--${role})"></i><h2 style="margin:0">${esc(title)}</h2>` +
+      `<span class="small muted">${esc(note)}</span></div><div class="grid">${cards}</div></section>`;
+  }).join("");
+  $("groups").querySelectorAll(".agent").forEach(b => b.onclick = () => openAgent(b.dataset.slot));
+  if (focused) $("groups").querySelector(`[data-slot="${CSS.escape(focused)}"]`)?.focus();
+}
+
+function renderFeed() {
+  const rows = feed.filter(e => filter === "all" || e.role === filter).slice(-80).reverse();
+  $("feed").innerHTML = rows.length ? rows.map(e => `<li><div class="f-h"><i class="dot" style="background:var(--${e.role})"></i>` +
+    `<b>${esc(e.label)}</b><span class="num">year ${fx(e.year, 2)}</span>${e.secs != null ? `<span class="num">· ${Math.round(e.secs)}s</span>` : ""}</div>` +
+    `<div class="f-why${e.fallback ? " err" : ""}">${esc(e.rationale)}</div><div class="chips">${chips(e.decision, prevDecision(e.slot, e.round))}</div></li>`).join("")
+    : `<li class="empty">Waiting for the first decisions…</li>`;
+}
+
+function renderHeader() {
+  const s = status;
+  if (!s) return;
+  const st = {starting: ["wait", "Starting"], waiting: ["busy", "Agents deciding"], simulating: ["ok", "Simulating"], done: ["ok", "Finished"]}[s.state] || ["wait", s.state];
+  $("state").className = "pill " + st[0];
+  $("state").innerHTML = (s.state === "waiting" ? '<span class="pulse" aria-hidden="true">●</span>' : "") + esc(st[1]);
+  $("label").textContent = [s.label, s.agent_model ? "agents: " + s.agent_model : ""].filter(Boolean).join(" · ");
+  const t = s.state === "waiting" && s.round_t != null ? s.round_t : s.t;
+  $("year").textContent = t == null ? "–" : "Year " + (t / 12).toFixed(2);
+  $("yearOf").textContent = s.months ? `of ${s.months / 12} (month ${Math.min(t, s.months)} of ${s.months})` : "";
+  const done = Math.max(0, s.rounds_done || 0);
+  $("roundTxt").textContent = s.n_rounds ? `${done} of ${s.n_rounds} decision rounds done` : "";
+  const thinking = (s.slots || []).filter(x => x.status === "thinking").length;
+  const decided = (s.slots || []).filter(x => x.status === "decided" || x.status === "fallback").length;
+  $("countTxt").textContent = `${s.decisions} decisions · ${s.fallbacks} fallbacks` +
+    (s.state === "waiting" ? ` · this round: ${decided}/${(s.slots || []).length} in, ${thinking} deciding` : "");
+  const mins = (s.updated - s.started) / 60;
+  const ago = Date.now() / 1000 - s.updated;
+  $("timeTxt").textContent = `${mins.toFixed(1)} min running` + (s.state !== "done" && ago > 20 ? ` · last update ${Math.round(ago)}s ago` : "");
+  const p = s.n_rounds ? (100 * done / s.n_rounds) : 0;
+  $("barFill").style.width = p + "%";
+  $("bar").setAttribute("aria-valuenow", Math.round(p));
+}
+
+function openAgent(slot) {
+  openSlot = slot;
+  const rows = feed.filter(e => e.slot === slot);
+  const cur = slotsView().find(a => a.slot === slot) || {};
+  $("dlgTitle").textContent = cur.label || slot;
+  $("dlgSub").textContent = `${ROLE[cur.role] || ""} · slot ${slot} · ${rows.length} decisions` + (cur.detail ? " · " + cur.detail : "");
+  const numKeys = rows.length ? Object.keys(rows[0].decision || {}).filter(k => typeof rows[0].decision[k] === "number" || typeof rows[0].decision[k] === "boolean") : [];
+  const months = status?.months || 120;
+  $("dlgMinis").innerHTML = numKeys.map(k => {
+    const pts = rows.map(e => ({t: e.t, [k]: typeof e.decision[k] === "boolean" ? +e.decision[k] : e.decision[k]}));
+    const last = rows[rows.length - 1].decision[k];
+    return `<div class="mini" data-k="${k}"><div class="small muted">${esc((FIELDS[k] || [k])[0])}</div><div class="num"><b>${esc((FIELDS[k] || [k, v => v])[1](last))}</b> now</div>${sparkSVG(pts, [], k, months, status?.ai_start)}</div>`;
+  }).join("");
+  numKeys.forEach(k => {
+    const el = $("dlgMinis").querySelector(`[data-k="${k}"]`);
+    const pts = rows.map(e => ({t: e.t, [k]: typeof e.decision[k] === "boolean" ? +e.decision[k] : e.decision[k]}));
+    attachTip(el, () => pts, () => [], k, (FIELDS[k] || [k, v => v])[1], months);
+  });
+  $("dlgTable").innerHTML = rows.length ? `<table><thead><tr><th>Year</th><th>Decision</th><th>Reason given</th></tr></thead><tbody>` +
+    rows.slice().reverse().map(e => `<tr><td class="num">${fx(e.year, 2)}</td><td><div class="chips">${chips(e.decision, prevDecision(e.slot, e.round))}</div></td>` +
+    `<td class="${e.fallback ? "err" : ""}">${esc(e.rationale)}</td></tr>`).join("") + `</tbody></table>` : `<p class="empty">No decisions yet.</p>`;
+  if (!$("dlg").open) $("dlg").showModal();
+}
+$("dlgClose").onclick = () => $("dlg").close();
+$("dlg").addEventListener("close", () => { openSlot = null; });
+$("feedFilter").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.r;
+  $("feedFilter").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderFeed();
+});
+
+async function poll() {
+  try {
+    status = await getJSON("status.json");
+    $("err").hidden = true;
+    if (!twin.length) { try { twin = await getJSON("twin.json"); } catch (e) { /* no twin for this run */ } }
+    if (status.t !== lastT) { series = await getJSON("series.json").catch(() => series); lastT = status.t; renderKpis(); }
+    if (status.decisions !== lastCount) { feed = await getJSON("decisions.json").catch(() => feed); lastCount = status.decisions; renderFeed(); if (openSlot) openAgent(openSlot); }
+    renderHeader();
+    const sig = JSON.stringify([status.state, status.round, lastCount, (status.slots || []).map(x => x.status)]);
+    if (sig !== lastSig) { lastSig = sig; renderGroups(); }
+  } catch (e) {
+    $("err").textContent = `Can't read ${BASE}status.json yet (${e.message}). Start the run, or check the run folder in the address (?run=…).`;
+    $("err").hidden = false;
+  }
+  setTimeout(poll, status?.state === "done" ? 10000 : 1500);
+}
+poll();
+</script>
+</body>
+</html>

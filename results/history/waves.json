@@ -1,0 +1,1151 @@
+{
+ "settings": {
+  "cost": 0.3,
+  "abroad": 4.0
+ },
+ "counted": 0.6,
+ "waves": {
+  "tune": 27,
+  "held": 28
+ },
+ "marks": {
+  "tune": {
+   "model before tuning": {
+    "dj": {
+     "mark": -12.1,
+     "range": [
+      -67.1,
+      22.2
+     ]
+    },
+    "du": {
+     "mark": -3.7,
+     "range": [
+      -11.1,
+      3.2
+     ]
+    },
+    "de": {
+     "mark": -3.6,
+     "range": [
+      -13.6,
+      5.6
+     ]
+    },
+    "by_kind": {
+     "farm": 41.7,
+     "factory": -101.3
+    }
+   },
+   "tuned model": {
+    "dj": {
+     "mark": 9.9,
+     "range": [
+      -22.1,
+      30.3
+     ]
+    },
+    "du": {
+     "mark": -0.2,
+     "range": [
+      -5.5,
+      5.1
+     ]
+    },
+    "de": {
+     "mark": -7.5,
+     "range": [
+      -16.4,
+      -0.1
+     ]
+    },
+    "by_kind": {
+     "farm": 37.8,
+     "factory": -36.4
+    }
+   },
+   "nothing happens": {
+    "dj": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "du": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "de": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "by_kind": {
+     "farm": 0.0,
+     "factory": 0.0
+    }
+   },
+   "every hour saved is a job lost": {
+    "dj": {
+     "mark": -71.0,
+     "range": [
+      -163.5,
+      -14.1
+     ]
+    },
+    "du": {
+     "mark": -180.8,
+     "range": [
+      -316.5,
+      -96.3
+     ]
+    },
+    "de": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "by_kind": {
+     "farm": 19.0,
+     "factory": -220.1
+    }
+   },
+   "usual effect": {
+    "dj": {
+     "mark": 24.7,
+     "range": [
+      -7.1,
+      45.7
+     ]
+    },
+    "du": {
+     "mark": 2.3,
+     "range": [
+      -6.4,
+      10.4
+     ]
+    },
+    "de": {
+     "mark": 11.0,
+     "range": [
+      -1.6,
+      23.3
+     ]
+    },
+    "by_kind": {
+     "farm": 37.7,
+     "factory": 3.1
+    }
+   },
+   "straight line": {
+    "dj": {
+     "mark": 28.9,
+     "range": [
+      1.4,
+      47.9
+     ]
+    },
+    "du": {
+     "mark": 2.9,
+     "range": [
+      -3.9,
+      9.7
+     ]
+    },
+    "de": {
+     "mark": 11.8,
+     "range": [
+      -3.0,
+      25.7
+     ]
+    },
+    "by_kind": {
+     "farm": 44.9,
+     "factory": 2.4
+    }
+   }
+  },
+  "held": {
+   "model before tuning": {
+    "dj": {
+     "mark": 18.8,
+     "range": [
+      -15.9,
+      43.7
+     ]
+    },
+    "du": {
+     "mark": 2.6,
+     "range": [
+      -1.8,
+      7.0
+     ]
+    },
+    "de": {
+     "mark": 1.0,
+     "range": [
+      -9.3,
+      9.5
+     ]
+    },
+    "by_kind": {
+     "farm": 33.6,
+     "factory": 3.1
+    }
+   },
+   "tuned model": {
+    "dj": {
+     "mark": 20.4,
+     "range": [
+      -2.1,
+      36.3
+     ]
+    },
+    "du": {
+     "mark": -1.0,
+     "range": [
+      -5.4,
+      3.2
+     ]
+    },
+    "de": {
+     "mark": -11.3,
+     "range": [
+      -20.6,
+      -3.1
+     ]
+    },
+    "by_kind": {
+     "farm": 30.1,
+     "factory": 10.1
+    }
+   },
+   "nothing happens": {
+    "dj": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "du": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "de": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "by_kind": {
+     "farm": 0.0,
+     "factory": 0.0
+    }
+   },
+   "every hour saved is a job lost": {
+    "dj": {
+     "mark": -38.6,
+     "range": [
+      -98.8,
+      3.9
+     ]
+    },
+    "du": {
+     "mark": -132.9,
+     "range": [
+      -193.9,
+      -87.5
+     ]
+    },
+    "de": {
+     "mark": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    "by_kind": {
+     "farm": 11.5,
+     "factory": -91.8
+    }
+   },
+   "usual effect": {
+    "dj": {
+     "mark": 16.5,
+     "range": [
+      -6.3,
+      34.4
+     ]
+    },
+    "du": {
+     "mark": -3.2,
+     "range": [
+      -8.1,
+      1.8
+     ]
+    },
+    "de": {
+     "mark": 1.1,
+     "range": [
+      -12.9,
+      13.9
+     ]
+    },
+    "by_kind": {
+     "farm": 37.4,
+     "factory": -5.6
+    }
+   },
+   "straight line": {
+    "dj": {
+     "mark": 13.1,
+     "range": [
+      -7.4,
+      28.9
+     ]
+    },
+    "du": {
+     "mark": -2.2,
+     "range": [
+      -6.0,
+      1.7
+     ]
+    },
+    "de": {
+     "mark": -4.1,
+     "range": [
+      -19.8,
+      10.3
+     ]
+    },
+    "by_kind": {
+     "farm": 32.2,
+     "factory": -7.1
+    }
+   }
+  }
+ },
+ "means": {
+  "tune": {
+   "farm": {
+    "real_dj": -20.53,
+    "real_du": 1.17,
+    "real_de": -2.23,
+    "model_dj": -18.44,
+    "model_du": -0.06,
+    "model_de": 0.05
+   },
+   "factory": {
+    "real_dj": 1.15,
+    "real_du": -0.38,
+    "real_de": -0.17,
+    "model_dj": -7.17,
+    "model_du": -0.04,
+    "model_de": -0.0
+   }
+  },
+  "held": {
+   "farm": {
+    "real_dj": -21.44,
+    "real_du": -2.17,
+    "real_de": -0.57,
+    "model_dj": -20.64,
+    "model_du": -0.24,
+    "model_de": 0.25
+   },
+   "factory": {
+    "real_dj": -7.82,
+    "real_du": -0.71,
+    "real_de": 0.46,
+    "model_dj": -10.52,
+    "model_du": 0.02,
+    "model_de": -0.3
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "farm-BRA-2003",
+   "kind": "farm",
+   "country": "BRA",
+   "year": 2003,
+   "half": "tune",
+   "lead": 38.62,
+   "dj_real": -23.83,
+   "du_real": -3.52,
+   "de_real": -0.2,
+   "dj_model": -18.77,
+   "du_model": -0.22,
+   "de_model": 0.55
+  },
+  {
+   "id": "farm-CHL-1994",
+   "kind": "farm",
+   "country": "CHL",
+   "year": 1994,
+   "half": "tune",
+   "lead": 37.23,
+   "dj_real": -0.22,
+   "du_real": 4.33,
+   "de_real": -1.57,
+   "dj_model": -17.59,
+   "du_model": 0.47,
+   "de_model": -0.6
+  },
+  {
+   "id": "farm-CZE-1996",
+   "kind": "farm",
+   "country": "CZE",
+   "year": 1996,
+   "half": "tune",
+   "lead": 36.14,
+   "dj_real": -28.73,
+   "du_real": 2.42,
+   "de_real": -3.95,
+   "dj_model": -18.77,
+   "du_model": -0.66,
+   "de_model": 1.29
+  },
+  {
+   "id": "farm-DOM-2000",
+   "kind": "farm",
+   "country": "DOM",
+   "year": 2000,
+   "half": "tune",
+   "lead": 27.98,
+   "dj_real": -3.19,
+   "du_real": -1.58,
+   "de_real": -1.83,
+   "dj_model": -16.54,
+   "du_model": -0.1,
+   "de_model": 0.26
+  },
+  {
+   "id": "farm-HRV-2006",
+   "kind": "farm",
+   "country": "HRV",
+   "year": 2006,
+   "half": "tune",
+   "lead": 36.28,
+   "dj_real": -42.23,
+   "du_real": 1.88,
+   "de_real": -2.73,
+   "dj_model": -16.85,
+   "du_model": -0.23,
+   "de_model": 0.17
+  },
+  {
+   "id": "farm-HUN-1996",
+   "kind": "farm",
+   "country": "HUN",
+   "year": 1996,
+   "half": "tune",
+   "lead": 41.23,
+   "dj_real": -29.9,
+   "du_real": -2.54,
+   "de_real": 2.24,
+   "dj_model": -22.54,
+   "du_model": 0.06,
+   "de_model": -0.41
+  },
+  {
+   "id": "farm-PAN-1994",
+   "kind": "farm",
+   "country": "PAN",
+   "year": 1994,
+   "half": "tune",
+   "lead": 30.5,
+   "dj_real": -3.67,
+   "du_real": -0.72,
+   "de_real": 4.58,
+   "dj_model": -16.27,
+   "du_model": 0.43,
+   "de_model": -0.85
+  },
+  {
+   "id": "farm-PRT-2002",
+   "kind": "farm",
+   "country": "PRT",
+   "year": 2002,
+   "half": "tune",
+   "lead": 30.89,
+   "dj_real": -4.88,
+   "du_real": 10.0,
+   "de_real": -7.29,
+   "dj_model": -15.68,
+   "du_model": -0.87,
+   "de_model": 1.74
+  },
+  {
+   "id": "farm-ROU-1999",
+   "kind": "farm",
+   "country": "ROU",
+   "year": 1999,
+   "half": "tune",
+   "lead": 31.41,
+   "dj_real": -29.61,
+   "du_real": -0.28,
+   "de_real": -2.22,
+   "dj_model": -14.56,
+   "du_model": -0.02,
+   "de_model": -0.0
+  },
+  {
+   "id": "farm-TUR-1994",
+   "kind": "farm",
+   "country": "TUR",
+   "year": 1994,
+   "half": "tune",
+   "lead": 39.31,
+   "dj_real": -18.66,
+   "du_real": 1.87,
+   "de_real": -6.12,
+   "dj_model": -23.31,
+   "du_model": 0.11,
+   "de_model": -0.22
+  },
+  {
+   "id": "farm-ZAF-2000",
+   "kind": "farm",
+   "country": "ZAF",
+   "year": 2000,
+   "half": "tune",
+   "lead": 47.18,
+   "dj_real": -40.86,
+   "du_real": 1.01,
+   "de_real": -5.47,
+   "dj_model": -21.99,
+   "du_model": 0.4,
+   "de_model": -1.37
+  },
+  {
+   "id": "factory-BLR-2006",
+   "kind": "factory",
+   "country": "BLR",
+   "year": 2006,
+   "half": "tune",
+   "lead": 29.22,
+   "dj_real": 1.78,
+   "du_real": -2.67,
+   "de_real": 3.93,
+   "dj_model": -6.54,
+   "du_model": -0.54,
+   "de_model": 0.69
+  },
+  {
+   "id": "factory-CZE-1997",
+   "kind": "factory",
+   "country": "CZE",
+   "year": 1997,
+   "half": "tune",
+   "lead": 23.85,
+   "dj_real": -0.61,
+   "du_real": 1.5,
+   "de_real": -4.36,
+   "dj_model": -2.75,
+   "du_model": 0.43,
+   "de_model": -0.43
+  },
+  {
+   "id": "factory-DEU-2002",
+   "kind": "factory",
+   "country": "DEU",
+   "year": 2002,
+   "half": "tune",
+   "lead": 20.55,
+   "dj_real": -4.05,
+   "du_real": -3.37,
+   "de_real": 2.91,
+   "dj_model": -2.38,
+   "du_model": -0.21,
+   "de_model": 0.49
+  },
+  {
+   "id": "factory-DOM-2004",
+   "kind": "factory",
+   "country": "DOM",
+   "year": 2004,
+   "half": "tune",
+   "lead": 21.18,
+   "dj_real": -15.22,
+   "du_real": -0.12,
+   "de_real": 2.4,
+   "dj_model": -6.49,
+   "du_model": -0.14,
+   "de_model": 0.21
+  },
+  {
+   "id": "factory-EST-2005",
+   "kind": "factory",
+   "country": "EST",
+   "year": 2005,
+   "half": "tune",
+   "lead": 21.42,
+   "dj_real": 0.35,
+   "du_real": -1.46,
+   "de_real": 2.76,
+   "dj_model": -5.19,
+   "du_model": 0.35,
+   "de_model": -0.73
+  },
+  {
+   "id": "factory-GRC-1995",
+   "kind": "factory",
+   "country": "GRC",
+   "year": 1995,
+   "half": "tune",
+   "lead": 27.32,
+   "dj_real": 5.55,
+   "du_real": 0.36,
+   "de_real": -0.16,
+   "dj_model": -9.15,
+   "du_model": 0.16,
+   "de_model": -0.55
+  },
+  {
+   "id": "factory-HUN-1996",
+   "kind": "factory",
+   "country": "HUN",
+   "year": 1996,
+   "half": "tune",
+   "lead": 31.67,
+   "dj_real": 5.53,
+   "du_real": -1.29,
+   "de_real": 0.57,
+   "dj_model": -12.09,
+   "du_model": -0.05,
+   "de_model": -0.17
+  },
+  {
+   "id": "factory-MKD-2007",
+   "kind": "factory",
+   "country": "MKD",
+   "year": 2007,
+   "half": "tune",
+   "lead": 27.27,
+   "dj_real": 6.28,
+   "du_real": -10.0,
+   "de_real": 5.25,
+   "dj_model": -6.34,
+   "du_model": -0.34,
+   "de_model": 0.3
+  },
+  {
+   "id": "factory-MUS-1997",
+   "kind": "factory",
+   "country": "MUS",
+   "year": 1997,
+   "half": "tune",
+   "lead": 27.24,
+   "dj_real": 2.24,
+   "du_real": -0.28,
+   "de_real": -1.9,
+   "dj_model": -9.84,
+   "du_model": -0.57,
+   "de_model": 1.11
+  },
+  {
+   "id": "factory-PAN-2002",
+   "kind": "factory",
+   "country": "PAN",
+   "year": 2002,
+   "half": "tune",
+   "lead": 21.07,
+   "dj_real": 19.83,
+   "du_real": -2.75,
+   "de_real": 1.58,
+   "dj_model": -6.63,
+   "du_model": 0.16,
+   "de_model": -0.18
+  },
+  {
+   "id": "factory-PRT-2003",
+   "kind": "factory",
+   "country": "PRT",
+   "year": 2003,
+   "half": "tune",
+   "lead": 20.89,
+   "dj_real": -22.21,
+   "du_real": 9.05,
+   "de_real": -7.85,
+   "dj_model": -6.38,
+   "du_model": 0.05,
+   "de_model": -0.28
+  },
+  {
+   "id": "factory-ROU-1996",
+   "kind": "factory",
+   "country": "ROU",
+   "year": 1996,
+   "half": "tune",
+   "lead": 25.04,
+   "dj_real": 5.93,
+   "du_real": 1.27,
+   "de_real": -1.9,
+   "dj_model": -9.3,
+   "du_model": -0.73,
+   "de_model": 1.65
+  },
+  {
+   "id": "factory-SVN-1996",
+   "kind": "factory",
+   "country": "SVN",
+   "year": 1996,
+   "half": "tune",
+   "lead": 36.5,
+   "dj_real": -8.04,
+   "du_real": -0.06,
+   "de_real": 0.22,
+   "dj_model": -11.76,
+   "du_model": 0.55,
+   "de_model": -0.96
+  },
+  {
+   "id": "factory-SWE-1992",
+   "kind": "factory",
+   "country": "SWE",
+   "year": 1992,
+   "half": "tune",
+   "lead": 40.64,
+   "dj_real": -8.72,
+   "du_real": -0.72,
+   "de_real": -1.16,
+   "dj_model": -11.77,
+   "du_model": -0.7,
+   "de_model": 0.8
+  },
+  {
+   "id": "factory-TUR-1997",
+   "kind": "factory",
+   "country": "TUR",
+   "year": 1997,
+   "half": "tune",
+   "lead": 20.02,
+   "dj_real": 25.46,
+   "du_real": 4.58,
+   "de_real": -9.59,
+   "dj_model": 0.88,
+   "du_model": 0.47,
+   "de_model": -0.87
+  },
+  {
+   "id": "factory-TUR-2007",
+   "kind": "factory",
+   "country": "TUR",
+   "year": 2007,
+   "half": "tune",
+   "lead": 20.94,
+   "dj_real": 4.37,
+   "du_real": -0.11,
+   "de_real": 4.63,
+   "dj_model": -9.02,
+   "du_model": 0.45,
+   "de_model": -1.08
+  },
+  {
+   "id": "farm-AUS-1998",
+   "kind": "farm",
+   "country": "AUS",
+   "year": 1998,
+   "half": "held",
+   "lead": 27.13,
+   "dj_real": -25.44,
+   "du_real": -2.4,
+   "de_real": 2.91,
+   "dj_model": -10.4,
+   "du_model": -0.55,
+   "de_model": 0.68
+  },
+  {
+   "id": "farm-CHN-2007",
+   "kind": "farm",
+   "country": "CHN",
+   "year": 2007,
+   "half": "held",
+   "lead": 25.42,
+   "dj_real": -24.39,
+   "du_real": 0.15,
+   "de_real": -4.8,
+   "dj_model": -13.07,
+   "du_model": 0.01,
+   "de_model": -0.04
+  },
+  {
+   "id": "farm-ESP-1995",
+   "kind": "farm",
+   "country": "ESP",
+   "year": 1995,
+   "half": "held",
+   "lead": 40.34,
+   "dj_real": -31.64,
+   "du_real": -10.0,
+   "de_real": 10.0,
+   "dj_model": -22.95,
+   "du_model": 0.39,
+   "de_model": -0.59
+  },
+  {
+   "id": "farm-IRL-2006",
+   "kind": "farm",
+   "country": "IRL",
+   "year": 2006,
+   "half": "held",
+   "lead": 41.77,
+   "dj_real": 11.56,
+   "du_real": 3.48,
+   "de_real": -7.19,
+   "dj_model": -18.17,
+   "du_model": -0.41,
+   "de_model": 0.91
+  },
+  {
+   "id": "farm-JAM-2004",
+   "kind": "farm",
+   "country": "JAM",
+   "year": 2004,
+   "half": "held",
+   "lead": 32.83,
+   "dj_real": 8.52,
+   "du_real": 3.63,
+   "de_real": -4.64,
+   "dj_model": -11.49,
+   "du_model": -0.39,
+   "de_model": 0.34
+  },
+  {
+   "id": "farm-KOR-1999",
+   "kind": "farm",
+   "country": "KOR",
+   "year": 1999,
+   "half": "held",
+   "lead": 30.69,
+   "dj_real": -29.87,
+   "du_real": -3.11,
+   "de_real": 0.93,
+   "dj_model": -12.35,
+   "du_model": 0.43,
+   "de_model": -0.84
+  },
+  {
+   "id": "farm-LTU-1998",
+   "kind": "farm",
+   "country": "LTU",
+   "year": 1998,
+   "half": "held",
+   "lead": 34.85,
+   "dj_real": -59.42,
+   "du_real": -5.28,
+   "de_real": -2.61,
+   "dj_model": -19.1,
+   "du_model": -0.51,
+   "de_model": 0.75
+  },
+  {
+   "id": "farm-POL-1999",
+   "kind": "farm",
+   "country": "POL",
+   "year": 1999,
+   "half": "held",
+   "lead": 30.06,
+   "dj_real": -14.32,
+   "du_real": -4.66,
+   "de_real": 0.88,
+   "dj_model": -19.33,
+   "du_model": -0.03,
+   "de_model": -0.65
+  },
+  {
+   "id": "farm-SRB-2006",
+   "kind": "farm",
+   "country": "SRB",
+   "year": 2006,
+   "half": "held",
+   "lead": 28.77,
+   "dj_real": -9.41,
+   "du_real": -4.78,
+   "de_real": 0.76,
+   "dj_model": -21.57,
+   "du_model": -0.74,
+   "de_model": 1.18
+  },
+  {
+   "id": "farm-SVK-1996",
+   "kind": "farm",
+   "country": "SVK",
+   "year": 1996,
+   "half": "held",
+   "lead": 98.75,
+   "dj_real": -39.96,
+   "du_real": 1.32,
+   "de_real": -1.92,
+   "dj_model": -58.0,
+   "du_model": -0.66,
+   "de_model": 0.73
+  },
+  {
+   "id": "factory-ARG-1992",
+   "kind": "factory",
+   "country": "ARG",
+   "year": 1992,
+   "half": "held",
+   "lead": 32.84,
+   "dj_real": -23.06,
+   "du_real": 10.0,
+   "de_real": -5.64,
+   "dj_model": -9.1,
+   "du_model": 0.11,
+   "de_model": -0.53
+  },
+  {
+   "id": "factory-AUT-1992",
+   "kind": "factory",
+   "country": "AUT",
+   "year": 1992,
+   "half": "held",
+   "lead": 20.08,
+   "dj_real": -8.22,
+   "du_real": 1.09,
+   "de_real": 1.48,
+   "dj_model": -4.23,
+   "du_model": -0.68,
+   "de_model": 1.33
+  },
+  {
+   "id": "factory-BGR-1996",
+   "kind": "factory",
+   "country": "BGR",
+   "year": 1996,
+   "half": "held",
+   "lead": 56.69,
+   "dj_real": 1.3,
+   "du_real": -2.72,
+   "de_real": 1.92,
+   "dj_model": -23.93,
+   "du_model": 0.28,
+   "de_model": -1.03
+  },
+  {
+   "id": "factory-BWA-1995",
+   "kind": "factory",
+   "country": "BWA",
+   "year": 1995,
+   "half": "held",
+   "lead": 26.34,
+   "dj_real": -24.48,
+   "du_real": -1.0,
+   "de_real": -2.19,
+   "dj_model": -10.54,
+   "du_model": -0.11,
+   "de_model": -0.17
+  },
+  {
+   "id": "factory-CRI-1992",
+   "kind": "factory",
+   "country": "CRI",
+   "year": 1992,
+   "half": "held",
+   "lead": 28.59,
+   "dj_real": -14.25,
+   "du_real": 2.25,
+   "de_real": 2.75,
+   "dj_model": -6.33,
+   "du_model": -0.12,
+   "de_model": -0.04
+  },
+  {
+   "id": "factory-FIN-1994",
+   "kind": "factory",
+   "country": "FIN",
+   "year": 1994,
+   "half": "held",
+   "lead": 20.97,
+   "dj_real": 6.85,
+   "du_real": -5.86,
+   "de_real": 5.29,
+   "dj_model": -4.92,
+   "du_model": -0.81,
+   "de_model": 1.35
+  },
+  {
+   "id": "factory-GBR-1992",
+   "kind": "factory",
+   "country": "GBR",
+   "year": 1992,
+   "half": "held",
+   "lead": 20.77,
+   "dj_real": -16.19,
+   "du_real": -4.41,
+   "de_real": 2.9,
+   "dj_model": -6.35,
+   "du_model": 0.5,
+   "de_model": -1.06
+  },
+  {
+   "id": "factory-IRL-1995",
+   "kind": "factory",
+   "country": "IRL",
+   "year": 1995,
+   "half": "held",
+   "lead": 29.47,
+   "dj_real": 9.98,
+   "du_real": -7.77,
+   "de_real": 6.55,
+   "dj_model": -13.36,
+   "du_model": 0.65,
+   "de_model": -1.49
+  },
+  {
+   "id": "factory-IRL-2005",
+   "kind": "factory",
+   "country": "IRL",
+   "year": 2005,
+   "half": "held",
+   "lead": 60.19,
+   "dj_real": -32.5,
+   "du_real": 5.41,
+   "de_real": -7.12,
+   "dj_model": -17.85,
+   "du_model": -0.13,
+   "de_model": -0.07
+  },
+  {
+   "id": "factory-JOR-2005",
+   "kind": "factory",
+   "country": "JOR",
+   "year": 2005,
+   "half": "held",
+   "lead": 20.49,
+   "dj_real": -8.06,
+   "du_real": -1.33,
+   "de_real": -0.12,
+   "dj_model": -6.21,
+   "du_model": -0.53,
+   "de_model": 0.43
+  },
+  {
+   "id": "factory-KOR-1992",
+   "kind": "factory",
+   "country": "KOR",
+   "year": 1992,
+   "half": "held",
+   "lead": 46.11,
+   "dj_real": -18.94,
+   "du_real": 1.06,
+   "de_real": 0.79,
+   "dj_model": -15.23,
+   "du_model": 1.02,
+   "de_model": -2.08
+  },
+  {
+   "id": "factory-KOR-2002",
+   "kind": "factory",
+   "country": "KOR",
+   "year": 2002,
+   "half": "held",
+   "lead": 28.7,
+   "dj_real": -0.39,
+   "du_real": -0.65,
+   "de_real": -0.99,
+   "dj_model": -4.55,
+   "du_model": 0.34,
+   "de_model": -0.48
+  },
+  {
+   "id": "factory-LTU-1996",
+   "kind": "factory",
+   "country": "LTU",
+   "year": 1996,
+   "half": "held",
+   "lead": 30.55,
+   "dj_real": 12.97,
+   "du_real": -8.83,
+   "de_real": -2.32,
+   "dj_model": -9.56,
+   "du_model": -0.52,
+   "de_model": 0.41
+  },
+  {
+   "id": "factory-LTU-2006",
+   "kind": "factory",
+   "country": "LTU",
+   "year": 2006,
+   "half": "held",
+   "lead": 23.94,
+   "dj_real": -6.71,
+   "du_real": 1.52,
+   "de_real": 2.45,
+   "dj_model": -9.28,
+   "du_model": 0.68,
+   "de_model": -1.56
+  },
+  {
+   "id": "factory-POL-2000",
+   "kind": "factory",
+   "country": "POL",
+   "year": 2000,
+   "half": "held",
+   "lead": 27.31,
+   "dj_real": 10.72,
+   "du_real": -5.15,
+   "de_real": 2.04,
+   "dj_model": -9.85,
+   "du_model": 0.33,
+   "de_model": -0.72
+  },
+  {
+   "id": "factory-SGP-1992",
+   "kind": "factory",
+   "country": "SGP",
+   "year": 1992,
+   "half": "held",
+   "lead": 38.28,
+   "dj_real": -24.72,
+   "du_real": 2.63,
+   "de_real": 1.56,
+   "dj_model": -14.24,
+   "du_model": -0.09,
+   "de_model": 0.18
+  },
+  {
+   "id": "factory-SGP-2002",
+   "kind": "factory",
+   "country": "SGP",
+   "year": 2002,
+   "half": "held",
+   "lead": 33.36,
+   "dj_real": -12.41,
+   "du_real": -1.54,
+   "de_real": 2.54,
+   "dj_model": -9.53,
+   "du_model": 0.35,
+   "de_model": -0.74
+  },
+  {
+   "id": "factory-SVK-1996",
+   "kind": "factory",
+   "country": "SVK",
+   "year": 1996,
+   "half": "held",
+   "lead": 54.72,
+   "dj_real": 7.39,
+   "du_real": 2.57,
+   "de_real": -3.58,
+   "dj_model": -14.31,
+   "du_model": -0.9,
+   "de_model": 0.88
+  }
+ ]
+}

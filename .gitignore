@@ -7,3 +7,10 @@ results/llm_run/
 .env
 # per-run checkpoints written by scripts/run_sweep.py (large, regenerable)
 results/sweep/*/runs/
+# subagent hand-off files and live status (thousands of small files, regenerable)
+results/*/queue/
+results/*/live/
+# per-batch files written by scripts/run_shock_sweep.py (regenerable)
+results/shocks/parts/
+# per-batch files written by scripts/project.py (regenerable)
+results/projections/**/parts/

@@ -1,0 +1,12 @@
+running the all-algorithmic twin (same settings, no LLM agents)
+running 10 years, 10000 households; waiting for subagents at each of 47 rounds (queue: results/subagent_run\queue)
+  t=  60 u=0.065 gdp=15271 ai_share=0.00 labor_share=0.73
+  t= 120 u=0.111 gdp=24623 ai_share=0.18 labor_share=0.68
+
+LLM-run firms vs algorithmic firms in the same sectors (end of run):
+                   firms  profit_margin  markup  ai_share  cash_months
+LLM firms            4.0          0.195   0.353     0.144        3.347
+algorithmic peers   52.0          0.150   0.346     0.086        1.683
+
+subagent decisions: 647, fallbacks: 32
+wrote results/subagent_run/

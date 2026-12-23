@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Econ_sim: set up an economy</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3; --panel: #ffffff; --line: #e3e1db; --fg: #191919; --muted: #666666; --grid: #ecebe6; --axis: #b9b6ae;
+  --soft: #efeee9; --shade: #efeee9; --focus: #257de0; --bad: #d03b3c;
+  --c0: #257de0; --c1: #f47230; --c2: #00b894; --c3: #f2a600; --c4: #ee7fac; --c5: #008a17; --c6: #6a4ce2; --c7: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111110; --panel: #191919; --line: #34332f; --fg: #efefef; --muted: #a3a19a; --grid: #2a2926; --axis: #57554f;
+    --soft: #262522; --shade: #262522; --focus: #338ced; --bad: #eb6263;
+    --c0: #338ced; --c1: #e76624; --c2: #00a888; --c3: #d28e05; --c4: #e24d8b; --c5: #0aac23; --c6: #9887ef; --c7: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1500px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1001px) {
+  main { height: 100vh; padding-block: 0; }
+  main > section { height: 100vh; overflow-y: auto; padding-block: 20px; align-content: start; scrollbar-width: thin; }
+  main > .settings { padding-right: 6px; padding-bottom: 0; }
+  main > .settings .runbar { border-radius: 10px 10px 0 0; border-bottom: 0; }
+}
+@media (max-width: 480px) { main { padding: 12px; } }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); } .small { font-size: 12px; } .num { font-variant-numeric: tabular-nums; } .err { color: var(--bad); }
+button, select, input[type=text] { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-height: 34px; }
+button { cursor: pointer; } button:hover { background: var(--soft); }
+button:disabled { opacity: .5; cursor: default; }
+button.main { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+button.main:hover { opacity: .88; }
+button.link { border: 0; background: none; padding: 0 2px; min-height: 0; text-decoration: underline; color: var(--muted); font-size: 12px; }
+button.link:hover { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.settings { display: grid; gap: 10px; }
+.intro { padding: 0 2px 4px; }
+details.sec > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); flex: none; margin-top: -4px; }
+details.sec[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.sec-sum { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+.sec-b { padding: 0 14px 14px; display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field > label, .lab { font-weight: 500; }
+.f-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.f-top output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.f-top .changed { font-weight: 600; }
+input[type=range] { width: 100%; margin: 2px 0; accent-color: var(--fg); height: 20px; }
+select { width: 100%; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { flex: 1; border: 0; border-radius: 0; padding: 5px 4px; min-height: 32px; font-size: 13px; white-space: nowrap; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed=true] { background: var(--fg); color: var(--bg); }
+details.more > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+details.more > div { display: grid; gap: 14px; margin-top: 12px; }
+.shock { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 8px; }
+.shock-h { display: flex; gap: 6px; } .shock-h select { flex: 1; min-width: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.three label { font-size: 12px; color: var(--muted); }
+.three output { font-size: 13px; font-variant-numeric: tabular-nums; }
+.runbar { position: sticky; bottom: 0; padding: 12px 14px; display: grid; gap: 10px; box-shadow: 0 -6px 16px rgba(0,0,0,.06); z-index: 3; }
+.runbar .go { display: flex; gap: 8px; } .runbar .go .main { flex: 1; }
+.checks { display: grid; gap: 4px; max-height: 230px; overflow: auto; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; }
+.results { display: grid; gap: 14px; min-width: 0; }
+.card { padding: 14px; min-width: 0; }
+.run { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.run:first-child { border-top: 0; }
+.run .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.run .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.sw { width: 18px; height: 0; border-top: 3px solid; border-radius: 2px; display: inline-block; flex: none; }
+.bar { grid-column: 2 / -1; height: 4px; background: var(--soft); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--fg); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.tools select { width: auto; max-width: 320px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.chart { position: relative; padding: 12px 14px 8px; min-width: 0; }
+.chart h3 { font-size: 14px; font-weight: 600; margin: 0; }
+.chart svg { display: block; width: 100%; height: 190px; margin-top: 6px; touch-action: pan-y; }
+.chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; top: 44px; z-index: 5; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14); max-width: 280px; }
+.tip div { display: flex; gap: 6px; align-items: center; } .tip b { font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 10px; }
+.tip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 6px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; border-top: 0; vertical-align: bottom; min-width: 74px; }
+th:first-child, td:first-child { text-align: left; min-width: 130px; max-width: 300px; }
+td small { display: block; color: var(--muted); }
+.starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-top: 12px; }
+.starters button { text-align: left; padding: 12px; display: grid; gap: 2px; align-content: start; }
+.starters b { font-weight: 600; }
+.tl { position: relative; border-bottom: 1px solid var(--axis); padding: 4px 0; min-height: 18px; }
+.lane { position: relative; height: 18px; font-size: 11px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.lane i { position: absolute; top: 5px; height: 8px; background: var(--fg); border-radius: 4px; min-width: 4px; }
+.lane span { position: absolute; }
+.tl u { position: absolute; bottom: 0; top: 0; border-left: 1px dashed var(--axis); }
+.tl-x { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section class="settings" aria-label="Settings">
+    <div class="intro">
+      <h1>Set up an economy</h1>
+      <p class="muted">Choose how it starts, what happens to it and how the government responds, then run it and compare.</p>
+    </div>
+    <div id="form" class="settings"></div>
+    <div class="panel runbar">
+      <details class="more" id="cmp">
+        <summary id="cmpSum">Compare with other versions</summary>
+        <div class="checks" id="checks"></div>
+      </details>
+      <input type="text" id="name" placeholder="Name this run (optional)" aria-label="Name this run" maxlength="80">
+      <div class="go">
+        <button class="main" id="go">Run</button>
+        <button id="save">Save settings</button>
+        <button id="load">Open</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="err small" id="err" role="alert" hidden></p>
+    </div>
+  </section>
+  <section class="results" id="results" aria-label="Results"></section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k in e && typeof v !== "string") e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kids.flat().filter(x => x != null && x !== false));
+  return e;
+}
+const SVG = "http://www.w3.org/2000/svg";
+function s(tag, props, ...kids) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(props || {})) e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+}
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("econsim.scenario")); } catch { return null; } },
+  set(v) { try { localStorage.setItem("econsim.scenario", JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+let O, sc, runs = [], view = { group: "overview", smooth: 3, ref: null }, open = new Set(["start", "ai", "policy", "shocks", "size"]), openMore = new Set();
+const AI_NAMES = [["None", null], ["Slow", 1], ["Moderate", 2], ["Fast", 3], ["AGI", 4]];
+
+// ---------- values ----------
+const dec = step => Math.max(0, Math.min(4, (String(step).split(".")[1] || "").length));
+function show(v, f) {
+  if (f.unit === "pct" || f.unit === "pp") return (v * 100).toFixed(Math.max(0, dec(f.step) - 2)) + "%";
+  return v.toFixed(dec(f.step)) + (f.unit === "x" ? "×" : "");
+}
+const sections = { start: "start", policy: "policy", ai: "ai" };
+function bag(sec) { return sec in sections ? sc[sec].values : sc[sec]; }
+function baseValue(f) {
+  if (f.section === "start") return O.start[sc.start.preset].values[f.field];
+  if (f.section === "policy") return O.policy[sc.policy.preset].values[f.field];
+  if (f.section === "ai") return O.ai[Math.round((sc.ai.level ?? 2) * 10)][f.field];
+  if (f.section === "limits") return O.limits_base[f.field];
+  return O[f.section][f.field];
+}
+const aiName = l => l == null ? "No AI" : (AI_NAMES.find(a => a[1] === l)?.[0].replace(/^(Slow|Moderate|Fast)$/, "$1 AI") ?? `AI level ${l}`);
+function changed(x, sec) { return Object.keys(sec in sections ? x[sec].values : x[sec]).length; }
+function traits(x) {
+  const p = O.policy[x.policy.preset].label + (changed(x, "policy") ? " (edited)" : "");
+  const st = x.start.preset !== "advanced" || changed(x, "start") ? O.start[x.start.preset].label + (changed(x, "start") ? " (edited)" : "") : null;
+  const sh = x.shocks.length ? x.shocks.map(k => O.shocks[k.kind].label).join(" + ") : x.random_shocks ? "random shocks" : "no shocks";
+  const other = changed(x, "ai") + changed(x, "sim") + changed(x, "macro") + changed(x, "behaviour") + (x.shortages ? changed(x, "limits") : 0) + (x.jobs !== 1 ? 1 : 0);
+  const size = `${x.years} years, ${x.households.toLocaleString("en")} households, luck ${x.seed}`;
+  return [p, sh, aiName(x.ai.level), st || O.start.advanced.label, x.shortages ? "lasting shortages" : "no lasting shortages", other ? `${other} other settings changed` : "normal behavior", size];
+}
+const autoName = x => traits(x).slice(0, x.shortages ? 5 : 4).join(", ");
+// Runs are named by what sets them apart from the others on the page.
+let names = new Map(), common = "";
+function nameRuns() {
+  const t = runs.map(r => traits(r.scenario)), n = t[0]?.length || 0;
+  const same = [...Array(n).keys()].filter(i => t.every(x => x[i] === t[0][i]));
+  common = runs.length > 1 ? same.filter(i => i < 4 || (i === 4 && runs[0].scenario.shortages)).map(i => t[0][i]).join(", ") : "";
+  names = new Map(); const seen = {};
+  runs.forEach((r, k) => {
+    const own = r.scenario.name, alone = runs.filter(x => x.scenario.name === own).length === 1;
+    const diff = runs.length === 1 ? t[k].slice(0, 3).join(", ") : t[k].filter((_, i) => !same.includes(i)).join(", ");
+    let name = own ? (alone || !diff ? own : `${own}: ${diff}`) : diff || t[k][0];
+    seen[name] = (seen[name] || 0) + 1; if (seen[name] > 1) name += ` (${seen[name]})`;
+    names.set(r.id, name);
+  });
+}
+const label = r => names.get(r.id);
+
+// ---------- settings form ----------
+let uid = 0;
+function slider({ label, value, min, max, step, fmt, help, onset, onend, base, small }) {
+  const id = "f" + (++uid);
+  const out = h("output", { for: id }, fmt(value));
+  const reset = h("button", { class: "link", type: "button", hidden: true, onclick: () => { range.value = base; range.dispatchEvent(new Event("input")); } }, "reset");
+  const mark = v => { const c = base !== undefined && Math.abs(v - base) > 1e-9; out.classList.toggle("changed", c); reset.hidden = !c; };
+  const range = h("input", { type: "range", id, min: String(min), max: String(max), step: String(step), onchange: onend, oninput: e => {
+    let v = Number(e.target.value);
+    if (base !== undefined && Math.abs(v - base) < step / 2) v = base;
+    out.textContent = fmt(v); mark(v); onset(v, base !== undefined && v === base);
+  } });
+  range.value = value; mark(value);
+  if (small) return h("div", { class: "field" }, h("label", { for: id }, label), out, range);
+  return h("div", { class: "field" }, h("div", { class: "f-top" }, h("label", { for: id, class: "lab" }, label), h("span", {}, reset, " ", out)), range, help ? h("p", { class: "muted small" }, help) : null);
+}
+function fieldRow(f) {
+  const b = bag(f.section), base = baseValue(f);
+  return slider({ label: f.label, value: f.field in b ? b[f.field] : base, min: f.min, max: f.max, step: f.step, fmt: v => show(v, f), help: f.help, base,
+    onset: (v, same) => { if (same) delete bag(f.section)[f.field]; else bag(f.section)[f.field] = v; touched(f.section); } });
+}
+function fieldRows(sec) {
+  const fs = O.fields.filter(f => f.section === sec);
+  const rest = fs.filter(f => !f.main);
+  return [...fs.filter(f => f.main).map(fieldRow), rest.length ? more(sec, `${rest.length} more settings`, rest.map(fieldRow)) : null];
+}
+function more(key, title, kids) {
+  return h("details", { class: "more", open: openMore.has(key), ontoggle: e => openMore[e.target.open ? "add" : "delete"](key) }, h("summary", {}, title), h("div", {}, kids));
+}
+const summaries = {};
+function section(key, title, sum, kids) {
+  summaries[key] = [h("span", { class: "sec-sum" }, sum()), sum];
+  return h("details", { class: "panel sec", open: open.has(key), ontoggle: e => { if (e.target.parentNode) open[e.target.open ? "add" : "delete"](key); } },
+    h("summary", {}, h("h2", {}, title), summaries[key][0]), h("div", { class: "sec-b" }, kids));
+}
+function choose(label, value, entries, onset, help) {
+  const id = "f" + (++uid);
+  return h("div", { class: "field" }, h("label", { for: id, class: "lab" }, label),
+    h("select", { id, onchange: e => onset(e.target.value) }, entries.map(([v, t]) => h("option", { value: v, selected: v === value }, t))), help ? h("p", { class: "muted small" }, help) : null);
+}
+const nChanged = secs => { const n = secs.reduce((a, k) => a + changed(sc, k), 0); return n ? `${n} changed` : ""; };
+function touched() {
+  for (const [el, sum] of Object.values(summaries)) el.textContent = sum();
+  store.set(sc); drawTimeline(); drawChecks();
+}
+function redraw() { drawForm(); touched(); }
+
+function drawForm() {
+  const st = O.start[sc.start.preset], po = O.policy[sc.policy.preset];
+  const std = ["welfare_state", "laissez_faire", "ubi_income_tax", "ubi_compute_tax", "ubi_floor", "sovereign_fund", "job_guarantee", "retraining", "work_sharing"];
+  const id = "f" + (++uid);
+  const polSel = h("select", { id, onchange: e => { sc.policy = { preset: e.target.value, values: {}, start_year: sc.policy.start_year }; redraw(); } },
+    h("optgroup", { label: "Standing policies" }, std.map(k => h("option", { value: k, selected: k === sc.policy.preset }, O.policy[k].label))),
+    h("optgroup", { label: "Welfare state plus a crisis tool" }, Object.keys(O.policy).filter(k => !std.includes(k)).map(k => h("option", { value: k, selected: k === sc.policy.preset }, O.policy[k].label))));
+  const when = sc.policy.start_year;
+  $("form").replaceChildren(
+    section("start", "Starting economy", () => O.start[sc.start.preset].label + (changed(sc, "start") ? " (edited)" : ""), [
+      choose("Type of economy", sc.start.preset, Object.entries(O.start).map(([k, v]) => [k, v.label]), v => { sc.start = { preset: v, values: {} }; redraw(); }, st.what),
+      ...fieldRows("start")]),
+    section("ai", "AI and new kinds of work", () => aiName(sc.ai.level), [
+      h("div", { class: "field" }, h("span", { class: "lab", id: "ail" }, "How capable AI gets"),
+        h("div", { class: "seg", role: "group", "aria-labelledby": "ail" }, AI_NAMES.map(([t, l]) => h("button", { type: "button", "aria-pressed": String(sc.ai.level === l), onclick: () => { sc.ai = { level: l, values: {} }; redraw(); } }, t)))),
+      sc.ai.level == null ? null : slider({ label: "Fine-tune capability", value: sc.ai.level, min: 0, max: 4, step: 0.1, fmt: v => v.toFixed(1), help: "0 stays at today's ability, 1 slow, 2 moderate, 3 fast, 4 better than people at everything.",
+        onset: v => { sc.ai.level = Math.round(v * 10) / 10; touched(); }, onend: redraw }),
+      ...(sc.ai.level == null ? [] : fieldRows("ai")),
+      slider({ label: "New kinds of work", value: sc.jobs, min: 0, max: 5, step: 0.25, fmt: v => v.toFixed(2) + "×", base: 1, help: "How often new occupations and products appear, relative to normal.", onset: v => { sc.jobs = v; touched(); } }),
+      ...fieldRows("sim")]),
+    section("policy", "Government", () => O.policy[sc.policy.preset].label + (changed(sc, "policy") ? " (edited)" : ""), [
+      h("div", { class: "field" }, h("label", { for: id, class: "lab" }, "Policy"), polSel, h("p", { class: "muted small" }, po.what)),
+      h("div", { class: "field" }, h("span", { class: "lab", id: "whl" }, "Policy starts"),
+        h("div", { class: "seg", role: "group", "aria-labelledby": "whl" }, [["At the start", 0], ["When AI arrives", null], ["Later", 5]].map(([t, v]) => {
+          const on = v === null ? when === null : v === 0 ? when === 0 : when !== null && when > 0;
+          return h("button", { type: "button", "aria-pressed": String(on), onclick: () => { sc.policy.start_year = v; redraw(); } }, t);
+        }))),
+      when ? slider({ label: "Policy starts in year", value: when, min: 0.5, max: 30, step: 0.5, fmt: v => v.toFixed(1), help: "Until then the plain welfare state applies.", onset: v => { sc.policy.start_year = v; touched(); } }) : null,
+      ...fieldRows("policy")]),
+    section("shocks", "Shocks", () => sc.shocks.length ? `${sc.shocks.length} planned` : sc.random_shocks ? "random" : "none", [
+      h("div", { id: "timeline" }), ...sc.shocks.map(shockCard),
+      h("select", { "aria-label": "Add a shock", onchange: e => { const last = sc.shocks.at(-1); sc.shocks.push({ kind: e.target.value, start_year: Math.min(sc.years - 1, last ? last.start_year + 2 : 5), size: 1, length: 1 }); redraw(); }, disabled: sc.shocks.length >= O.limits.shocks },
+        h("option", { value: "" }, "Add a shock…"), Object.entries(O.shocks).map(([k, v]) => h("option", { value: k }, v.label))),
+      slider({ label: "Random shocks", value: sc.random_shocks, min: 0, max: 5, step: 0.25, base: 0, fmt: v => v ? v.toFixed(2) + "×" : "off", help: "1× is roughly how often such shocks have happened; which ones hit depends on the luck number.", onset: v => { sc.random_shocks = v; touched(); } })]),
+    section("limits", "Lasting shortages", () => sc.shortages ? "on" + (changed(sc, "limits") ? " (edited)" : "") : "off", [
+      h("div", { class: "field" }, h("span", { class: "lab", id: "shl" }, "Power, raw materials, land and building time"),
+        h("div", { class: "seg", role: "group", "aria-labelledby": "shl" }, [["Always enough", false], ["Can run short", true]].map(([t, v]) => h("button", { type: "button", "aria-pressed": String(sc.shortages === v), onclick: () => { sc.shortages = v; redraw(); } }, t))),
+        h("p", { class: "muted small" }, "When use grows faster than supply can, prices rise, building orders wait and, at worst, output is lost.")),
+      ...(sc.shortages ? fieldRows("limits") : [])]),
+    section("macro", "Banks, trade and central bank", () => nChanged(["macro"]), fieldRows("macro")),
+    section("behaviour", "How people and firms decide", () => nChanged(["behaviour"]), fieldRows("behaviour")),
+    section("size", "Length and detail", () => `${sc.years} years`, [
+      slider({ label: "Years", value: sc.years, min: 2, max: 40, step: 1, fmt: v => v.toFixed(0), onset: v => { sc.years = v; touched(); } }),
+      slider({ label: "Repetitions with different luck", value: sc.seeds, min: 1, max: 6, step: 1, fmt: v => v.toFixed(0), help: "Results are averaged. More repetitions make small differences between policies easier to trust.", onset: v => { sc.seeds = v; touched(); } }),
+      slider({ label: "Households", value: sc.households, min: 1000, max: 20000, step: 1000, fmt: v => v.toLocaleString("en"), help: "More households give smoother lines but take longer.", onset: v => { sc.households = v; touched(); } }),
+      slider({ label: "Luck number", value: sc.seed, min: 0, max: 99, step: 1, fmt: v => v.toFixed(0), help: "Runs with the same number share the same people, firms and random events.", onset: v => { sc.seed = v; touched(); } })]));
+}
+function shockCard(k, i) {
+  const info = O.shocks[k.kind], total = info.profile.reduce((a, b) => a + b);
+  return h("div", { class: "shock" },
+    h("div", { class: "shock-h" },
+      h("select", { "aria-label": "Kind of shock", onchange: e => { k.kind = e.target.value; redraw(); } }, Object.entries(O.shocks).map(([v, x]) => h("option", { value: v, selected: v === k.kind }, x.label))),
+      h("button", { type: "button", onclick: () => { sc.shocks.splice(i, 1); redraw(); } }, "Remove")),
+    h("p", { class: "muted small" }, info.what),
+    h("div", { class: "three" },
+      slider({ small: true, label: "Starts in year", value: k.start_year, min: 0, max: 39, step: 0.5, fmt: v => v.toFixed(1), onset: v => { k.start_year = v; touched(); } }),
+      slider({ small: true, label: "Strength", value: k.size, min: 0.25, max: 3, step: 0.25, fmt: v => v.toFixed(2) + "×", onset: v => { k.size = v; touched(); } }),
+      slider({ small: true, label: "Lasts", value: k.length, min: 0.25, max: 4, step: 0.25, fmt: v => { const m = Math.round(total * v); return m < 24 ? m + " months" : (m / 12).toFixed(1) + " years"; }, onset: v => { k.length = v; touched(); } })),
+    h("p", { class: "muted small" }, info.basis));
+}
+function drawTimeline() {
+  const el = $("timeline"); if (!el) return;
+  const pos = y => Math.min(100, 100 * y / sc.years) + "%";
+  const ai = baseValue(O.fields.find(f => f.section === "ai" && f.field === "start_year"));
+  const aiYear = sc.ai.level == null ? null : sc.ai.values.start_year ?? ai;
+  el.replaceChildren(h("div", { class: "tl", role: "img", "aria-label": "Timeline of planned shocks" },
+      aiYear != null && aiYear < sc.years ? h("u", { style: `left:${pos(aiYear)}` }) : null,
+      sc.shocks.filter(k => k.start_year < sc.years).map(k => {
+        const m = O.shocks[k.kind].profile.reduce((a, b) => a + b) * k.length / 12, a = 100 * k.start_year / sc.years, w = 100 * Math.min(m, sc.years - k.start_year) / sc.years;
+        const side = 100 - a - w > a ? `left:calc(${a + w}% + 6px)` : `right:calc(${100 - a}% + 6px)`;
+        return h("div", { class: "lane" }, h("i", { style: `left:${a}%;width:${w}%` }), h("span", { style: side }, O.shocks[k.kind].label));
+      })),
+    h("div", { class: "tl-x" }, h("span", {}, "Year 0"), aiYear != null && aiYear < sc.years ? h("span", {}, `dashed line: AI arrives, year ${aiYear}`) : null, h("span", {}, `Year ${sc.years}`)));
+  const late = sc.shocks.filter(k => k.start_year >= sc.years).length;
+  if (late) el.append(h("p", { class: "err small" }, `${late === 1 ? "One shock starts" : late + " shocks start"} after the last year, so it will not happen.`));
+}
+
+// ---------- comparison versions ----------
+const extra = new Set();
+function versions() {
+  const out = [clone(sc)];
+  if (extra.has("noshock") && (sc.shocks.length || sc.random_shocks)) out.push({ ...clone(sc), shocks: [], random_shocks: 0 });
+  if (extra.has("noshort") && sc.shortages) out.push({ ...clone(sc), shortages: false });
+  if (extra.has("noai") && sc.ai.level != null) out.push({ ...clone(sc), ai: { level: null, values: {} } });
+  for (const k of Object.keys(O.policy)) if (extra.has("p:" + k) && k !== sc.policy.preset) out.push({ ...clone(sc), policy: { preset: k, values: {}, start_year: sc.policy.start_year } });
+  return out;
+}
+function drawChecks() {
+  const box = (key, label, off) => h("label", {}, h("input", { type: "checkbox", checked: extra.has(key) && !off, disabled: off, onchange: e => { extra[e.target.checked ? "add" : "delete"](key); goLabel(); } }), label);
+  $("checks").replaceChildren(box("noshock", "The same without shocks", !(sc.shocks.length || sc.random_shocks)), box("noshort", "The same without lasting shortages", !sc.shortages), box("noai", "The same without AI", sc.ai.level == null),
+    h("span", { class: "muted small" }, "The same with another policy:"), ...Object.entries(O.policy).filter(([k]) => k !== sc.policy.preset).map(([k, v]) => box("p:" + k, v.label, false)));
+  goLabel();
+}
+function goLabel() {
+  const n = versions().length;
+  $("go").textContent = n === 1 ? "Run" : `Run ${n} versions`;
+  $("cmpSum").textContent = n === 1 ? "Compare with other versions" : `Compare with ${n - 1} other version${n > 2 ? "s" : ""}`;
+}
+
+// ---------- server ----------
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `The server answered ${r.status}.`);
+  return d;
+}
+function fail(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
+const active = r => ["queued", "starting", "running"].includes(r.status);
+function adopt(d) {
+  const used = new Set(runs.map(r => r.slot));
+  let slot = 0; while (used.has(slot)) slot++;
+  const r = { ...d, slot, rows: [], shown: slot < 8 };
+  runs.push(r);
+  return r;
+}
+async function start(list) {
+  fail("");
+  if (runs.length + list.length > 8) return fail(`The page compares up to 8 runs. Remove ${runs.length + list.length - 8} first.`);
+  $("go").disabled = true;
+  try {
+    for (const x of list) {
+      x.name = $("name").value.trim();
+      adopt(await api("/api/runs", x));
+    }
+    $("name").value = "";
+  } catch (e) { fail(e instanceof TypeError ? "The simulation server is not running. Start it with: python scripts/app.py" : e.message); }
+  $("go").disabled = false;
+  drawResults(); poll();
+  if (matchMedia("(max-width: 1000px)").matches) $("results").scrollIntoView({ behavior: "smooth" });
+}
+let polling = false, held = false;
+addEventListener("pointerdown", () => { held = true; });
+for (const k of ["pointerup", "pointercancel"]) addEventListener(k, () => setTimeout(() => { held = false; }, 50));
+async function poll() {
+  if (polling) return;
+  polling = true;
+  let misses = 0;
+  while (runs.some(r => active(r) || r.rows.length < r.ready)) {
+    await Promise.all(runs.filter(r => active(r) || r.rows.length < r.ready).map(async r => {
+      try {
+        const d = await api(`/api/runs/${r.id}?from=${r.rows.length}`);
+        const rows = d.rows; delete d.rows;
+        if (d.from === r.rows.length) r.rows.push(...rows);
+        Object.assign(r, d); misses = 0;
+      } catch (e) {
+        if (++misses > 5) { for (const x of runs) { if (active(x)) { x.status = "failed"; x.error = "Lost contact with the simulation server."; } x.ready = x.rows.length; } }
+      }
+    }));
+    if (!held && !document.querySelector(".tip:not([hidden])") && document.activeElement?.tagName !== "SELECT") drawResults();
+    if (runs.some(active)) await new Promise(ok => setTimeout(ok, 700));
+  }
+  polling = false; drawResults();
+}
+
+// ---------- results ----------
+const col = {};
+const shown = () => runs.filter(r => r.shown && r.rows.length);
+const reference = () => shown().find(r => r.id === view.ref) || shown()[0];
+const mean = a => a.reduce((x, y) => x + y, 0) / Math.max(a.length, 1);
+function raw(r, key) { const j = col[key], per = key === "gdp_real" ? r.scenario.households : 1; return r.rows.map(x => x[j] / per); }
+function series(r, m, ref) {
+  let v = raw(r, m.key);
+  if (m.unit === "index") { const b = mean(raw(ref, m.key).slice(0, 12)) || 1; v = v.map(x => 100 * x / b); }
+  else if (m.unit === "pct") v = v.map(x => 100 * x);
+  const k = view.smooth;
+  if (k <= 1) return v;
+  return v.map((_, i) => { const a = Math.max(0, i - k + 1); return mean(v.slice(a, i + 1)); });
+}
+const fmtU = (v, u) => u === "pct" ? v.toFixed(1) + "%" : u === "x" ? v.toFixed(2) + "×" : u === "gini" ? v.toFixed(3) : u === "index" ? v.toFixed(1) : v.toFixed(Math.abs(v) < 100 ? 1 : 0);
+const statusText = r => r.status === "queued" ? "Waiting" : r.status === "starting" ? "Building the starting economy…" : r.status === "running" ? `Year ${(r.ready / 12).toFixed(1)} of ${(r.months / 12).toFixed(0)}`
+  : r.status === "stopped" ? `Stopped at year ${(r.ready / 12).toFixed(1)}` : r.status === "failed" ? r.error : `${(r.months / 12).toFixed(0)} years, ${r.scenario.seeds === 1 ? "1 repetition" : r.scenario.seeds + " repetitions"}`;
+
+function drawResults() {
+  const root = $("results");
+  if (!runs.length) return root.replaceChildren(emptyState());
+  nameRuns();
+  const vis = shown(), ref = reference();
+  if (view.group === "shortages" && !vis.some(r => r.scenario.shortages)) view.group = "overview";
+  const parts = [h("div", { class: "panel card" }, h("h2", {}, "Runs"), common ? h("p", { class: "muted small" }, "All runs: " + common) : null, h("div", { style: "margin-top:6px" }, runs.map(runRow)))];
+  if (vis.length) {
+    parts.push(summary(vis, ref));
+    const long = vis.some(r => r.ready > 12);
+    parts.push(h("div", { class: "tools" },
+      h("div", { class: "seg", role: "group", "aria-label": "Charts", style: "flex-wrap:wrap" }, O.groups.filter(([k]) => k !== "shortages" || vis.some(r => r.scenario.shortages)).map(([k, t]) => h("button", { type: "button", style: "padding:5px 12px;flex:none", "aria-pressed": String(view.group === k), onclick: () => { view.group = k; drawResults(); } }, t))),
+      long ? h("div", { class: "seg", role: "group", "aria-label": "Smoothing" }, [["Monthly", 1], ["3-month average", 3], ["Yearly average", 12]].map(([t, k]) => h("button", { type: "button", style: "padding:5px 12px", "aria-pressed": String(view.smooth === k), onclick: () => { view.smooth = k; drawResults(); } }, t))) : null));
+    const bands = shockBands(ref);
+    parts.push(h("div", { class: "legend" }, vis.map(r => h("span", {}, h("i", { class: "sw", style: `border-color:var(--c${r.slot})` }), label(r))),
+      bands.length ? h("span", { class: "muted" }, h("i", { style: "width:14px;height:12px;background:var(--shade);border:1px solid var(--line);display:inline-block" }), `Shock under way: ${bandNames(ref)}`) : null));
+    parts.push(h("div", { class: "charts" }, O.metrics.filter(m => m.group === view.group).map(m => chart(m, vis, ref, bands))));
+  }
+  // keep the keyboard focus and scroll position across redraws
+  const spots = () => [...root.querySelectorAll("button, select, a")], at = spots().indexOf(document.activeElement), y = scrollY, ry = root.scrollTop;
+  root.replaceChildren(...parts);
+  for (const f of late) f(); late.length = 0;
+  if (at >= 0) spots()[at]?.focus({ preventScroll: true });
+  if (scrollY !== y) scrollTo(0, y);
+  root.scrollTop = ry;
+}
+function emptyState() {
+  const go = (name, what, make) => h("button", { type: "button", onclick: () => { sc = clone(O.default); make(sc); redraw(); start(versions()); } }, h("b", {}, name), h("span", { class: "muted small" }, what));
+  const only = (...k) => { extra.clear(); k.forEach(x => extra.add(x)); };
+  return h("div", { class: "panel card" }, h("h2", {}, "Nothing has run yet"), h("p", { class: "muted", style: "margin-top:4px" }, "Set things up on the left and press Run, or start from an example:"),
+    h("div", { class: "starters" },
+      go("War abroad, energy importer", "What a distant war does to a country that buys its energy, with and without a price cap.", x => { x.start.preset = "energy_importer"; x.shocks = [{ kind: "war_abroad", start_year: 4, size: 1.5, length: 1 }]; x.ai.level = null; x.years = 10; only("noshock", "p:energy_cap"); }),
+      go("Pandemic: cash or job retention?", "The same pandemic under three kinds of support.", x => { x.shocks = [{ kind: "pandemic", start_year: 4, size: 1, length: 1 }]; x.ai.level = null; x.years = 10; only("p:cash_targeted", "p:job_retention"); }),
+      go("Fast AI: who gains?", "Fast AI with no change in policy, a basic income, or a job guarantee.", x => { x.ai.level = 3; x.years = 15; x.policy.start_year = null; only("p:ubi_floor", "p:job_guarantee"); }),
+      go("Fast AI meets shortages", "Fast AI when power, raw materials, land and builders can run short, and when they cannot.", x => { x.ai.level = 3; x.years = 20; x.shortages = true; only("noshort"); }),
+      go("A rough twenty years", "Shocks arrive at random at twice their usual rate while moderate AI spreads.", x => { x.random_shocks = 2; x.years = 20; only("noshock"); })));
+}
+function runRow(r) {
+  const act = active(r);
+  return h("div", { class: "run" },
+    h("i", { class: "sw", style: `border-color:var(--c${r.slot})` }),
+    h("div", { style: "min-width:0" }, h("div", { class: "name", title: traits(r.scenario).join(", ") }, label(r)), h("div", { class: "small " + (r.status === "failed" ? "err" : "muted") }, statusText(r))),
+    h("div", { class: "acts" },
+      h("button", { class: "link", type: "button", onclick: () => { r.shown = !r.shown; drawResults(); } }, r.shown ? "Hide" : "Show"),
+      h("button", { class: "link", type: "button", onclick: () => { sc = clone(r.scenario); sc.name = ""; $("name").value = ""; redraw(); $("form").scrollIntoView(); } }, "Use these settings"),
+      r.rows.length ? h("a", { class: "small muted", href: `/api/runs/${r.id}.csv`, download: "" }, "CSV") : null,
+      act ? h("button", { class: "link", type: "button", onclick: () => api(`/api/runs/${r.id}/cancel`, {}).catch(e => fail(e.message)) }, "Stop")
+          : h("button", { class: "link", type: "button", onclick: () => { runs = runs.filter(x => x !== r); drawResults(); api(`/api/runs/${r.id}/delete`, {}).catch(() => {}); } }, "Remove")),
+    act ? h("div", { class: "bar" }, h("i", { style: `width:${100 * r.progress}%` })) : null);
+}
+function summary(vis, ref) {
+  const n = Math.min(...vis.map(r => r.rows.length)), b = k => mean(raw(ref, k).slice(0, 12)) || 1;
+  const cut = (r, k) => raw(r, k).slice(0, n), last = a => mean(a.slice(-12));
+  const cols = [
+    ["Output, final year", r => 100 * last(cut(r, "gdp_real")) / b("gdp_real"), v => v.toFixed(1), "start = 100"],
+    ["Highest unemployment", r => 100 * Math.max(...cut(r, "unemployment").map((_, i, a) => mean(a.slice(Math.max(0, i - 2), i + 1)))), v => v.toFixed(1) + "%", "3-month average"],
+    ["Average inflation", r => 100 * ((cut(r, "price_level").at(-1) / cut(r, "price_level")[0]) ** (12 / Math.max(n - 1, 1)) - 1), v => v.toFixed(1) + "%", "per year"],
+    ["Living standard, poorest 40%", r => 100 * mean(cut(r, "low40_cons_real")) / b("low40_cons_real"), v => v.toFixed(1), "average, start = 100"],
+    ["Short of essentials", r => 100 * mean(cut(r, "deprivation")), v => v.toFixed(1) + "%", "average share"],
+    ["Public debt, final year", r => 100 * last(cut(r, "gov_debt_gdp")), v => v.toFixed(0) + "%", "of GDP"],
+    ["Wellbeing", r => 100 * (Math.exp(mean(cut(r, "wellbeing_log")) - mean(cut(ref, "wellbeing_log"))) - 1), v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%", "vs reference", true],
+  ];
+  const sign = d => (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+  return h("div", { class: "panel card" },
+    h("div", { class: "tools", style: "justify-content:space-between;margin-bottom:8px" }, h("h2", {}, n < Math.max(...vis.map(r => r.months)) ? `Summary of the first ${(n / 12).toFixed(1)} years` : "Summary"),
+      vis.length > 1 ? h("label", { class: "small muted" }, "Compared with ", h("select", { onchange: e => { view.ref = Number(e.target.value); drawResults(); } }, vis.map(r => h("option", { value: String(r.id), selected: r === ref }, label(r))))) : null),
+    h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Run"), cols.map(c => h("th", {}, c[0], h("br"), h("span", { style: "font-weight:400" }, c[3]))))),
+      h("tbody", {}, vis.map(r => h("tr", {}, h("td", {}, h("i", { class: "sw", style: `border-color:var(--c${r.slot});margin-right:8px;vertical-align:middle` }), label(r)),
+        cols.map(c => { const v = c[1](r); return h("td", {}, r === ref && c[4] ? "reference" : c[2](v), r === ref || c[4] ? null : h("small", {}, sign(v - c[1](ref)))); })))))),
+    h("p", { class: "muted small", style: "margin-top:8px" }, "Wellbeing counts private spending plus an equal share of public services for each person, and gains to the poor count for more. The figure is the change in everyone's living standard that would be worth as much as moving from the reference to that run. ",
+      vis.some(r => r.scenario.seeds === 1) ? "With one repetition, differences of a few percent can be luck." : ""));
+}
+function shockBands(ref) {
+  const sev = raw(ref, "shock_severity"), out = [];
+  let a = null;
+  sev.forEach((v, i) => { if (v > 0.08) a ??= i; else if (a != null) { out.push([a, i]); a = null; } });
+  if (a != null) out.push([a, sev.length]);
+  return out;
+}
+function bandNames(r) {
+  const n = r.events.length ? r.events.map(e => O.shocks[e.kind].label.toLowerCase()) : r.scenario.shocks.map(k => O.shocks[k.kind].label.toLowerCase());
+  return [...new Set(n)].join(", ") || "random shocks";
+}
+function ticks(lo, hi, n) {
+  const span = hi - lo || 1, p = 10 ** Math.floor(Math.log10(span / n)), step = [1, 2, 5, 10].map(k => k * p).find(k => span / k <= n);
+  const out = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-6; v += step) out.push(Math.abs(v) < step * 1e-6 ? 0 : v);
+  return [out, Math.max(0, -Math.floor(Math.log10(step) + 1e-9))];
+}
+const late = [];
+function chart(m, vis, ref, bands) {
+  const data = vis.map(r => ({ r, v: series(r, m, ref) }));
+  const svg = s("svg", { role: "img", "aria-label": `${m.label} over time for ${vis.length} runs` });
+  const tip = h("div", { class: "tip", hidden: true });
+  const card = h("div", { class: "panel chart" }, h("h3", {}, m.label), h("p", { class: "muted small" }, m.unit === "index" && vis.length > 1 ? m.note.replace(/[Ss]tart = 100/, t => (t[0] === "S" ? "First" : "first") + " year of the reference run = 100") : m.note || "\u00a0"), svg, tip);
+  late.push(() => {
+    const W = Math.max(220, svg.clientWidth), H = 190, L = 44, R = 10, T = 8, B = 22;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const N = Math.max(...vis.map(r => r.months));
+    let lo = Infinity, hi = -Infinity;
+    for (const d of data) for (const x of d.v) { if (x < lo) lo = x; if (x > hi) hi = x; }
+    if (m.unit === "pct" && lo > 0 && lo < 0.6 * hi) lo = 0;
+    const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.05 || 1; if (lo !== 0) lo -= pad; hi += pad;
+    const X = i => L + (W - L - R) * i / Math.max(N - 1, 1), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    for (const [a, b] of bands) svg.append(s("rect", { x: X(a), y: T, width: Math.max(2, X(Math.min(b, N - 1)) - X(a)), height: H - T - B, fill: "var(--shade)" }));
+    const [ty, d] = ticks(lo, hi, 4);
+    for (const v of ty) svg.append(s("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }), s("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }, v.toFixed(d) + (m.unit === "pct" ? "%" : m.unit === "x" ? "×" : "")));
+    for (const v of ticks(0, N / 12, Math.min(6, W / 70))[0]) if (v === Math.round(v)) svg.append(s("text", { x: X(v * 12), y: H - 6, "text-anchor": v ? (X(v * 12) > W - 24 ? "end" : "middle") : "start" }, v ? String(v) : "Year 0"));
+    for (const { r, v } of data) svg.append(s("path", { d: v.map((y, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1)).join(""), fill: "none", stroke: `var(--c${r.slot})`, "stroke-width": 2, "stroke-linejoin": "round" }));
+    const hair = s("line", { y1: T, y2: H - B, stroke: "var(--muted)", visibility: "hidden" }), dots = data.map(({ r }) => s("circle", { r: 4, fill: `var(--c${r.slot})`, stroke: "var(--panel)", "stroke-width": 2, visibility: "hidden" }));
+    svg.append(hair, ...dots);
+    const off = () => { tip.hidden = true; for (const e of [hair, ...dots]) e.setAttribute("visibility", "hidden"); };
+    svg.addEventListener("pointerleave", off);
+    svg.addEventListener("pointermove", e => {
+      const box = svg.getBoundingClientRect(), i = Math.round((e.clientX - box.left - L) / (W - L - R) * (N - 1));
+      const have = data.filter(x => i >= 0 && i < x.v.length);
+      if (!have.length) return off();
+      hair.setAttribute("x1", X(i)); hair.setAttribute("x2", X(i)); hair.setAttribute("visibility", "visible");
+      data.forEach((x, j) => { if (i < x.v.length) { dots[j].setAttribute("cx", X(i)); dots[j].setAttribute("cy", Y(x.v[i])); dots[j].setAttribute("visibility", "visible"); } else dots[j].setAttribute("visibility", "hidden"); });
+      tip.replaceChildren(h("div", { class: "muted" }, `Year ${Math.floor(i / 12)}, month ${i % 12 + 1}`), ...have.map(x => h("div", {}, h("i", { class: "sw", style: `border-color:var(--c${x.r.slot})` }), h("span", {}, label(x.r)), h("b", {}, fmtU(x.v[i], m.unit)))));
+      tip.hidden = false;
+      const left = e.clientX - card.getBoundingClientRect().left;
+      tip.style.left = Math.max(4, Math.min(card.clientWidth - tip.offsetWidth - 4, left < card.clientWidth / 2 ? left + 14 : left - tip.offsetWidth - 14)) + "px";
+    });
+  });
+  return card;
+}
+
+// ---------- start-up ----------
+function usable(x) {
+  const d = clone(O.default);
+  if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+  for (const k of Object.keys(d)) if (k in x && x[k] !== null && typeof x[k] === typeof d[k] && Array.isArray(x[k]) === Array.isArray(d[k])) d[k] = x[k] instanceof Object && !Array.isArray(x[k]) && ["start", "ai", "policy"].includes(k) ? { ...d[k], ...x[k] } : x[k];
+  if (!(d.start.preset in O.start) || !(d.policy.preset in O.policy) || d.shocks.some(k => !k || !(k.kind in O.shocks))) return null;
+  if (d.ai.level !== null && !(d.ai.level >= 0 && d.ai.level <= 4)) return null;
+  for (const k of ["start", "ai", "policy"]) if (!d[k].values || typeof d[k].values !== "object") return null;
+  d.shocks = d.shocks.map(k => ({ kind: k.kind, start_year: Number(k.start_year ?? 5), size: Number(k.size ?? 1), length: Number(k.length ?? 1) }));
+  return d;
+}
+$("go").onclick = () => start(versions());
+$("save").onclick = () => {
+  const x = { ...clone(sc), name: $("name").value.trim() || autoName(sc) };
+  const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(x, null, 1)], { type: "application/json" })), download: x.name.replace(/[^\w-]+/g, "_").slice(0, 60) + ".json" });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$("load").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let x = null; try { x = usable(JSON.parse(await f.text())); } catch { /* reported below */ }
+  if (!x) return fail(`${f.name} is not a saved Econ_sim setup.`);
+  fail(""); $("name").value = x.name || ""; sc = { ...x, name: "" }; redraw();
+};
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; if (O) drawResults(); } });
+(async () => {
+  try {
+    O = await api("/api/options");
+    O.columns.forEach((c, i) => { col[c] = i; });
+    sc = usable(store.get()) || clone(O.default); sc.name = "";
+    redraw();
+    for (const d of (await api("/api/runs")).slice(-8)) adopt(d);
+    drawResults(); poll();
+  } catch (e) { $("results").replaceChildren(h("div", { class: "panel card" }, h("p", { class: "err" }, "The simulation server is not running. Start it with: python scripts/app.py"))); console.error(e); }
+})();
+</script>
+</body>
+</html>

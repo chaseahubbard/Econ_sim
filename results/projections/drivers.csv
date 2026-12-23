@@ -1,0 +1,241 @@
+year,measure,input,label,strength
+2036,gdp,level,How capable AI gets in the end,0.691
+2036,gdp,halfway,Years from 2023 until it is halfway there,-0.472
+2036,gdp,suddenness,How gradual the climb is,-0.166
+2036,gdp,robot_lag,How much longer robots take than software,-0.258
+2036,gdp,price_fall,Yearly fall in AI's price,0.018
+2036,gdp,price_floor,Lowest price AI reaches,-0.038
+2036,gdp,adoption,How fast firms adopt AI,0.152
+2036,gdp,tool_boost,Boost to people who use AI as a tool,0.35
+2036,gdp,human_only,Work reserved for people,-0.056
+2036,gdp,oversight,Human supervision AI needs,-0.169
+2036,gdp,computing,Yearly growth of computing capacity,0.426
+2036,gdp,human_made,Buyers' preference for human-made,0.084
+2036,gdp,profits_abroad,AI profits going abroad,-0.032
+2036,gdp,new_work,New kinds of work,-0.087
+2036,gdp,retraining,Time it takes to retrain,-0.098
+2036,gdp,pay_falls,How easily pay falls,0.068
+2036,gdp,investment,How slowly firms expand,-0.06
+2036,gdp,energy,How fast energy supply can grow,0.103
+2036,gdp,materials,How fast mining can grow,-0.054
+2036,gdp,land,How fast usable land can grow,-0.002
+2036,gdp,building,How fast construction can grow,0.076
+2036,gdp,build_time,How long building takes,-0.158
+2036,gdp,grid,New power for data centres a year,0.042
+2036,gdp,power_saving,Yearly fall in power AI needs,0.043
+2036,no_job,level,How capable AI gets in the end,0.644
+2036,no_job,halfway,Years from 2023 until it is halfway there,-0.365
+2036,no_job,suddenness,How gradual the climb is,-0.136
+2036,no_job,robot_lag,How much longer robots take than software,-0.379
+2036,no_job,price_fall,Yearly fall in AI's price,0.01
+2036,no_job,price_floor,Lowest price AI reaches,0.02
+2036,no_job,adoption,How fast firms adopt AI,0.41
+2036,no_job,tool_boost,Boost to people who use AI as a tool,-0.044
+2036,no_job,human_only,Work reserved for people,-0.274
+2036,no_job,oversight,Human supervision AI needs,-0.034
+2036,no_job,computing,Yearly growth of computing capacity,0.305
+2036,no_job,human_made,Buyers' preference for human-made,0.131
+2036,no_job,profits_abroad,AI profits going abroad,0.097
+2036,no_job,new_work,New kinds of work,-0.186
+2036,no_job,retraining,Time it takes to retrain,-0.053
+2036,no_job,pay_falls,How easily pay falls,-0.042
+2036,no_job,investment,How slowly firms expand,0.042
+2036,no_job,energy,How fast energy supply can grow,0.038
+2036,no_job,materials,How fast mining can grow,-0.07
+2036,no_job,land,How fast usable land can grow,0.005
+2036,no_job,building,How fast construction can grow,-0.083
+2036,no_job,build_time,How long building takes,0.062
+2036,no_job,grid,New power for data centres a year,0.139
+2036,no_job,power_saving,Yearly fall in power AI needs,0.118
+2036,pay,level,How capable AI gets in the end,0.332
+2036,pay,halfway,Years from 2023 until it is halfway there,-0.041
+2036,pay,suddenness,How gradual the climb is,-0.018
+2036,pay,robot_lag,How much longer robots take than software,0.039
+2036,pay,price_fall,Yearly fall in AI's price,-0.047
+2036,pay,price_floor,Lowest price AI reaches,-0.171
+2036,pay,adoption,How fast firms adopt AI,-0.019
+2036,pay,tool_boost,Boost to people who use AI as a tool,0.311
+2036,pay,human_only,Work reserved for people,0.043
+2036,pay,oversight,Human supervision AI needs,0.258
+2036,pay,computing,Yearly growth of computing capacity,0.319
+2036,pay,human_made,Buyers' preference for human-made,0.083
+2036,pay,profits_abroad,AI profits going abroad,0.05
+2036,pay,new_work,New kinds of work,0.309
+2036,pay,retraining,Time it takes to retrain,0.264
+2036,pay,pay_falls,How easily pay falls,-0.037
+2036,pay,investment,How slowly firms expand,0.015
+2036,pay,energy,How fast energy supply can grow,0.14
+2036,pay,materials,How fast mining can grow,0.06
+2036,pay,land,How fast usable land can grow,-0.097
+2036,pay,building,How fast construction can grow,-0.213
+2036,pay,build_time,How long building takes,0.004
+2036,pay,grid,New power for data centres a year,0.116
+2036,pay,power_saving,Yearly fall in power AI needs,0.058
+2036,low40,level,How capable AI gets in the end,-0.278
+2036,low40,halfway,Years from 2023 until it is halfway there,0.228
+2036,low40,suddenness,How gradual the climb is,0.034
+2036,low40,robot_lag,How much longer robots take than software,0.314
+2036,low40,price_fall,Yearly fall in AI's price,0.027
+2036,low40,price_floor,Lowest price AI reaches,-0.094
+2036,low40,adoption,How fast firms adopt AI,-0.408
+2036,low40,tool_boost,Boost to people who use AI as a tool,0.256
+2036,low40,human_only,Work reserved for people,0.274
+2036,low40,oversight,Human supervision AI needs,-0.028
+2036,low40,computing,Yearly growth of computing capacity,-0.111
+2036,low40,human_made,Buyers' preference for human-made,-0.052
+2036,low40,profits_abroad,AI profits going abroad,-0.084
+2036,low40,new_work,New kinds of work,0.178
+2036,low40,retraining,Time it takes to retrain,0.146
+2036,low40,pay_falls,How easily pay falls,0.048
+2036,low40,investment,How slowly firms expand,0.035
+2036,low40,energy,How fast energy supply can grow,-0.0
+2036,low40,materials,How fast mining can grow,0.1
+2036,low40,land,How fast usable land can grow,-0.084
+2036,low40,building,How fast construction can grow,-0.076
+2036,low40,build_time,How long building takes,-0.028
+2036,low40,grid,New power for data centres a year,-0.073
+2036,low40,power_saving,Yearly fall in power AI needs,-0.09
+2036,labour_share,level,How capable AI gets in the end,-0.699
+2036,labour_share,halfway,Years from 2023 until it is halfway there,0.48
+2036,labour_share,suddenness,How gradual the climb is,0.204
+2036,labour_share,robot_lag,How much longer robots take than software,0.369
+2036,labour_share,price_fall,Yearly fall in AI's price,0.001
+2036,labour_share,price_floor,Lowest price AI reaches,-0.061
+2036,labour_share,adoption,How fast firms adopt AI,-0.321
+2036,labour_share,tool_boost,Boost to people who use AI as a tool,-0.042
+2036,labour_share,human_only,Work reserved for people,0.214
+2036,labour_share,oversight,Human supervision AI needs,0.25
+2036,labour_share,computing,Yearly growth of computing capacity,-0.297
+2036,labour_share,human_made,Buyers' preference for human-made,-0.029
+2036,labour_share,profits_abroad,AI profits going abroad,-0.005
+2036,labour_share,new_work,New kinds of work,0.278
+2036,labour_share,retraining,Time it takes to retrain,0.168
+2036,labour_share,pay_falls,How easily pay falls,0.018
+2036,labour_share,investment,How slowly firms expand,0.001
+2036,labour_share,energy,How fast energy supply can grow,-0.037
+2036,labour_share,materials,How fast mining can grow,0.063
+2036,labour_share,land,How fast usable land can grow,-0.046
+2036,labour_share,building,How fast construction can grow,-0.04
+2036,labour_share,build_time,How long building takes,0.045
+2036,labour_share,grid,New power for data centres a year,-0.032
+2036,labour_share,power_saving,Yearly fall in power AI needs,-0.052
+2046,gdp,level,How capable AI gets in the end,0.703
+2046,gdp,halfway,Years from 2023 until it is halfway there,-0.254
+2046,gdp,suddenness,How gradual the climb is,-0.075
+2046,gdp,robot_lag,How much longer robots take than software,-0.205
+2046,gdp,price_fall,Yearly fall in AI's price,-0.032
+2046,gdp,price_floor,Lowest price AI reaches,-0.139
+2046,gdp,adoption,How fast firms adopt AI,0.114
+2046,gdp,tool_boost,Boost to people who use AI as a tool,0.14
+2046,gdp,human_only,Work reserved for people,-0.227
+2046,gdp,oversight,Human supervision AI needs,-0.121
+2046,gdp,computing,Yearly growth of computing capacity,0.263
+2046,gdp,human_made,Buyers' preference for human-made,0.037
+2046,gdp,profits_abroad,AI profits going abroad,-0.04
+2046,gdp,new_work,New kinds of work,-0.114
+2046,gdp,retraining,Time it takes to retrain,-0.157
+2046,gdp,pay_falls,How easily pay falls,0.121
+2046,gdp,investment,How slowly firms expand,0.031
+2046,gdp,energy,How fast energy supply can grow,0.106
+2046,gdp,materials,How fast mining can grow,-0.154
+2046,gdp,land,How fast usable land can grow,0.022
+2046,gdp,building,How fast construction can grow,0.335
+2046,gdp,build_time,How long building takes,-0.096
+2046,gdp,grid,New power for data centres a year,0.152
+2046,gdp,power_saving,Yearly fall in power AI needs,0.014
+2046,no_job,level,How capable AI gets in the end,0.475
+2046,no_job,halfway,Years from 2023 until it is halfway there,0.03
+2046,no_job,suddenness,How gradual the climb is,-0.056
+2046,no_job,robot_lag,How much longer robots take than software,-0.01
+2046,no_job,price_fall,Yearly fall in AI's price,-0.062
+2046,no_job,price_floor,Lowest price AI reaches,0.035
+2046,no_job,adoption,How fast firms adopt AI,0.238
+2046,no_job,tool_boost,Boost to people who use AI as a tool,-0.052
+2046,no_job,human_only,Work reserved for people,-0.393
+2046,no_job,oversight,Human supervision AI needs,-0.032
+2046,no_job,computing,Yearly growth of computing capacity,-0.028
+2046,no_job,human_made,Buyers' preference for human-made,0.041
+2046,no_job,profits_abroad,AI profits going abroad,0.066
+2046,no_job,new_work,New kinds of work,-0.252
+2046,no_job,retraining,Time it takes to retrain,0.218
+2046,no_job,pay_falls,How easily pay falls,-0.137
+2046,no_job,investment,How slowly firms expand,0.131
+2046,no_job,energy,How fast energy supply can grow,0.033
+2046,no_job,materials,How fast mining can grow,-0.072
+2046,no_job,land,How fast usable land can grow,0.003
+2046,no_job,building,How fast construction can grow,-0.171
+2046,no_job,build_time,How long building takes,0.157
+2046,no_job,grid,New power for data centres a year,0.198
+2046,no_job,power_saving,Yearly fall in power AI needs,0.04
+2046,pay,level,How capable AI gets in the end,-0.145
+2046,pay,halfway,Years from 2023 until it is halfway there,-0.097
+2046,pay,suddenness,How gradual the climb is,0.05
+2046,pay,robot_lag,How much longer robots take than software,0.062
+2046,pay,price_fall,Yearly fall in AI's price,0.003
+2046,pay,price_floor,Lowest price AI reaches,-0.228
+2046,pay,adoption,How fast firms adopt AI,-0.103
+2046,pay,tool_boost,Boost to people who use AI as a tool,0.316
+2046,pay,human_only,Work reserved for people,0.269
+2046,pay,oversight,Human supervision AI needs,0.211
+2046,pay,computing,Yearly growth of computing capacity,0.115
+2046,pay,human_made,Buyers' preference for human-made,0.042
+2046,pay,profits_abroad,AI profits going abroad,-0.026
+2046,pay,new_work,New kinds of work,0.534
+2046,pay,retraining,Time it takes to retrain,0.291
+2046,pay,pay_falls,How easily pay falls,-0.091
+2046,pay,investment,How slowly firms expand,0.017
+2046,pay,energy,How fast energy supply can grow,0.096
+2046,pay,materials,How fast mining can grow,0.082
+2046,pay,land,How fast usable land can grow,-0.075
+2046,pay,building,How fast construction can grow,0.068
+2046,pay,build_time,How long building takes,-0.137
+2046,pay,grid,New power for data centres a year,-0.033
+2046,pay,power_saving,Yearly fall in power AI needs,-0.05
+2046,low40,level,How capable AI gets in the end,-0.373
+2046,low40,halfway,Years from 2023 until it is halfway there,-0.05
+2046,low40,suddenness,How gradual the climb is,0.078
+2046,low40,robot_lag,How much longer robots take than software,0.057
+2046,low40,price_fall,Yearly fall in AI's price,0.122
+2046,low40,price_floor,Lowest price AI reaches,-0.174
+2046,low40,adoption,How fast firms adopt AI,-0.236
+2046,low40,tool_boost,Boost to people who use AI as a tool,0.273
+2046,low40,human_only,Work reserved for people,0.484
+2046,low40,oversight,Human supervision AI needs,0.025
+2046,low40,computing,Yearly growth of computing capacity,0.075
+2046,low40,human_made,Buyers' preference for human-made,0.017
+2046,low40,profits_abroad,AI profits going abroad,-0.081
+2046,low40,new_work,New kinds of work,0.274
+2046,low40,retraining,Time it takes to retrain,-0.091
+2046,low40,pay_falls,How easily pay falls,0.036
+2046,low40,investment,How slowly firms expand,-0.01
+2046,low40,energy,How fast energy supply can grow,0.036
+2046,low40,materials,How fast mining can grow,0.119
+2046,low40,land,How fast usable land can grow,-0.081
+2046,low40,building,How fast construction can grow,-0.019
+2046,low40,build_time,How long building takes,-0.158
+2046,low40,grid,New power for data centres a year,-0.148
+2046,low40,power_saving,Yearly fall in power AI needs,-0.06
+2046,labour_share,level,How capable AI gets in the end,-0.72
+2046,labour_share,halfway,Years from 2023 until it is halfway there,0.1
+2046,labour_share,suddenness,How gradual the climb is,0.095
+2046,labour_share,robot_lag,How much longer robots take than software,0.139
+2046,labour_share,price_fall,Yearly fall in AI's price,0.057
+2046,labour_share,price_floor,Lowest price AI reaches,-0.058
+2046,labour_share,adoption,How fast firms adopt AI,-0.239
+2046,labour_share,tool_boost,Boost to people who use AI as a tool,0.108
+2046,labour_share,human_only,Work reserved for people,0.48
+2046,labour_share,oversight,Human supervision AI needs,0.208
+2046,labour_share,computing,Yearly growth of computing capacity,-0.102
+2046,labour_share,human_made,Buyers' preference for human-made,-0.011
+2046,labour_share,profits_abroad,AI profits going abroad,-0.009
+2046,labour_share,new_work,New kinds of work,0.421
+2046,labour_share,retraining,Time it takes to retrain,0.173
+2046,labour_share,pay_falls,How easily pay falls,-0.056
+2046,labour_share,investment,How slowly firms expand,-0.096
+2046,labour_share,energy,How fast energy supply can grow,-0.049
+2046,labour_share,materials,How fast mining can grow,0.122
+2046,labour_share,land,How fast usable land can grow,-0.042
+2046,labour_share,building,How fast construction can grow,0.071
+2046,labour_share,build_time,How long building takes,-0.056
+2046,labour_share,grid,New power for data centres a year,-0.179
+2046,labour_share,power_saving,Yearly fall in power AI needs,-0.031

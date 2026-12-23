@@ -19,13 +19,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pandas as pd  # noqa: E402
 
-from econsim.config import POLICY_PRESETS  # noqa: E402
+from econsim.config import CRISIS_PACKAGES, POLICY_PRESETS  # noqa: E402
 from econsim.experiments import RunSpec, Scale, grid, run_grid, summarize  # noqa: E402
 
 
 def suites(seeds):
     S = tuple(range(seeds))
-    pols = tuple(POLICY_PRESETS)
+    pols = tuple(p for p in POLICY_PRESETS if p not in CRISIS_PACKAGES)  # crisis tools need the extended model
     return {
         # How far and how fast AI goes, crossed with how fast new work appears.
         "ladder": grid(ai=("none", "slow", "moderate", "fast", "agi"), innovation=("low", "medium", "high"), seeds=S),

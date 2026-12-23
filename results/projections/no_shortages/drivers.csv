@@ -1,0 +1,171 @@
+year,measure,input,label,strength
+2036,gdp,level,How capable AI gets in the end,0.706
+2036,gdp,halfway,Years from 2023 until it is halfway there,-0.42
+2036,gdp,suddenness,How gradual the climb is,-0.164
+2036,gdp,robot_lag,How much longer robots take than software,-0.276
+2036,gdp,price_fall,Yearly fall in AI's price,0.03
+2036,gdp,price_floor,Lowest price AI reaches,-0.012
+2036,gdp,adoption,How fast firms adopt AI,0.149
+2036,gdp,tool_boost,Boost to people who use AI as a tool,0.268
+2036,gdp,human_only,Work reserved for people,-0.111
+2036,gdp,oversight,Human supervision AI needs,-0.154
+2036,gdp,computing,Yearly growth of computing capacity,0.501
+2036,gdp,human_made,Buyers' preference for human-made,0.047
+2036,gdp,profits_abroad,AI profits going abroad,0.04
+2036,gdp,new_work,New kinds of work,-0.192
+2036,gdp,retraining,Time it takes to retrain,-0.151
+2036,gdp,pay_falls,How easily pay falls,0.067
+2036,gdp,investment,How slowly firms expand,-0.086
+2036,no_job,level,How capable AI gets in the end,0.388
+2036,no_job,halfway,Years from 2023 until it is halfway there,-0.203
+2036,no_job,suddenness,How gradual the climb is,-0.073
+2036,no_job,robot_lag,How much longer robots take than software,-0.182
+2036,no_job,price_fall,Yearly fall in AI's price,-0.087
+2036,no_job,price_floor,Lowest price AI reaches,0.041
+2036,no_job,adoption,How fast firms adopt AI,0.503
+2036,no_job,tool_boost,Boost to people who use AI as a tool,-0.138
+2036,no_job,human_only,Work reserved for people,-0.288
+2036,no_job,oversight,Human supervision AI needs,0.012
+2036,no_job,computing,Yearly growth of computing capacity,0.12
+2036,no_job,human_made,Buyers' preference for human-made,0.129
+2036,no_job,profits_abroad,AI profits going abroad,0.051
+2036,no_job,new_work,New kinds of work,-0.004
+2036,no_job,retraining,Time it takes to retrain,0.02
+2036,no_job,pay_falls,How easily pay falls,-0.081
+2036,no_job,investment,How slowly firms expand,0.092
+2036,pay,level,How capable AI gets in the end,0.488
+2036,pay,halfway,Years from 2023 until it is halfway there,-0.225
+2036,pay,suddenness,How gradual the climb is,-0.028
+2036,pay,robot_lag,How much longer robots take than software,-0.055
+2036,pay,price_fall,Yearly fall in AI's price,0.002
+2036,pay,price_floor,Lowest price AI reaches,-0.147
+2036,pay,adoption,How fast firms adopt AI,0.176
+2036,pay,tool_boost,Boost to people who use AI as a tool,0.318
+2036,pay,human_only,Work reserved for people,0.013
+2036,pay,oversight,Human supervision AI needs,0.133
+2036,pay,computing,Yearly growth of computing capacity,0.513
+2036,pay,human_made,Buyers' preference for human-made,0.065
+2036,pay,profits_abroad,AI profits going abroad,-0.015
+2036,pay,new_work,New kinds of work,-0.02
+2036,pay,retraining,Time it takes to retrain,0.012
+2036,pay,pay_falls,How easily pay falls,0.019
+2036,pay,investment,How slowly firms expand,-0.05
+2036,low40,level,How capable AI gets in the end,0.103
+2036,low40,halfway,Years from 2023 until it is halfway there,0.034
+2036,low40,suddenness,How gradual the climb is,-0.051
+2036,low40,robot_lag,How much longer robots take than software,0.149
+2036,low40,price_fall,Yearly fall in AI's price,0.154
+2036,low40,price_floor,Lowest price AI reaches,-0.095
+2036,low40,adoption,How fast firms adopt AI,-0.378
+2036,low40,tool_boost,Boost to people who use AI as a tool,0.358
+2036,low40,human_only,Work reserved for people,0.281
+2036,low40,oversight,Human supervision AI needs,-0.02
+2036,low40,computing,Yearly growth of computing capacity,0.01
+2036,low40,human_made,Buyers' preference for human-made,-0.105
+2036,low40,profits_abroad,AI profits going abroad,-0.098
+2036,low40,new_work,New kinds of work,-0.116
+2036,low40,retraining,Time it takes to retrain,-0.084
+2036,low40,pay_falls,How easily pay falls,0.02
+2036,low40,investment,How slowly firms expand,-0.01
+2036,labour_share,level,How capable AI gets in the end,-0.737
+2036,labour_share,halfway,Years from 2023 until it is halfway there,0.457
+2036,labour_share,suddenness,How gradual the climb is,0.19
+2036,labour_share,robot_lag,How much longer robots take than software,0.39
+2036,labour_share,price_fall,Yearly fall in AI's price,0.001
+2036,labour_share,price_floor,Lowest price AI reaches,-0.057
+2036,labour_share,adoption,How fast firms adopt AI,-0.284
+2036,labour_share,tool_boost,Boost to people who use AI as a tool,-0.039
+2036,labour_share,human_only,Work reserved for people,0.234
+2036,labour_share,oversight,Human supervision AI needs,0.264
+2036,labour_share,computing,Yearly growth of computing capacity,-0.381
+2036,labour_share,human_made,Buyers' preference for human-made,-0.065
+2036,labour_share,profits_abroad,AI profits going abroad,-0.101
+2036,labour_share,new_work,New kinds of work,0.158
+2036,labour_share,retraining,Time it takes to retrain,0.176
+2036,labour_share,pay_falls,How easily pay falls,-0.037
+2036,labour_share,investment,How slowly firms expand,0.073
+2046,gdp,level,How capable AI gets in the end,0.75
+2046,gdp,halfway,Years from 2023 until it is halfway there,-0.119
+2046,gdp,suddenness,How gradual the climb is,-0.065
+2046,gdp,robot_lag,How much longer robots take than software,-0.127
+2046,gdp,price_fall,Yearly fall in AI's price,-0.063
+2046,gdp,price_floor,Lowest price AI reaches,-0.066
+2046,gdp,adoption,How fast firms adopt AI,0.108
+2046,gdp,tool_boost,Boost to people who use AI as a tool,0.103
+2046,gdp,human_only,Work reserved for people,-0.441
+2046,gdp,oversight,Human supervision AI needs,-0.31
+2046,gdp,computing,Yearly growth of computing capacity,0.49
+2046,gdp,human_made,Buyers' preference for human-made,0.015
+2046,gdp,profits_abroad,AI profits going abroad,0.064
+2046,gdp,new_work,New kinds of work,-0.247
+2046,gdp,retraining,Time it takes to retrain,-0.072
+2046,gdp,pay_falls,How easily pay falls,0.024
+2046,gdp,investment,How slowly firms expand,-0.009
+2046,no_job,level,How capable AI gets in the end,-0.127
+2046,no_job,halfway,Years from 2023 until it is halfway there,0.052
+2046,no_job,suddenness,How gradual the climb is,0.03
+2046,no_job,robot_lag,How much longer robots take than software,0.169
+2046,no_job,price_fall,Yearly fall in AI's price,-0.054
+2046,no_job,price_floor,Lowest price AI reaches,-0.007
+2046,no_job,adoption,How fast firms adopt AI,0.477
+2046,no_job,tool_boost,Boost to people who use AI as a tool,-0.094
+2046,no_job,human_only,Work reserved for people,-0.107
+2046,no_job,oversight,Human supervision AI needs,-0.187
+2046,no_job,computing,Yearly growth of computing capacity,-0.059
+2046,no_job,human_made,Buyers' preference for human-made,-0.007
+2046,no_job,profits_abroad,AI profits going abroad,0.098
+2046,no_job,new_work,New kinds of work,-0.143
+2046,no_job,retraining,Time it takes to retrain,0.264
+2046,no_job,pay_falls,How easily pay falls,0.006
+2046,no_job,investment,How slowly firms expand,0.01
+2046,pay,level,How capable AI gets in the end,0.568
+2046,pay,halfway,Years from 2023 until it is halfway there,-0.122
+2046,pay,suddenness,How gradual the climb is,-0.01
+2046,pay,robot_lag,How much longer robots take than software,-0.169
+2046,pay,price_fall,Yearly fall in AI's price,-0.048
+2046,pay,price_floor,Lowest price AI reaches,-0.101
+2046,pay,adoption,How fast firms adopt AI,0.14
+2046,pay,tool_boost,Boost to people who use AI as a tool,0.112
+2046,pay,human_only,Work reserved for people,-0.046
+2046,pay,oversight,Human supervision AI needs,0.06
+2046,pay,computing,Yearly growth of computing capacity,0.62
+2046,pay,human_made,Buyers' preference for human-made,-0.015
+2046,pay,profits_abroad,AI profits going abroad,0.051
+2046,pay,new_work,New kinds of work,-0.102
+2046,pay,retraining,Time it takes to retrain,0.026
+2046,pay,pay_falls,How easily pay falls,0.022
+2046,pay,investment,How slowly firms expand,-0.089
+2046,low40,level,How capable AI gets in the end,0.596
+2046,low40,halfway,Years from 2023 until it is halfway there,-0.163
+2046,low40,suddenness,How gradual the climb is,-0.046
+2046,low40,robot_lag,How much longer robots take than software,-0.238
+2046,low40,price_fall,Yearly fall in AI's price,0.055
+2046,low40,price_floor,Lowest price AI reaches,-0.055
+2046,low40,adoption,How fast firms adopt AI,-0.058
+2046,low40,tool_boost,Boost to people who use AI as a tool,0.231
+2046,low40,human_only,Work reserved for people,0.176
+2046,low40,oversight,Human supervision AI needs,-0.086
+2046,low40,computing,Yearly growth of computing capacity,0.547
+2046,low40,human_made,Buyers' preference for human-made,-0.042
+2046,low40,profits_abroad,AI profits going abroad,0.029
+2046,low40,new_work,New kinds of work,-0.288
+2046,low40,retraining,Time it takes to retrain,-0.33
+2046,low40,pay_falls,How easily pay falls,0.002
+2046,low40,investment,How slowly firms expand,-0.085
+2046,labour_share,level,How capable AI gets in the end,-0.613
+2046,labour_share,halfway,Years from 2023 until it is halfway there,-0.051
+2046,labour_share,suddenness,How gradual the climb is,0.039
+2046,labour_share,robot_lag,How much longer robots take than software,-0.023
+2046,labour_share,price_fall,Yearly fall in AI's price,0.077
+2046,labour_share,price_floor,Lowest price AI reaches,0.031
+2046,labour_share,adoption,How fast firms adopt AI,-0.067
+2046,labour_share,tool_boost,Boost to people who use AI as a tool,0.021
+2046,labour_share,human_only,Work reserved for people,0.496
+2046,labour_share,oversight,Human supervision AI needs,0.464
+2046,labour_share,computing,Yearly growth of computing capacity,0.118
+2046,labour_share,human_made,Buyers' preference for human-made,-0.03
+2046,labour_share,profits_abroad,AI profits going abroad,-0.056
+2046,labour_share,new_work,New kinds of work,0.151
+2046,labour_share,retraining,Time it takes to retrain,0.062
+2046,labour_share,pay_falls,How easily pay falls,-0.025
+2046,labour_share,investment,How slowly firms expand,-0.081

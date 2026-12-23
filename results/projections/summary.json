@@ -1,0 +1,229 @@
+{
+ "futures": 330,
+ "thrown_out": [],
+ "without_ai": 120,
+ "households": 3000,
+ "per_group": {
+  "slow": 110,
+  "moderate": 110,
+  "rapid": 110
+ },
+ "odds": {
+  "slow": 0.386,
+  "moderate": 0.474,
+  "rapid": 0.14
+ },
+ "scales": {
+  "gdp": {
+   "average": 0.528,
+   "spread": 0.329
+  },
+  "unemployment": {
+   "average": 0.459,
+   "spread": 0.474
+  }
+ },
+ "by_kind": {
+  "gdp1": {
+   "bank": [
+    1.016,
+    0.377,
+    41
+   ],
+   "disaster": [
+    0.574,
+    0.397,
+    37
+   ],
+   "harvest": [
+    -0.371,
+    0.267,
+    21
+   ],
+   "energy": [
+    0.431,
+    0.131,
+    200
+   ],
+   "export": [
+    0.335,
+    0.366,
+    29
+   ],
+   "pandemic": [
+    0.722,
+    0.078,
+    59
+   ],
+   "war": [
+    0.891,
+    0.176,
+    13
+   ]
+  },
+  "du": {
+   "bank": [
+    1.547,
+    0.303,
+    35
+   ],
+   "disaster": [
+    -0.288,
+    0.514,
+    27
+   ],
+   "harvest": [
+    -0.366,
+    0.46,
+    14
+   ],
+   "energy": [
+    0.253,
+    0.13,
+    164
+   ],
+   "export": [
+    0.586,
+    0.306,
+    12
+   ],
+   "pandemic": [
+    0.483,
+    0.179,
+    53
+   ],
+   "war": [
+    0.791,
+    1.064,
+    2
+   ]
+  }
+ },
+ "counted": 0.6,
+ "normal": {
+  "gdp": {
+   "2036": 0.927,
+   "2046": 1.044
+  },
+  "unemployment": {
+   "2036": 6.841,
+   "2046": 7.323
+  },
+  "no_job": {
+   "2036": 10.332,
+   "2046": 11.102
+  },
+  "pay": {
+   "2036": 1.688,
+   "2046": 1.594
+  },
+  "low40": {
+   "2036": 1.022,
+   "2046": 1.037
+  },
+  "labour_share": {
+   "2036": 63.646,
+   "2046": 65.173
+  },
+  "ai_share": {
+   "2036": 0.0,
+   "2046": 0.0
+  },
+  "top10_income": {
+   "2036": 23.796,
+   "2046": 22.902
+  },
+  "inflation": {
+   "2036": 2.916,
+   "2046": 2.778
+  },
+  "debt": {
+   "2036": 48.599,
+   "2046": 39.789
+  },
+  "gdp_fixed_prices": {
+   "2036": 0.799,
+   "2046": 0.933
+  }
+ },
+ "luck_of_one_run": {
+  "gdp": 3.13,
+  "unemployment": 0.93,
+  "pay": 2.58,
+  "low40": 3.22
+ },
+ "risk": {
+  "slow 2036": {
+   "model: unemployment above 10%": 0.4,
+   "with past errors: unemployment above 10%": 0.27,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.193,
+   "model: more than a quarter out of work": 0.064,
+   "model: average pay lower than without AI": 0.0,
+   "model: poorest 40% can buy less than without AI": 0.155,
+   "model: poorest 40% can buy less than in 2026": 0.018
+  },
+  "slow 2046": {
+   "model: unemployment above 10%": 0.491,
+   "with past errors: unemployment above 10%": 0.342,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.195,
+   "model: more than a quarter out of work": 0.245,
+   "model: average pay lower than without AI": 0.045,
+   "model: poorest 40% can buy less than without AI": 0.3,
+   "model: poorest 40% can buy less than in 2026": 0.1
+  },
+  "moderate 2036": {
+   "model: unemployment above 10%": 0.836,
+   "with past errors: unemployment above 10%": 0.481,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.205,
+   "model: more than a quarter out of work": 0.491,
+   "model: average pay lower than without AI": 0.0,
+   "model: poorest 40% can buy less than without AI": 0.555,
+   "model: poorest 40% can buy less than in 2026": 0.218
+  },
+  "moderate 2046": {
+   "model: unemployment above 10%": 0.682,
+   "with past errors: unemployment above 10%": 0.42,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.2,
+   "model: more than a quarter out of work": 0.518,
+   "model: average pay lower than without AI": 0.173,
+   "model: poorest 40% can buy less than without AI": 0.6,
+   "model: poorest 40% can buy less than in 2026": 0.245
+  },
+  "rapid 2036": {
+   "model: unemployment above 10%": 0.982,
+   "with past errors: unemployment above 10%": 0.581,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.183,
+   "model: more than a quarter out of work": 0.809,
+   "model: average pay lower than without AI": 0.082,
+   "model: poorest 40% can buy less than without AI": 0.855,
+   "model: poorest 40% can buy less than in 2026": 0.636
+  },
+  "rapid 2046": {
+   "model: unemployment above 10%": 0.682,
+   "with past errors: unemployment above 10%": 0.416,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.178,
+   "model: more than a quarter out of work": 0.555,
+   "model: average pay lower than without AI": 0.436,
+   "model: poorest 40% can buy less than without AI": 0.755,
+   "model: poorest 40% can buy less than in 2026": 0.418
+  },
+  "all 2036": {
+   "model: unemployment above 10%": 0.688,
+   "with past errors: unemployment above 10%": 0.413,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.194,
+   "model: more than a quarter out of work": 0.371,
+   "model: average pay lower than without AI": 0.011,
+   "model: poorest 40% can buy less than without AI": 0.442,
+   "model: poorest 40% can buy less than in 2026": 0.2
+  },
+  "all 2046": {
+   "model: unemployment above 10%": 0.608,
+   "with past errors: unemployment above 10%": 0.389,
+   "without AI, ordinary ups and downs only: unemployment above 10%": 0.191,
+   "model: more than a quarter out of work": 0.418,
+   "model: average pay lower than without AI": 0.161,
+   "model: poorest 40% can buy less than without AI": 0.506,
+   "model: poorest 40% can buy less than in 2026": 0.213
+  }
+ }
+}

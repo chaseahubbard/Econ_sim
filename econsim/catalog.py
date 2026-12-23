@@ -96,3 +96,30 @@ SECTORS = {
 
 # Where the AI sector's hardware/energy spending lands.
 AI_SUPPLY_SECTORS = {"Manufactured goods": 0.6, "Housing & utilities": 0.4}
+
+# --------------------------------------------------------------------------------------
+# Extended model only
+# --------------------------------------------------------------------------------------
+# Share of a sector's unit cost that is (energy, imported inputs) in the starting economy.
+# Housing & utilities carries households' own heating and power bills.
+INPUT_SHARES = {
+    "Food & agriculture": (0.070, 0.15),
+    "Housing & utilities": (0.110, 0.11),
+    "Manufactured goods": (0.060, 0.34),
+    "Health & care": (0.020, 0.10),
+    "Education": (0.020, 0.04),
+    "Professional & financial": (0.010, 0.06),
+    "Media & digital": (0.015, 0.09),
+    "Hospitality & leisure": (0.035, 0.11),
+}
+NEW_SECTOR_INPUTS = (0.015, 0.10)
+
+# What the rest of the world buys, what firms buy when they invest, what energy producers buy,
+# and what defence money is spent on.
+EXPORT_SECTORS = {"Manufactured goods": 0.50, "Professional & financial": 0.18, "Media & digital": 0.12,
+                  "Food & agriculture": 0.10, "Hospitality & leisure": 0.10}
+CAPITAL_SECTORS = {"Manufactured goods": 0.42, "Housing & utilities": 0.38, "Professional & financial": 0.12,
+                   "Media & digital": 0.08}
+ENERGY_SUPPLY_SECTORS = {"Manufactured goods": 0.45, "Housing & utilities": 0.35, "Professional & financial": 0.20}
+DEFENCE_SECTORS = {"Manufactured goods": 0.65, "Professional & financial": 0.20, "Food & agriculture": 0.05,
+                   "Health & care": 0.10}

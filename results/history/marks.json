@@ -1,0 +1,601 @@
+{
+ "held": {
+  "events": 78,
+  "best_possible": {
+   "all": 39.26,
+   "war": 48.38,
+   "bank": 46.54,
+   "disaster": 29.73,
+   "harvest": 28.6,
+   "energy": 0.74,
+   "export": 39.32,
+   "pandemic": 57.88
+  },
+  "predictors": {
+   "model before tuning": {
+    "mark": 5.58,
+    "range": [
+     -9.4,
+     18.1
+    ],
+    "by_target": {
+     "gdp0": 15.47,
+     "gdp1": -0.37,
+     "du": -32.53,
+     "dpi": 3.69
+    },
+    "by_kind": {
+     "war": -67.05,
+     "bank": 20.37,
+     "disaster": -0.05,
+     "harvest": -45.49,
+     "energy": -3.61,
+     "export": 16.04,
+     "pandemic": 49.53
+    },
+    "order": 52.55,
+    "order_range": [
+     42.3,
+     61.7
+    ],
+    "pairs": 294,
+    "swapped": 0.69,
+    "mean_error": {
+     "gdp0": 3.91,
+     "gdp1": 8.25,
+     "du": 2.14,
+     "dpi": 3.35
+    }
+   },
+   "tuned model": {
+    "mark": 10.73,
+    "range": [
+     0.6,
+     19.7
+    ],
+    "by_target": {
+     "gdp0": 21.08,
+     "gdp1": 4.5,
+     "du": -25.65,
+     "dpi": 5.05
+    },
+    "by_kind": {
+     "war": -53.55,
+     "bank": 20.79,
+     "disaster": 0.72,
+     "harvest": -16.02,
+     "energy": 1.4,
+     "export": 14.8,
+     "pandemic": 48.3
+    },
+    "order": 58.67,
+    "order_range": [
+     48.5,
+     68.2
+    ],
+    "pairs": 294,
+    "swapped": 6.86,
+    "mean_error": {
+     "gdp0": 3.65,
+     "gdp1": 7.85,
+     "du": 2.03,
+     "dpi": 3.3
+    }
+   },
+   "usual effect": {
+    "mark": 3.49,
+    "range": [
+     -8.8,
+     14.6
+    ],
+    "by_target": {
+     "gdp0": -9.28,
+     "gdp1": 11.18,
+     "du": -8.38,
+     "dpi": -21.18
+    },
+    "by_kind": {
+     "war": -138.09,
+     "bank": 32.61,
+     "disaster": -5.23,
+     "harvest": -0.32,
+     "energy": -8.38,
+     "export": 6.68,
+     "pandemic": 42.3
+    },
+    "order": 50.0,
+    "order_range": [
+     50.0,
+     50.0
+    ],
+    "pairs": 294,
+    "swapped": 3.49,
+    "mean_error": {
+     "gdp0": 5.06,
+     "gdp1": 7.3,
+     "du": 1.75,
+     "dpi": 4.21
+    }
+   },
+   "straight line": {
+    "mark": 5.91,
+    "range": [
+     -5.1,
+     16.0
+    ],
+    "by_target": {
+     "gdp0": 2.03,
+     "gdp1": 8.24,
+     "du": -52.53,
+     "dpi": -34.13
+    },
+    "by_kind": {
+     "war": -78.87,
+     "bank": 16.06,
+     "disaster": -11.13,
+     "harvest": 2.35,
+     "energy": -3.64,
+     "export": 9.09,
+     "pandemic": 42.54
+    },
+    "order": 44.73,
+    "order_range": [
+     35.3,
+     54.1
+    ],
+    "pairs": 294,
+    "swapped": 1.46,
+    "mean_error": {
+     "gdp0": 4.53,
+     "gdp1": 7.54,
+     "du": 2.47,
+     "dpi": 4.66
+    }
+   },
+   "model + line": {
+    "mark": 10.95,
+    "range": [
+     0.6,
+     20.4
+    ],
+    "by_target": {
+     "gdp0": 15.35,
+     "gdp1": 8.3,
+     "du": -18.17,
+     "dpi": -8.88
+    },
+    "by_kind": {
+     "war": -62.37,
+     "bank": 26.35,
+     "disaster": -3.14,
+     "harvest": -6.75,
+     "energy": 0.27,
+     "export": 12.4,
+     "pandemic": 47.05
+    },
+    "order": 52.72,
+    "order_range": [
+     43.0,
+     63.0
+    ],
+    "pairs": 294,
+    "swapped": 6.93,
+    "mean_error": {
+     "gdp0": 3.92,
+     "gdp1": 7.53,
+     "du": 1.91,
+     "dpi": 3.79
+    }
+   }
+  },
+  "leads": {
+   "model before tuning - tuned model": [
+    -11.7,
+    0.2
+   ],
+   "model before tuning - usual effect": [
+    -9.3,
+    12.3
+   ],
+   "model before tuning - straight line": [
+    -10.9,
+    8.7
+   ],
+   "model before tuning - model + line": [
+    -13.8,
+    1.6
+   ],
+   "tuned model - model before tuning": [
+    -0.2,
+    11.7
+   ],
+   "tuned model - usual effect": [
+    -0.6,
+    15.3
+   ],
+   "tuned model - straight line": [
+    -1.4,
+    10.9
+   ],
+   "tuned model - model + line": [
+    -3.5,
+    2.8
+   ],
+   "usual effect - model before tuning": [
+    -12.3,
+    9.3
+   ],
+   "usual effect - tuned model": [
+    -15.3,
+    0.6
+   ],
+   "usual effect - straight line": [
+    -9.9,
+    4.5
+   ],
+   "usual effect - model + line": [
+    -14.8,
+    -0.7
+   ],
+   "straight line - model before tuning": [
+    -8.7,
+    10.9
+   ],
+   "straight line - tuned model": [
+    -10.9,
+    1.4
+   ],
+   "straight line - usual effect": [
+    -4.5,
+    9.9
+   ],
+   "straight line - model + line": [
+    -8.5,
+    -1.7
+   ],
+   "model + line - model before tuning": [
+    -1.6,
+    13.8
+   ],
+   "model + line - tuned model": [
+    -2.8,
+    3.5
+   ],
+   "model + line - usual effect": [
+    0.7,
+    14.8
+   ],
+   "model + line - straight line": [
+    1.7,
+    8.5
+   ]
+  }
+ },
+ "tuning": {
+  "events": 78,
+  "best_possible": {
+   "all": 38.71,
+   "war": 76.41,
+   "bank": 34.91,
+   "disaster": -8.08,
+   "harvest": 24.7,
+   "energy": -9.73,
+   "export": 55.35,
+   "pandemic": 39.14
+  },
+  "predictors": {
+   "model before tuning": {
+    "mark": 16.41,
+    "range": [
+     5.3,
+     26.8
+    ],
+    "by_target": {
+     "gdp0": 26.18,
+     "gdp1": 7.83,
+     "du": -2.54,
+     "dpi": 13.56
+    },
+    "by_kind": {
+     "war": 23.84,
+     "bank": 25.75,
+     "disaster": -1.1,
+     "harvest": -14.63,
+     "energy": -2.16,
+     "export": 10.57,
+     "pandemic": 50.05
+    },
+    "order": 55.49,
+    "order_range": [
+     45.0,
+     65.3
+    ],
+    "pairs": 273,
+    "swapped": 8.36,
+    "mean_error": {
+     "gdp0": 4.29,
+     "gdp1": 6.33,
+     "du": 2.02,
+     "dpi": 3.08
+    }
+   },
+   "tuned model": {
+    "mark": 18.95,
+    "range": [
+     9.1,
+     28.2
+    ],
+    "by_target": {
+     "gdp0": 24.52,
+     "gdp1": 14.05,
+     "du": 3.75,
+     "dpi": 19.2
+    },
+    "by_kind": {
+     "war": 21.32,
+     "bank": 27.57,
+     "disaster": -4.74,
+     "harvest": -4.14,
+     "energy": 1.14,
+     "export": 11.17,
+     "pandemic": 58.61
+    },
+    "order": 59.34,
+    "order_range": [
+     49.8,
+     68.3
+    ],
+    "pairs": 273,
+    "swapped": 11.43,
+    "mean_error": {
+     "gdp0": 4.38,
+     "gdp1": 5.9,
+     "du": 1.89,
+     "dpi": 2.88
+    }
+   },
+   "usual effect": {
+    "mark": 25.04,
+    "range": [
+     12.3,
+     35.7
+    ],
+    "by_target": {
+     "gdp0": 32.35,
+     "gdp1": 18.61,
+     "du": 22.43,
+     "dpi": 21.4
+    },
+    "by_kind": {
+     "war": 32.76,
+     "bank": 37.27,
+     "disaster": 1.39,
+     "harvest": 0.16,
+     "energy": 16.41,
+     "export": 4.6,
+     "pandemic": 65.28
+    },
+    "order": 50.0,
+    "order_range": [
+     50.0,
+     50.0
+    ],
+    "pairs": 273,
+    "swapped": 25.04,
+    "mean_error": {
+     "gdp0": 3.93,
+     "gdp1": 5.59,
+     "du": 1.53,
+     "dpi": 2.8
+    }
+   },
+   "straight line": {
+    "mark": 31.34,
+    "range": [
+     19.2,
+     42.0
+    ],
+    "by_target": {
+     "gdp0": 38.94,
+     "gdp1": 24.67,
+     "du": 21.01,
+     "dpi": 29.43
+    },
+    "by_kind": {
+     "war": 54.86,
+     "bank": 42.73,
+     "disaster": 15.97,
+     "harvest": 0.61,
+     "energy": 3.73,
+     "export": 14.65,
+     "pandemic": 58.29
+    },
+    "order": 55.31,
+    "order_range": [
+     46.3,
+     64.7
+    ],
+    "pairs": 273,
+    "swapped": 14.95,
+    "mean_error": {
+     "gdp0": 3.55,
+     "gdp1": 5.17,
+     "du": 1.55,
+     "dpi": 2.51
+    }
+   },
+   "model + line": {
+    "mark": 26.35,
+    "range": [
+     16.3,
+     35.6
+    ],
+    "by_target": {
+     "gdp0": 32.94,
+     "gdp1": 20.55,
+     "du": 14.62,
+     "dpi": 27.6
+    },
+    "by_kind": {
+     "war": 38.14,
+     "bank": 38.16,
+     "disaster": 7.04,
+     "harvest": -1.37,
+     "energy": 2.56,
+     "export": 13.8,
+     "pandemic": 60.94
+    },
+    "order": 66.3,
+    "order_range": [
+     57.3,
+     74.9
+    ],
+    "pairs": 273,
+    "swapped": 15.02,
+    "mean_error": {
+     "gdp0": 3.9,
+     "gdp1": 5.46,
+     "du": 1.68,
+     "dpi": 2.58
+    }
+   }
+  },
+  "leads": {
+   "model before tuning - tuned model": [
+    -6.2,
+    0.5
+   ],
+   "model before tuning - usual effect": [
+    -19.6,
+    2.1
+   ],
+   "model before tuning - straight line": [
+    -23.3,
+    -6.1
+   ],
+   "model before tuning - model + line": [
+    -15.0,
+    -5.1
+   ],
+   "tuned model - model before tuning": [
+    -0.5,
+    6.2
+   ],
+   "tuned model - usual effect": [
+    -16.6,
+    4.9
+   ],
+   "tuned model - straight line": [
+    -20.3,
+    -3.4
+   ],
+   "tuned model - model + line": [
+    -11.3,
+    -3.1
+   ],
+   "usual effect - model before tuning": [
+    -2.1,
+    19.6
+   ],
+   "usual effect - tuned model": [
+    -4.9,
+    16.6
+   ],
+   "usual effect - straight line": [
+    -14.3,
+    1.8
+   ],
+   "usual effect - model + line": [
+    -9.9,
+    7.1
+   ],
+   "straight line - model before tuning": [
+    6.1,
+    23.3
+   ],
+   "straight line - tuned model": [
+    3.4,
+    20.3
+   ],
+   "straight line - usual effect": [
+    -1.8,
+    14.3
+   ],
+   "straight line - model + line": [
+    0.3,
+    9.2
+   ],
+   "model + line - model before tuning": [
+    5.1,
+    15.0
+   ],
+   "model + line - tuned model": [
+    3.1,
+    11.3
+   ],
+   "model + line - usual effect": [
+    -7.1,
+    9.9
+   ],
+   "model + line - straight line": [
+    -9.2,
+    -0.3
+   ]
+  }
+ },
+ "misses": {
+  "gdp0": {
+   "p10": -5.68,
+   "p25": -1.22,
+   "p50": 0.27,
+   "p75": 2.58,
+   "p90": 6.74
+  },
+  "gdp1": {
+   "p10": -10.39,
+   "p25": -3.15,
+   "p50": 1.14,
+   "p75": 8.54,
+   "p90": 15.88
+  },
+  "du": {
+   "p10": -4.78,
+   "p25": -2.39,
+   "p50": -1.13,
+   "p75": -0.08,
+   "p90": 0.97
+  },
+  "dpi": {
+   "p10": -5.46,
+   "p25": -2.22,
+   "p50": -0.04,
+   "p75": 0.55,
+   "p90": 2.56
+  }
+ },
+ "run": {
+  "seeds": 2,
+  "first_seed": 100,
+  "households": 3000,
+  "strength": {
+   "energy": 0.45,
+   "export": 0.75,
+   "harvest": 0.25,
+   "disaster": 1.0,
+   "bank": 1.0,
+   "boom": 0.5,
+   "currency": 0.2,
+   "war": 0.75,
+   "war_after": 1.0,
+   "pandemic": 0.75,
+   "travel": 0.35,
+   "adapted": 0.35
+  },
+  "structure": {
+   "macro": {
+    "invest_months": 12.0
+   }
+  },
+  "tuned_on": 78
+ }
+}

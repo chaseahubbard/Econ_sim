@@ -1,0 +1,1149 @@
+{
+ "fresh": {
+  "events": 406,
+  "counts": {
+   "war": 13,
+   "bank": 41,
+   "disaster": 39,
+   "harvest": 23,
+   "energy": 200,
+   "export": 31,
+   "pandemic": 59
+  },
+  "best_possible": {
+   "all": 41.79,
+   "war": 70.44,
+   "bank": 52.86,
+   "disaster": -19.68,
+   "harvest": 36.68,
+   "energy": 6.76,
+   "export": 46.46,
+   "pandemic": 47.19
+  },
+  "predictors": {
+   "round-two model": {
+    "mark": 25.22,
+    "range": [
+     17.8,
+     32.1
+    ],
+    "plain_mark": 22.0,
+    "plain_range": [
+     16.8,
+     26.8
+    ],
+    "by_target": {
+     "gdp0": 27.62,
+     "gdp1": 23.52,
+     "du": 10.4,
+     "dpi": 2.16
+    },
+    "by_kind": {
+     "war": 33.42,
+     "bank": 30.65,
+     "disaster": -12.2,
+     "harvest": 16.6,
+     "energy": 8.59,
+     "export": 18.2,
+     "pandemic": 49.75
+    },
+    "du_range": [
+     4.5,
+     15.9
+    ],
+    "order": 59.64,
+    "order_range": [
+     55.2,
+     63.9
+    ],
+    "pairs": 16756,
+    "order_full": 69.95,
+    "order_full_range": [
+     66.0,
+     73.6
+    ],
+    "kind_range": {
+     "war": [
+      -12.1,
+      60.3
+     ],
+     "bank": [
+      23.4,
+      37.3
+     ],
+     "disaster": [
+      -34.1,
+      4.8
+     ],
+     "harvest": [
+      -4.3,
+      32.1
+     ],
+     "energy": [
+      1.9,
+      15.2
+     ],
+     "export": [
+      5.3,
+      30.7
+     ],
+     "pandemic": [
+      38.2,
+      58.7
+     ]
+    }
+   },
+   "round-one model": {
+    "mark": 24.79,
+    "range": [
+     18.3,
+     30.9
+    ],
+    "plain_mark": 22.52,
+    "plain_range": [
+     17.6,
+     27.2
+    ],
+    "by_target": {
+     "gdp0": 25.07,
+     "gdp1": 24.59,
+     "du": 2.98,
+     "dpi": 3.01
+    },
+    "by_kind": {
+     "war": 20.93,
+     "bank": 36.47,
+     "disaster": -12.2,
+     "harvest": 16.6,
+     "energy": 8.59,
+     "export": 18.2,
+     "pandemic": 52.83
+    },
+    "du_range": [
+     -10.8,
+     15.0
+    ],
+    "order": 59.79,
+    "order_range": [
+     55.3,
+     64.2
+    ],
+    "pairs": 16756,
+    "order_full": 70.04,
+    "order_full_range": [
+     66.1,
+     73.8
+    ],
+    "kind_range": {
+     "war": [
+      -19.7,
+      44.7
+     ],
+     "bank": [
+      25.4,
+      46.3
+     ],
+     "disaster": [
+      -34.1,
+      4.8
+     ],
+     "harvest": [
+      -4.3,
+      32.1
+     ],
+     "energy": [
+      1.9,
+      15.2
+     ],
+     "export": [
+      5.3,
+      30.7
+     ],
+     "pandemic": [
+      43.4,
+      60.6
+     ]
+    }
+   },
+   "usual effect": {
+    "mark": 21.51,
+    "range": [
+     17.0,
+     26.1
+    ],
+    "plain_mark": 18.89,
+    "plain_range": [
+     14.5,
+     23.0
+    ],
+    "by_target": {
+     "gdp0": 22.52,
+     "gdp1": 20.79,
+     "du": 12.87,
+     "dpi": 1.25
+    },
+    "by_kind": {
+     "war": 7.78,
+     "bank": 40.84,
+     "disaster": -12.42,
+     "harvest": 16.67,
+     "energy": 4.18,
+     "export": 18.06,
+     "pandemic": 44.35
+    },
+    "du_range": [
+     6.6,
+     18.6
+    ],
+    "order": 50.0,
+    "order_range": [
+     50.0,
+     50.0
+    ],
+    "pairs": 16756,
+    "order_full": 68.49,
+    "order_full_range": [
+     64.4,
+     72.3
+    ],
+    "kind_range": {
+     "war": [
+      -1.6,
+      16.7
+     ],
+     "bank": [
+      29.0,
+      50.2
+     ],
+     "disaster": [
+      -33.4,
+      4.1
+     ],
+     "harvest": [
+      -0.4,
+      29.6
+     ],
+     "energy": [
+      -1.3,
+      9.7
+     ],
+     "export": [
+      5.9,
+      29.7
+     ],
+     "pandemic": [
+      33.6,
+      52.9
+     ]
+    }
+   },
+   "straight line": {
+    "mark": 20.13,
+    "range": [
+     13.9,
+     25.9
+    ],
+    "plain_mark": 17.52,
+    "plain_range": [
+     12.3,
+     22.4
+    ],
+    "by_target": {
+     "gdp0": 20.28,
+     "gdp1": 20.02,
+     "du": 13.77,
+     "dpi": 1.85
+    },
+    "by_kind": {
+     "war": 15.11,
+     "bank": 38.3,
+     "disaster": -22.38,
+     "harvest": 12.63,
+     "energy": 3.55,
+     "export": 14.05,
+     "pandemic": 43.6
+    },
+    "du_range": [
+     6.8,
+     20.1
+    ],
+    "order": 41.67,
+    "order_range": [
+     37.1,
+     46.1
+    ],
+    "pairs": 16756,
+    "order_full": 66.31,
+    "order_full_range": [
+     61.8,
+     70.5
+    ],
+    "kind_range": {
+     "war": [
+      -14.4,
+      32.0
+     ],
+     "bank": [
+      24.2,
+      50.0
+     ],
+     "disaster": [
+      -47.1,
+      -2.2
+     ],
+     "harvest": [
+      -3.8,
+      25.6
+     ],
+     "energy": [
+      -2.0,
+      9.0
+     ],
+     "export": [
+      -4.6,
+      30.2
+     ],
+     "pandemic": [
+      31.5,
+      53.4
+     ]
+    }
+   },
+   "drift alone": {
+    "mark": 3.11,
+    "range": [
+     -0.7,
+     6.9
+    ],
+    "plain_mark": 4.64,
+    "plain_range": [
+     1.5,
+     7.7
+    ],
+    "by_target": {
+     "gdp0": 0.21,
+     "gdp1": 5.15,
+     "du": 2.14,
+     "dpi": -3.51
+    },
+    "by_kind": {
+     "war": -13.53,
+     "bank": 12.19,
+     "disaster": -14.89,
+     "harvest": 17.02,
+     "energy": 9.84,
+     "export": 11.99,
+     "pandemic": -6.02
+    },
+    "du_range": [
+     -3.7,
+     7.4
+    ],
+    "order": 68.49,
+    "order_range": [
+     64.4,
+     72.3
+    ],
+    "pairs": 16756,
+    "order_full": 68.49,
+    "order_full_range": [
+     64.4,
+     72.3
+    ],
+    "kind_range": {
+     "war": [
+      -22.8,
+      -4.1
+     ],
+     "bank": [
+      5.8,
+      18.4
+     ],
+     "disaster": [
+      -36.5,
+      2.0
+     ],
+     "harvest": [
+      0.1,
+      30.1
+     ],
+     "energy": [
+      4.8,
+      14.9
+     ],
+     "export": [
+      1.7,
+      22.5
+     ],
+     "pandemic": [
+      -11.1,
+      -1.4
+     ]
+    }
+   },
+   "model + line": {
+    "mark": 25.25,
+    "range": [
+     19.0,
+     31.1
+    ],
+    "plain_mark": 23.16,
+    "plain_range": [
+     18.2,
+     27.7
+    ],
+    "by_target": {
+     "gdp0": 25.99,
+     "gdp1": 24.72,
+     "du": 14.18,
+     "dpi": 3.85
+    },
+    "by_kind": {
+     "war": 24.4,
+     "bank": 40.78,
+     "disaster": -14.47,
+     "harvest": 15.94,
+     "energy": 10.67,
+     "export": 16.73,
+     "pandemic": 48.97
+    },
+    "du_range": [
+     8.3,
+     19.7
+    ],
+    "order": 69.19,
+    "order_range": [
+     65.1,
+     72.9
+    ],
+    "pairs": 16756,
+    "order_full": 69.19,
+    "order_full_range": [
+     65.1,
+     72.9
+    ],
+    "kind_range": {
+     "war": [
+      -13.2,
+      45.9
+     ],
+     "bank": [
+      31.1,
+      49.4
+     ],
+     "disaster": [
+      -35.4,
+      1.7
+     ],
+     "harvest": [
+      -1.9,
+      28.8
+     ],
+     "energy": [
+      5.3,
+      16.0
+     ],
+     "export": [
+      1.4,
+      31.0
+     ],
+     "pandemic": [
+      37.4,
+      58.0
+     ]
+    }
+   },
+   "round-one model, no drift": {
+    "mark": 19.46,
+    "range": [
+     12.5,
+     25.7
+    ],
+    "plain_mark": 17.62,
+    "plain_range": [
+     13.0,
+     22.0
+    ],
+    "by_target": {
+     "gdp0": 21.89,
+     "gdp1": 17.74,
+     "du": -9.71,
+     "dpi": 5.29
+    },
+    "by_kind": {
+     "war": 25.31,
+     "bank": 31.56,
+     "disaster": 4.18,
+     "harvest": -0.95,
+     "energy": 3.15,
+     "export": 0.05,
+     "pandemic": 49.78
+    },
+    "du_range": [
+     -24.4,
+     3.3
+    ],
+    "order": 59.79,
+    "order_range": [
+     55.3,
+     64.2
+    ],
+    "pairs": 16756,
+    "order_full": 59.79,
+    "order_full_range": [
+     55.3,
+     64.2
+    ],
+    "kind_range": {
+     "war": [
+      -22.9,
+      51.1
+     ],
+     "bank": [
+      21.3,
+      41.1
+     ],
+     "disaster": [
+      -0.4,
+      9.3
+     ],
+     "harvest": [
+      -10.8,
+      6.8
+     ],
+     "energy": [
+      -1.2,
+      7.5
+     ],
+     "export": [
+      -10.5,
+      8.8
+     ],
+     "pandemic": [
+      41.2,
+      57.0
+     ]
+    }
+   }
+  },
+  "leads": {
+   "round-two model - round-one model": [
+    -2.9,
+    3.7
+   ],
+   "round-two model - usual effect": [
+    -3.9,
+    10.9
+   ],
+   "round-two model - straight line": [
+    0.2,
+    9.9
+   ],
+   "round-two model - drift alone": [
+    14.9,
+    28.9
+   ],
+   "round-two model - model + line": [
+    -2.5,
+    2.4
+   ],
+   "round-two model - round-one model, no drift": [
+    1.2,
+    10.4
+   ]
+  },
+  "plain_leads": {
+   "round-two model - round-one model": [
+    -2.5,
+    1.4
+   ],
+   "round-two model - usual effect": [
+    -1.2,
+    7.5
+   ],
+   "round-two model - straight line": [
+    0.7,
+    8.2
+   ],
+   "round-two model - drift alone": [
+    12.6,
+    22.1
+   ],
+   "round-two model - model + line": [
+    -3.2,
+    0.9
+   ],
+   "round-two model - round-one model, no drift": [
+    1.0,
+    7.6
+   ]
+  }
+ },
+ "strict": {
+  "events": 136,
+  "counts": {
+   "war": 13,
+   "bank": 30,
+   "disaster": 39,
+   "harvest": 23,
+   "energy": 0,
+   "export": 31,
+   "pandemic": 0
+  },
+  "best_possible": {
+   "all": 44.59,
+   "war": 70.44,
+   "bank": 50.8,
+   "disaster": -19.68,
+   "harvest": 36.68,
+   "energy": NaN,
+   "export": 46.46,
+   "pandemic": NaN
+  },
+  "predictors": {
+   "round-two model": {
+    "mark": 19.87,
+    "range": [
+     9.1,
+     29.2
+    ],
+    "plain_mark": 18.29,
+    "plain_range": [
+     8.9,
+     26.8
+    ],
+    "by_target": {
+     "gdp0": 16.62,
+     "gdp1": 21.9,
+     "du": 17.94,
+     "dpi": 1.17
+    },
+    "by_kind": {
+     "war": 33.42,
+     "bank": 24.19,
+     "disaster": -12.2,
+     "harvest": 16.6,
+     "export": 18.2
+    },
+    "du_range": [
+     9.7,
+     25.4
+    ],
+    "order": 57.45,
+    "order_range": [
+     50.9,
+     64.0
+    ],
+    "pairs": 1275,
+    "order_full": 68.0,
+    "order_full_range": [
+     61.0,
+     74.2
+    ],
+    "kind_range": {
+     "war": [
+      -12.1,
+      60.3
+     ],
+     "bank": [
+      14.6,
+      32.1
+     ],
+     "disaster": [
+      -34.1,
+      4.8
+     ],
+     "harvest": [
+      -4.3,
+      32.1
+     ],
+     "export": [
+      5.3,
+      30.7
+     ]
+    }
+   },
+   "round-one model": {
+    "mark": 17.5,
+    "range": [
+     7.7,
+     25.7
+    ],
+    "plain_mark": 16.42,
+    "plain_range": [
+     7.4,
+     24.3
+    ],
+    "by_target": {
+     "gdp0": 10.81,
+     "gdp1": 21.7,
+     "du": 10.01,
+     "dpi": 2.13
+    },
+    "by_kind": {
+     "war": 20.93,
+     "bank": 26.26,
+     "disaster": -12.2,
+     "harvest": 16.6,
+     "export": 18.2
+    },
+    "du_range": [
+     -9.9,
+     24.9
+    ],
+    "order": 56.55,
+    "order_range": [
+     49.8,
+     63.2
+    ],
+    "pairs": 1275,
+    "order_full": 68.82,
+    "order_full_range": [
+     61.5,
+     75.3
+    ],
+    "kind_range": {
+     "war": [
+      -19.7,
+      44.7
+     ],
+     "bank": [
+      13.1,
+      37.8
+     ],
+     "disaster": [
+      -34.1,
+      4.8
+     ],
+     "harvest": [
+      -4.3,
+      32.1
+     ],
+     "export": [
+      5.3,
+      30.7
+     ]
+    }
+   },
+   "usual effect": {
+    "mark": 15.68,
+    "range": [
+     9.5,
+     21.7
+    ],
+    "plain_mark": 15.14,
+    "plain_range": [
+     8.4,
+     21.1
+    ],
+    "by_target": {
+     "gdp0": 12.25,
+     "gdp1": 17.83,
+     "du": 18.51,
+     "dpi": 0.57
+    },
+    "by_kind": {
+     "war": 7.78,
+     "bank": 31.18,
+     "disaster": -12.42,
+     "harvest": 16.67,
+     "export": 18.06
+    },
+    "du_range": [
+     9.2,
+     26.7
+    ],
+    "order": 50.0,
+    "order_range": [
+     50.0,
+     50.0
+    ],
+    "pairs": 1275,
+    "order_full": 66.59,
+    "order_full_range": [
+     59.4,
+     72.8
+    ],
+    "kind_range": {
+     "war": [
+      -1.6,
+      16.7
+     ],
+     "bank": [
+      15.4,
+      43.6
+     ],
+     "disaster": [
+      -33.4,
+      4.1
+     ],
+     "harvest": [
+      -0.4,
+      29.6
+     ],
+     "export": [
+      5.9,
+      29.7
+     ]
+    }
+   },
+   "straight line": {
+    "mark": 14.29,
+    "range": [
+     5.5,
+     22.0
+    ],
+    "plain_mark": 13.13,
+    "plain_range": [
+     4.0,
+     20.8
+    ],
+    "by_target": {
+     "gdp0": 7.31,
+     "gdp1": 18.67,
+     "du": 15.26,
+     "dpi": 0.35
+    },
+    "by_kind": {
+     "war": 15.11,
+     "bank": 29.52,
+     "disaster": -22.38,
+     "harvest": 12.63,
+     "export": 14.05
+    },
+    "du_range": [
+     5.0,
+     23.7
+    ],
+    "order": 50.75,
+    "order_range": [
+     43.9,
+     58.2
+    ],
+    "pairs": 1275,
+    "order_full": 68.12,
+    "order_full_range": [
+     61.4,
+     74.5
+    ],
+    "kind_range": {
+     "war": [
+      -14.4,
+      32.0
+     ],
+     "bank": [
+      12.8,
+      43.3
+     ],
+     "disaster": [
+      -47.1,
+      -2.2
+     ],
+     "harvest": [
+      -3.8,
+      25.6
+     ],
+     "export": [
+      -4.6,
+      30.2
+     ]
+    }
+   },
+   "drift alone": {
+    "mark": 3.91,
+    "range": [
+     -1.3,
+     9.2
+    ],
+    "plain_mark": 3.71,
+    "plain_range": [
+     -1.8,
+     9.0
+    ],
+    "by_target": {
+     "gdp0": 0.11,
+     "gdp1": 6.29,
+     "du": 8.56,
+     "dpi": -3.93
+    },
+    "by_kind": {
+     "war": -13.53,
+     "bank": 10.73,
+     "disaster": -14.89,
+     "harvest": 17.02,
+     "export": 11.99
+    },
+    "du_range": [
+     0.6,
+     15.8
+    ],
+    "order": 66.59,
+    "order_range": [
+     59.4,
+     72.8
+    ],
+    "pairs": 1275,
+    "order_full": 66.59,
+    "order_full_range": [
+     59.4,
+     72.8
+    ],
+    "kind_range": {
+     "war": [
+      -22.8,
+      -4.1
+     ],
+     "bank": [
+      3.2,
+      18.1
+     ],
+     "disaster": [
+      -36.5,
+      2.0
+     ],
+     "harvest": [
+      0.1,
+      30.1
+     ],
+     "export": [
+      1.7,
+      22.5
+     ]
+    }
+   },
+   "model + line": {
+    "mark": 18.73,
+    "range": [
+     9.4,
+     26.6
+    ],
+    "plain_mark": 17.47,
+    "plain_range": [
+     8.8,
+     24.9
+    ],
+    "by_target": {
+     "gdp0": 13.36,
+     "gdp1": 22.09,
+     "du": 18.77,
+     "dpi": 2.13
+    },
+    "by_kind": {
+     "war": 24.4,
+     "bank": 30.55,
+     "disaster": -14.47,
+     "harvest": 15.94,
+     "export": 16.73
+    },
+    "du_range": [
+     10.1,
+     26.2
+    ],
+    "order": 69.02,
+    "order_range": [
+     61.9,
+     75.4
+    ],
+    "pairs": 1275,
+    "order_full": 69.02,
+    "order_full_range": [
+     61.9,
+     75.4
+    ],
+    "kind_range": {
+     "war": [
+      -13.2,
+      45.9
+     ],
+     "bank": [
+      18.3,
+      40.9
+     ],
+     "disaster": [
+      -35.4,
+      1.7
+     ],
+     "harvest": [
+      -1.9,
+      28.8
+     ],
+     "export": [
+      1.4,
+      31.0
+     ]
+    }
+   },
+   "round-one model, no drift": {
+    "mark": 11.83,
+    "range": [
+     1.0,
+     20.8
+    ],
+    "plain_mark": 11.33,
+    "plain_range": [
+     2.5,
+     19.3
+    ],
+    "by_target": {
+     "gdp0": 7.78,
+     "gdp1": 14.38,
+     "du": -1.2,
+     "dpi": 5.04
+    },
+    "by_kind": {
+     "war": 25.31,
+     "bank": 22.12,
+     "disaster": 4.18,
+     "harvest": -0.95,
+     "export": 0.05
+    },
+    "du_range": [
+     -21.8,
+     15.1
+    ],
+    "order": 56.55,
+    "order_range": [
+     49.8,
+     63.2
+    ],
+    "pairs": 1275,
+    "order_full": 56.55,
+    "order_full_range": [
+     49.8,
+     63.2
+    ],
+    "kind_range": {
+     "war": [
+      -22.9,
+      51.1
+     ],
+     "bank": [
+      9.5,
+      33.2
+     ],
+     "disaster": [
+      -0.4,
+      9.3
+     ],
+     "harvest": [
+      -10.8,
+      6.8
+     ],
+     "export": [
+      -10.5,
+      8.8
+     ]
+    }
+   }
+  },
+  "leads": {
+   "round-two model - round-one model": [
+    -2.0,
+    6.8
+   ],
+   "round-two model - usual effect": [
+    -6.6,
+    14.0
+   ],
+   "round-two model - straight line": [
+    -1.0,
+    12.0
+   ],
+   "round-two model - drift alone": [
+    5.6,
+    25.5
+   ],
+   "round-two model - model + line": [
+    -2.2,
+    4.3
+   ],
+   "round-two model - round-one model, no drift": [
+    1.7,
+    14.4
+   ]
+  },
+  "plain_leads": {
+   "round-two model - round-one model": [
+    -2.2,
+    6.1
+   ],
+   "round-two model - usual effect": [
+    -5.9,
+    12.0
+   ],
+   "round-two model - straight line": [
+    -1.2,
+    11.6
+   ],
+   "round-two model - drift alone": [
+    5.6,
+    23.6
+   ],
+   "round-two model - model + line": [
+    -2.5,
+    4.2
+   ],
+   "round-two model - round-one model, no drift": [
+    0.8,
+    13.0
+   ]
+  }
+ },
+ "misses": {
+  "gdp0": {
+   "p10": -4.97,
+   "p25": -1.96,
+   "p50": 0.16,
+   "p75": 1.95,
+   "p90": 4.12
+  },
+  "gdp1": {
+   "p10": -7.72,
+   "p25": -3.23,
+   "p50": 0.43,
+   "p75": 3.58,
+   "p90": 6.72
+  },
+  "du": {
+   "p10": -2.39,
+   "p25": -1.37,
+   "p50": -0.32,
+   "p75": 0.73,
+   "p90": 2.85
+  },
+  "dpi": {
+   "p10": -2.17,
+   "p25": -1.04,
+   "p50": 0.3,
+   "p75": 2.82,
+   "p90": 8.21
+  }
+ },
+ "run": {
+  "strength": {
+   "energy": 0.45,
+   "export": 0.75,
+   "harvest": 0.25,
+   "disaster": 1.0,
+   "bank": 0.75,
+   "boom": 0.0,
+   "currency": 0.2,
+   "war": 0.5,
+   "war_after": 1.0,
+   "war_power": 1.0,
+   "war_scar": 0.0,
+   "war_short": 1.0,
+   "war_start": 0,
+   "bank_start": 6,
+   "pandemic": 1.0,
+   "adapted": 0.2,
+   "travel": 0.35,
+   "unseen": 0.4
+  },
+  "structure": {
+   "macro": {
+    "invest_months": 12.0
+   }
+  }
+ }
+}

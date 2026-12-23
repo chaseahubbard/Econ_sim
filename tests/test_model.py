@@ -227,3 +227,64 @@ def test_haiku_requests_skip_server_side_fallbacks():
     assert "fallbacks" not in seen and "betas" not in seen
     AnthropicBackend(model="claude-opus-5-5", client=client).decide([req])
     assert seen["fallbacks"] == "default"
+
+
+def test_subagent_backend_hands_rounds_over_through_files(tmp_path):
+    """Firms and households of a month decide in one round through request/answer files;
+    answers are checked by scripts/subagent_io.py, and a missing answer falls back."""
+    import os
+    import subprocess
+    import sys
+    import threading
+    import time
+    from econsim.llm_agents import (LiveMonitor, LLMFirmController, LLMHouseholdController, RoundController,
+                                    SubagentBackend)
+
+    be = SubagentBackend(str(tmp_path), round_timeout=60, poll=0.05, n_rounds=2)
+    firms = LLMFirmController(be, n_firms=2, interval=3)
+    hh = LLMHouseholdController(be, n=2, interval=3)
+    econ = Economy(make_config("fast", "medium", n_households=400, n_firms=20, years=0.5),
+                   controllers=[RoundController(be, [firms, hh]), LiveMonitor(be)])
+    be.econ = econ
+    io = os.path.join(os.path.dirname(__file__), "..", "scripts", "subagent_io.py")
+    seen = []
+
+    def answer():  # plays the agents: firm1 answers well, hh01 badly then well, the rest skip
+        for rnd in range(2):
+            q = tmp_path / "queue" / f"r{rnd:03d}"
+            while not (q / "index.json").exists():
+                time.sleep(0.05)
+            slots = json.loads((q / "index.json").read_text())["slots"]
+            seen.append(slots)
+            run = lambda *a, inp=None: subprocess.run([sys.executable, io, *a, "--run", str(tmp_path)],  # noqa: E731
+                                                     input=inp, capture_output=True, text=True).stdout
+            assert "HOW TO ANSWER" in run("get", str(rnd), "firm1")
+            out = run("put", str(rnd), "firm1", inp=json.dumps(
+                {"markup": 0.5, "ai_adoption_target": 0.4, "production_bias": 1.0, "payout_ratio": 0.3,
+                 "rationale": "test"}))
+            assert out.startswith("ACCEPTED"), out
+            bad = {"spending_multiplier": 1.1, "retrain_into": "no such job", "adopt_ai_tools": True,
+                   "rationale": "test"}
+            assert run("put", str(rnd), "hh01", inp=json.dumps(bad)).startswith("REJECTED")
+            assert run("put", str(rnd), "hh01", inp=json.dumps({**bad, "retrain_into": None})).startswith("ACCEPTED")
+            for s in slots:
+                if s not in ("firm1", "hh01"):
+                    run("skip", str(rnd), s)
+
+    th = threading.Thread(target=answer)
+    th.start()
+    econ.run()
+    be.finish()
+    th.join(10)
+    assert seen == [["firm1", "firm2", "hh01", "hh02"]] * 2
+    assert be.calls == 8 and be.fallbacks_used == 4
+    assert econ.f_markup[firms.firms[0]] == pytest.approx(0.5)
+    assert len(firms.log) == 4 and len(hh.log) == 4
+    status = json.loads((tmp_path / "live" / "status.json").read_text())
+    assert status["state"] == "done" and status["decisions"] == 8
+    feed = json.loads((tmp_path / "live" / "decisions.json").read_text())
+    assert sum(not e["fallback"] for e in feed) == 4
+    assert len(json.loads((tmp_path / "live" / "series.json").read_text())) == 6
+    # the second round's request carries the agent's first decision as memory
+    req = json.loads((tmp_path / "queue" / "r001" / "firm1.req.json").read_text())
+    assert req["memory"] and req["memory"][0]["decision"]["markup"] == 0.5
